@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf 2. Ünite: Zekât ve Sadaka - Test ve Yarışma</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #f59e0b;
+      --purple: #7c3aed;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: white;
+      padding: 16px 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+    }
+    header h1 { margin: 0; font-size: 1.38rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, opacity 0.15s;
+      font-size: 0.9rem;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    .btn-light { background: rgba(255,255,255,0.2); color: white; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 10px;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .shuffle-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .shuffle-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: #ede9fe;
+      color: var(--purple);
+      display: none;
+    }
+    .shuffle-badge.show { display: inline-block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      background: white;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+    }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .progress-pill {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      border: 3px solid transparent;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .team-card.active {
+      border-color: var(--accent);
+      background: #fffbeb;
+      transform: scale(1.02);
+    }
+    .team-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .team-score { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .turn-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      background: var(--accent);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 99px;
+      visibility: hidden;
+    }
+    .team-card.active .turn-badge { visibility: visible; }
+
+    .solo-bar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+    }
+    .solo-stat { text-align: center; }
+    .solo-stat span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .solo-stat strong { font-size: 1.45rem; color: var(--primary); }
+    .solo-stat.ok strong { color: var(--success); }
+    .solo-stat.no strong { color: var(--danger); }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .q-tile {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      border-radius: 12px;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(29, 78, 216, 0.18);
+      transition: transform 0.15s, background 0.2s;
+      padding: 4px;
+      text-align: center;
+    }
+    .q-tile span { font-size: 0.66rem; font-weight: 500; opacity: 0.92; margin-top: 2px; line-height: 1.1; }
+    .q-tile:hover:not(.used) { transform: scale(1.06); }
+    .q-tile.used {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .test-container {
+      background: white;
+      border-radius: 20px;
+      padding: 26px;
+      margin-top: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .test-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .test-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #3b82f6);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .test-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: pop 0.18s ease-out;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    @keyframes pop { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .topic-tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+    }
+    .q-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.48;
+      margin-bottom: 20px;
+    }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; color: #166534; }
+    .feedback.no { background: #fee2e2; color: #991b1b; }
+    .modal-footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .result-box { text-align: center; padding: 18px 10px; }
+    .result-box h2 { color: var(--primary); margin-top: 0; font-size: 1.8rem; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .res-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .res-card span { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .res-card strong { font-size: 1.8rem; color: var(--text); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>8. Sınıf 2. Ünite: Zekât ve Sadaka</h1>
+        <p>Tahta Yarışması • Sıralı Test • Soru Karıştırıcı • 50 Soru</p>
+      </div>
+      <div class="controls">
+        <select id="gameMode" onchange="setupPlayers()" style="background:white; color:#1e293b;">
+          <option value="1" selected>Bireysel</option>
+          <option value="2">2 Grup</option>
+          <option value="3">3 Grup</option>
+          <option value="4">4 Grup</option>
+          <option value="5">5 Grup</option>
+        </select>
+        <button class="btn-light" onclick="toggleFullscreen()">Tam Ekran</button>
+        <button class="btn-light" id="soundBtn" onclick="toggleSound()">Ses: Açık</button>
+        <button class="btn-light" onclick="resetAll()">Sıfırla</button>
+      </div>
+    </header>
+
+    <div class="mode-switcher">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabBoard" onclick="switchView('board')">Kutu Seçme (Tahta)</button>
+        <button class="tab-btn" id="tabTest" onclick="switchView('test')">Sıralı Test Modu</button>
+      </div>
+      <div class="shuffle-group">
+        <span class="shuffle-badge" id="shuffleBadge">Karışık Sıra Aktif</span>
+        <button class="btn-purple" onclick="shuffleQuestions()">Soruları ve Şıkları Karıştır</button>
+      </div>
+    </div>
+
+    <div id="scoreboardArea" style="margin: 10px 0;"></div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" onclick="setFilter('Tümü', this)">Tümü (50)</button>
+        <button class="filter-btn" onclick="setFilter('Paylaşma ve Yardımlaşma', this)">Paylaşma ve Yardımlaşma (8)</button>
+        <button class="filter-btn" onclick="setFilter('Zekât ve Sadaka', this)">Zekât ve Sadaka (17)</button>
+        <button class="filter-btn" onclick="setFilter('Faydaları ve Kültürümüz', this)">Faydaları ve Kültürümüz (9)</button>
+        <button class="filter-btn" onclick="setFilter('Hz. Şuayb (as)', this)">Hz. Şuayb (as) (8)</button>
+        <button class="filter-btn" onclick="setFilter('Maun Suresi', this)">Maun Suresi (8)</button>
+      </div>
+      <div class="progress-pill" id="progressPill">Çözülen: 0 / 50</div>
+    </div>
+
+    <div id="boardView">
+      <div class="board-grid" id="board"></div>
+    </div>
+
+    <div id="testView" class="hidden">
+      <div class="test-container">
+        <div class="test-settings">
+          <div>
+            <strong>Test Soru Sayısı:</strong>
+            <select id="testLimit" onchange="startTest()" style="background:#f1f5f9; color:#1e293b; margin-left:6px;">
+              <option value="10">10 Soru</option>
+              <option value="20" selected>20 Soru</option>
+              <option value="30">30 Soru</option>
+              <option value="999">Tümü</option>
+            </select>
+          </div>
+          <button class="btn-outline" onclick="startTest(true)">Karışık Yeni Test Başlat</button>
+        </div>
+
+        <div id="testActiveArea">
+          <div class="test-bar-wrap"><div class="test-bar-fill" id="testBarFill"></div></div>
+          <div class="modal-top">
+            <span id="tNumber">Soru 1 / 20</span>
+            <span class="topic-tag" id="tTopic">Zekât ve Sadaka</span>
+          </div>
+          <div class="q-text" id="tText"></div>
+          <div class="options" id="tOptions"></div>
+          <div class="feedback" id="tFeedback"></div>
+          <div class="modal-footer">
+            <span id="tHint" style="color:var(--muted); font-size:0.9rem;">Bir seçenek işaretleyin.</span>
+            <button class="btn-primary" id="tNextBtn" onclick="nextTestQuestion()" disabled>Sonraki Soru</button>
+          </div>
+        </div>
+
+        <div id="testResultArea" class="result-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qModal">
+    <div class="modal">
+      <div class="modal-top">
+        <span id="qNumber">Soru 1</span>
+        <span class="topic-tag" id="qTopic">Zekât ve Sadaka</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button class="btn-primary" onclick="closeQuestion()">Tahtaya Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var orijinalSorular = [{"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "Kur'an-\u0131 Kerim'de yer alan 'Onlar\u0131n (zenginlerin) mallar\u0131nda, muhta\u00e7 ve yoksullar i\u00e7in hak vard\u0131r.' (Zariyat suresi, 19. ayet) ayeti a\u015fa\u011f\u0131dakilerden hangisini do\u011frudan vurgulamaktad\u0131r?", "secenekler": ["Zenginlerin ihtiya\u00e7 sahipleriyle maddi imk\u00e2nlar\u0131n\u0131 payla\u015fmalar\u0131 gerekti\u011fini", "Sadece akrabalar\u0131n birbirine miras b\u0131rakabilece\u011fini", "Ticaret yaparken \u00f6l\u00e7\u00fc ve tart\u0131ya dikkat edilmesi gerekti\u011fini", "\u0130badetlerin yaln\u0131zca camilerde toplu olarak k\u0131l\u0131nmas\u0131 gerekti\u011fini"], "dogru": 0, "aciklama": "Zariyat suresi 19. ayette varl\u0131kl\u0131 kimselerin mallar\u0131nda muhta\u00e7 ve yoksullar\u0131n hakk\u0131 bulundu\u011fu bildirilerek payla\u015fma ve yard\u0131mla\u015fma emredilir."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "Hz. Muhammed (sav), 'Merhametliler (var ya!) ... Rahman i\u015fte onlara merhamet eder. Siz yery\u00fcz\u00fcndekilere merhamet edin ki g\u00f6ky\u00fcz\u00fcndekiler de size merhamet etsin.' hadisiyle payla\u015fma ve yard\u0131mla\u015fman\u0131n hangi duygudan kaynakland\u0131\u011f\u0131na dikkat \u00e7ekmi\u015ftir?", "secenekler": ["Merhamet", "K\u0131skan\u00e7l\u0131k", "G\u00f6steri\u015f", "Rekabet"], "dogru": 0, "aciklama": "Payla\u015fma ve yard\u0131mla\u015fma insan\u0131n yarad\u0131l\u0131\u015f\u0131nda var olan merhamet duygusundan kaynaklan\u0131r ve Allah'\u0131n (cc) rahmetine vesile olur."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "Kur'an-\u0131 Kerim'de '... \u0130yilik ve takva \u00fczere yard\u0131mla\u015f\u0131n. G\u00fcnah ve d\u00fc\u015fmanl\u0131k \u00fczere yard\u0131mla\u015fmay\u0131n...' (Maide suresi, 2. ayet) buyrularak yard\u0131mla\u015fmada hangi ilke g\u00f6zetilmektedir?", "secenekler": ["Yard\u0131mla\u015fman\u0131n yaln\u0131zca iyi ve hay\u0131rl\u0131 i\u015flerde yap\u0131lmas\u0131", "Yard\u0131mla\u015fman\u0131n sadece ramazan ay\u0131nda yap\u0131lmas\u0131", "Yard\u0131mla\u015fman\u0131n yaln\u0131zca zenginler aras\u0131nda yap\u0131lmas\u0131", "Yard\u0131mla\u015fman\u0131n kar\u015f\u0131l\u0131kl\u0131 \u00e7\u0131kar esas\u0131na dayanmas\u0131"], "dogru": 0, "aciklama": "\u0130slam'da yard\u0131mla\u015fma iyilik, do\u011fruluk ve takva \u00fczere olmal\u0131; k\u00f6t\u00fcl\u00fck ve haks\u0131zl\u0131kta yard\u0131mla\u015f\u0131lmamal\u0131d\u0131r."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "Nisa suresi 36. ayette 'Anne babaya, akrabaya, yetimlere, yoksullara, yak\u0131n kom\u015fuya, uzak kom\u015fuya, yan\u0131n\u0131zdaki arkada\u015fa, yolcuya... iyilik edin.' buyrulmas\u0131 payla\u015fma ve yard\u0131mla\u015fmada nas\u0131l bir yol izlenmesi gerekti\u011fini g\u00f6sterir?", "secenekler": ["Yard\u0131mla\u015fmaya yak\u0131n \u00e7evreden ba\u015flanmas\u0131 gerekti\u011fini", "Sadece uzak \u00fclkelerdeki insanlara yard\u0131m edilmesi gerekti\u011fini", "Yaln\u0131zca kom\u015fulara yard\u0131m edilmesinin yeterli oldu\u011funu", "Yard\u0131mlar\u0131n sadece devlet kurumlar\u0131 arac\u0131l\u0131\u011f\u0131yla yap\u0131lmas\u0131n\u0131"], "dogru": 0, "aciklama": "Ki\u015fi payla\u015fma ve yard\u0131mla\u015fmaya anne babas\u0131ndan, akrabalar\u0131ndan ve yak\u0131n kom\u015fular\u0131ndan ba\u015flayarak \u00e7evresini g\u00f6zetmelidir."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "A\u015fa\u011f\u0131dakilerden hangisi toplumumuzda sevin\u00e7 ve \u00fcz\u00fcnt\u00fclerin payla\u015f\u0131lmas\u0131na y\u00f6nelik gelenek h\u00e2line gelmi\u015f uygulamalardan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Taziye ve hasta ziyareti", "S\u0131lay\u0131rahim ve d\u00fc\u011f\u00fcn", "\u0130sraf ve g\u00f6steri\u015f", "Ba\u015far\u0131lar\u0131 tebrik etme"], "dogru": 2, "aciklama": "D\u00fc\u011f\u00fcn, s\u0131lay\u0131rahim, hasta ziyareti ve taziye sevin\u00e7 ve \u00fcz\u00fcnt\u00fclerin payla\u015f\u0131lmas\u0131na \u00f6rnektir; israf ve g\u00f6steri\u015f \u0130slam'da yasaklanm\u0131\u015ft\u0131r."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "'Her kim M\u00fcsl\u00fcman karde\u015finin bir ihtiyac\u0131n\u0131 giderirse Allah da onun ihtiyac\u0131n\u0131 giderir. Her kim d\u00fcnyada bir M\u00fcsl\u00fcman\u0131n (ay\u0131b\u0131n\u0131) \u00f6rterse Allah da k\u0131yamet g\u00fcn\u00fc onun (ay\u0131b\u0131n\u0131) \u00f6rter.' hadisinden a\u015fa\u011f\u0131dakilerden hangisi \u00e7\u0131kar\u0131lamaz?", "secenekler": ["Yard\u0131mla\u015fma Allah'\u0131n (cc) r\u0131zas\u0131n\u0131 kazanmaya vesile olur.", "Ba\u015fkas\u0131n\u0131n s\u0131k\u0131nt\u0131s\u0131n\u0131 gideren ki\u015fi ahirette kar\u015f\u0131l\u0131\u011f\u0131n\u0131 g\u00f6r\u00fcr.", "M\u00fcsl\u00fcmanlar birbirlerinin kusurlar\u0131n\u0131 ara\u015ft\u0131rmal\u0131d\u0131r.", "M\u00fcsl\u00fcmanlar birbirine destek olmal\u0131, zulmetmemelidir."], "dogru": 2, "aciklama": "Hadiste M\u00fcsl\u00fcmanlar\u0131n birbirlerinin ay\u0131plar\u0131n\u0131 \u00f6rtmesi ve s\u0131k\u0131nt\u0131lar\u0131n\u0131 gidermesi \u00f6\u011f\u00fctlenir; kusur ara\u015ft\u0131rmak yasakt\u0131r."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "Ki\u015finin, kendi ihtiyac\u0131 oldu\u011fu h\u00e2lde ba\u015fkalar\u0131na yard\u0131mda bulunarak \u00f6zverili davranmas\u0131 ve onlar\u0131 kendisine tercih etmesi hangi kavramla ifade edilir?", "secenekler": ["Di\u011ferk\u00e2ml\u0131k (\u0130sar)", "Riya", "Nisap", "\u00d6\u015f\u00fcr"], "dogru": 0, "aciklama": "Kendi ihtiyac\u0131 varken ba\u015fkalar\u0131n\u0131 kendisine tercih etmeye di\u011ferk\u00e2ml\u0131k (isar) denir."}, {"konu": "Payla\u015fma ve Yard\u0131mla\u015fma", "soru": "\u0130slam toplumlar\u0131nda ki\u015filerin helal kazan\u00e7lar\u0131n\u0131 ve de\u011ferli mallar\u0131n\u0131 hay\u0131r amac\u0131yla ba\u011f\u0131\u015flamalar\u0131 sonucu olu\u015fan kurumlara ne ad verilir?", "secenekler": ["Vak\u0131f", "Nisap", "Zimem", "Fidye"], "dogru": 0, "aciklama": "Toplumun faydas\u0131 i\u00e7in hay\u0131rseverlerin mallar\u0131n\u0131 ba\u011f\u0131\u015flamas\u0131yla olu\u015fan kurumlara vak\u0131f denir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Zek\u00e2t kelimesi s\u00f6zl\u00fckte a\u015fa\u011f\u0131daki anlamlardan hangisine GELMEZ?", "secenekler": ["Temizlenmek", "\u00c7o\u011falmak ve artmak", "Bereket", "G\u00f6steri\u015f yapmak"], "dogru": 3, "aciklama": "Zek\u00e2t s\u00f6zl\u00fckte temizlenmek, \u00e7o\u011falmak, artmak, geli\u015fmek ve bereket anlamlar\u0131na gelir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Zek\u00e2t ibadetinin din\u00ee h\u00fckm\u00fc nedir ve kimlere y\u00fck\u00fcml\u00fcl\u00fckt\u00fcr?", "secenekler": ["Ak\u0131ll\u0131, ergen, h\u00fcr ve nisap miktar\u0131 mala sahip zengin M\u00fcsl\u00fcmanlara farzd\u0131r.", "B\u00fct\u00fcn M\u00fcsl\u00fcmanlara maddi durumuna bak\u0131lmaks\u0131z\u0131n vaciptir.", "Yaln\u0131zca ya\u015fl\u0131 ve emekli M\u00fcsl\u00fcmanlara s\u00fcnnettir.", "Sadece ticaret yapanlara m\u00fcstehapt\u0131r."], "dogru": 0, "aciklama": "Zek\u00e2t; ak\u0131ll\u0131, ergenlik \u00e7a\u011f\u0131na gelmi\u015f, h\u00fcr ve nisap miktar\u0131 mala sahip zengin M\u00fcsl\u00fcmanlara farz olan mal ile yap\u0131lan bir ibadettir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Zek\u00e2t, hac ve kurban gibi ibadetleri yerine getirebilmek i\u00e7in dinen belirlenen mali yeterlilik ve zenginlik \u00f6l\u00e7\u00fcs\u00fcne ne ad verilir?", "secenekler": ["Nisap", "\u0130nfak", "\u00d6\u015f\u00fcr", "Riya"], "dogru": 0, "aciklama": "Temel ihtiya\u00e7lar d\u0131\u015f\u0131nda dinen zengin say\u0131lma \u00f6l\u00e7\u00fcs\u00fcne nisap denir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "A\u015fa\u011f\u0131dakilerden hangisi ki\u015finin zek\u00e2t hesab\u0131na d\u00e2hil edilmeyen temel ihtiya\u00e7lar\u0131ndan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Oturdu\u011fu ev ve g\u00fcnl\u00fck yeme-i\u00e7me giderleri", "Sa\u011fl\u0131k, e\u011fitim ve giyinme masraflar\u0131", "Ticaret amac\u0131yla biriktirilen alt\u0131n ve nakit paralar", "Bakmakla y\u00fck\u00fcml\u00fc oldu\u011fu ailesinin zorunlu ihtiya\u00e7lar\u0131"], "dogru": 2, "aciklama": "Yeme, i\u00e7me, bar\u0131nma, giyinme, sa\u011fl\u0131k, e\u011fitim ve ula\u015f\u0131m temel ihtiya\u00e7t\u0131r; ticaret mallar\u0131, alt\u0131n ve nakit paradan nisap miktar\u0131na ula\u015f\u0131nca zek\u00e2t verilir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Alt\u0131n, g\u00fcm\u00fc\u015f, nakit para ve ticaret mallar\u0131n\u0131n nisap \u00f6l\u00e7\u00fcs\u00fc ve zek\u00e2t oran\u0131 a\u015fa\u011f\u0131dakilerden hangisinde do\u011fru verilmi\u015ftir?", "secenekler": ["80,18 gram alt\u0131n de\u011ferinde mal - 1/40 (k\u0131rkta bir)", "40 gram alt\u0131n de\u011ferinde mal - 1/10 (onda bir)", "100 gram alt\u0131n de\u011ferinde mal - 1/20 (yirmide bir)", "30 gram alt\u0131n de\u011ferinde mal - 1/5 (be\u015fte bir)"], "dogru": 0, "aciklama": "Alt\u0131n, g\u00fcm\u00fc\u015f, nakit para ve ticaret mallar\u0131nda nisap miktar\u0131 80,18 gram alt\u0131n (veya kar\u015f\u0131l\u0131\u011f\u0131) olup zek\u00e2t oran\u0131 1/40't\u0131r."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Toprak \u00fcr\u00fcnlerinden verilen zek\u00e2ta ne ad verilir ve sulama-g\u00fcbreleme masraf\u0131 yoksa oran\u0131 nedir?", "secenekler": ["\u00d6\u015f\u00fcr - 1/10 (onda bir)", "Fitre - 1/40 (k\u0131rkta bir)", "\u0130nfak - 1/5 (be\u015fte bir)", "Nisap - 1/30 (otuzda bir)"], "dogru": 0, "aciklama": "Toprak \u00fcr\u00fcnlerinden hasat zaman\u0131 verilen zek\u00e2ta '\u00f6\u015f\u00fcr' denir. Masraf yoksa 1/10, sulama-g\u00fcbreleme masraf\u0131 varsa 1/20 oran\u0131nda verilir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "K\u00fc\u00e7\u00fckba\u015f (koyun-ke\u00e7i), b\u00fcy\u00fckba\u015f (s\u0131\u011f\u0131r-manda) ve deve i\u00e7in nisap miktarlar\u0131 hangi se\u00e7enekte s\u0131ras\u0131yla do\u011fru verilmi\u015ftir?", "secenekler": ["40 - 30 - 5", "30 - 40 - 10", "5 - 30 - 40", "40 - 20 - 10"], "dogru": 0, "aciklama": "K\u00fc\u00e7\u00fckba\u015f hayvanlarda 40, b\u00fcy\u00fckba\u015f (s\u0131\u011f\u0131r-manda) hayvanlarda 30, devede ise 5 hayvan nisap miktar\u0131d\u0131r."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Yer alt\u0131ndan \u00e7\u0131kar\u0131lan madenlerin zek\u00e2t\u0131yla ilgili do\u011fru bilgi a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["Nisap miktar\u0131 ve 1 y\u0131l ge\u00e7me \u015fart\u0131 aranmadan 1/5 (be\u015fte bir) oran\u0131nda verilir.", "80,18 grama ula\u015f\u0131nca 1/40 oran\u0131nda verilir.", "Sadece 40 tona ula\u015f\u0131nca 1/10 oran\u0131nda verilir.", "Madenlerden zek\u00e2t verilmez."], "dogru": 0, "aciklama": "Madenler i\u00e7in nisap miktar\u0131 ve \u00fczerinden bir y\u0131l ge\u00e7me \u015fart\u0131 yoktur; \u00e7\u0131kar\u0131lan madenin 1/5'i zek\u00e2t olarak verilir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Tevbe suresi 60. ayete g\u00f6re zek\u00e2t verilebilecek sekiz s\u0131n\u0131f aras\u0131nda a\u015fa\u011f\u0131dakilerden hangisi YER ALMAZ?", "secenekler": ["Yoksullar ve miskinler (d\u00fc\u015fk\u00fcnler)", "Bor\u00e7lular ve yolda kalm\u0131\u015flar", "Zek\u00e2t toplayan memurlar ve Allah yolunda olanlar", "Ki\u015finin kendi anne, babas\u0131, \u00e7ocuklar\u0131 ve torunlar\u0131"], "dogru": 3, "aciklama": "Ki\u015fi bakmakla y\u00fck\u00fcml\u00fc oldu\u011fu birinci dereceden yak\u0131nlar\u0131na (anne, baba, dede, nine, \u00e7ocuk, torun) ve e\u015fine zek\u00e2t veremez."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "A\u015fa\u011f\u0131daki akrabalardan hangisine ihtiya\u00e7 sahibi olmas\u0131 durumunda zek\u00e2t VER\u0130LEB\u0130L\u0130R?", "secenekler": ["Anneye", "Babaya", "\u00c7ocu\u011fa", "Karde\u015fe veya teyzeye"], "dogru": 3, "aciklama": "Anne, baba, dede, nine, \u00e7ocuk ve torun d\u0131\u015f\u0131ndaki ihtiya\u00e7 sahibi akrabalara (karde\u015f, amca, hala, day\u0131, teyze, kuzen) zek\u00e2t verilebilir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Tevbe suresi 60. ayette ge\u00e7en 'hi\u00e7bir geliri ya da mal varl\u0131\u011f\u0131 bulunmayan, ba\u015fkalar\u0131na muhta\u00e7 kimseler' hangi kavramla ifade edilir?", "secenekler": ["Miskinler", "M\u00fcellefei kulub", "Zek\u00e2t memurlar\u0131", "\u0130bn\u00fcssebil"], "dogru": 0, "aciklama": "Nisap miktar\u0131ndan az mal\u0131 olanlara yoksul (fakir), hi\u00e7bir geliri ve mal\u0131 olmayanlara ise miskin denir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "\u0130nsan\u0131n Allah'\u0131n (cc) r\u0131zas\u0131n\u0131 kazanmak amac\u0131yla sahip oldu\u011fu mallardan harcama yapmas\u0131 ve ba\u011f\u0131\u015fta bulunmas\u0131n\u0131 ifade eden, zek\u00e2t ve g\u00f6n\u00fcll\u00fc yard\u0131mlar\u0131 da kapsayan kavram hangisidir?", "secenekler": ["\u0130nfak", "Nisap", "Riya", "\u00d6\u015f\u00fcr"], "dogru": 0, "aciklama": "\u0130nfak, Allah (cc) yolunda maddi harcama yapmak ve ba\u011f\u0131\u015fta bulunmakt\u0131r; farz olan zek\u00e2t\u0131 da g\u00f6n\u00fcll\u00fc yard\u0131mlar\u0131 da kapsar."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Sadaka ile zek\u00e2t aras\u0131ndaki temel fark a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["Zek\u00e2t zenginlere farz ve maddi bir ibadetken; sadaka her M\u00fcsl\u00fcman\u0131n her zaman yapabilece\u011fi hem maddi hem manevi iyiliklerdir.", "Sadaka sadece ramazan ay\u0131nda verilir, zek\u00e2t her g\u00fcn verilir.", "Zek\u00e2t her miktarda verilebilir, sadakan\u0131n oran\u0131 1/40't\u0131r.", "Sadaka sadece akrabalara verilir, zek\u00e2t yabanc\u0131lara verilir."], "dogru": 0, "aciklama": "Sadaka i\u00e7in zenginlik \u015fart\u0131, zaman ve miktar s\u0131n\u0131r\u0131 yoktur; bir g\u00fcler y\u00fcz ve g\u00fczel s\u00f6z bile sadakad\u0131r."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "\u0130nsan\u0131n \u00f6l\u00fcm\u00fcnden sonra da sevab\u0131 kesintisiz olarak devam eden okul, cami, \u00e7e\u015fme, hastane yapt\u0131rmak veya faydal\u0131 eser b\u0131rakmak gibi hay\u0131rlara ne ad verilir?", "secenekler": ["Sadakay\u0131cariye", "F\u0131t\u0131r sadakas\u0131", "\u00d6\u015f\u00fcr", "Zimem"], "dogru": 0, "aciklama": "Sadakay\u0131cariye 'kesintisiz devam eden sadaka' demektir; okul, cami, \u00e7e\u015fme, yararl\u0131 ilim ve hay\u0131rl\u0131 evlat buna \u00f6rnektir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "A\u015fa\u011f\u0131dakilerden hangisi sadakay\u0131cariye kapsam\u0131nda de\u011ferlendirilemez?", "secenekler": ["\u0130nsanlar\u0131n faydalanaca\u011f\u0131 bir \u00e7e\u015fme veya k\u00f6pr\u00fc yapt\u0131rmak", "\u0130nsanl\u0131\u011fa faydal\u0131 bir kitap yazmak veya bilimsel bulu\u015f yapmak", "Topluma yararl\u0131, hay\u0131rl\u0131 bir evlat yeti\u015ftirmek", "Bir fakire tek seferlik yemek \u0131smarlamak"], "dogru": 3, "aciklama": "Tek seferlik yemek ikram\u0131 g\u00fczel bir sadakad\u0131r; ancak sadakay\u0131cariye etkisi ve faydas\u0131 \u00f6l\u00fcmden sonra da s\u00fcren kal\u0131c\u0131 hay\u0131rlard\u0131r."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Nisap miktar\u0131 mala sahip M\u00fcsl\u00fcmanlar\u0131n ramazan ay\u0131nda, bayram namaz\u0131 vaktine kadar aile bireyleri say\u0131s\u0131nca vermeleri vacip olan sadaka hangisidir?", "secenekler": ["F\u0131t\u0131r sadakas\u0131 (Fitre)", "Sadakay\u0131cariye", "\u00d6\u015f\u00fcr", "Zek\u00e2t"], "dogru": 0, "aciklama": "Ramazan ay\u0131nda bayram namaz\u0131na kadar verilmesi vacip olan ve bir ki\u015finin g\u00fcnl\u00fck yemek masraf\u0131 kadar hesaplanan sadakaya fitre denir."}, {"konu": "Zek\u00e2t ve Sadaka", "soru": "Zek\u00e2t, infak ve sadaka verirken dikkat edilmesi gereken en \u00f6nemli ahlaki ilke a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["G\u00f6steri\u015ften uzak durmak, ba\u015fa kakmamak ve alan ki\u015fiyi incitmemek", "Yap\u0131lan yard\u0131m\u0131 herkese duyurmak", "Eskimi\u015f ve kullan\u0131lmayacak e\u015fyalar\u0131 vermek", "Yard\u0131m edilen ki\u015fiden kar\u015f\u0131l\u0131k beklemek"], "dogru": 0, "aciklama": "Bakara suresi 262 ve 264. ayetlerde ba\u015fa kakman\u0131n ve g\u00f6n\u00fcl k\u0131rman\u0131n yap\u0131lan hayr\u0131n sevab\u0131n\u0131 bo\u015fa \u00e7\u0131karaca\u011f\u0131 bildirilir."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "A\u015fa\u011f\u0131dakilerden hangisi zek\u00e2t ve sadakan\u0131n B\u0130REYSEL faydalar\u0131ndan biridir?", "secenekler": ["Ki\u015fide c\u00f6mertli\u011fi art\u0131r\u0131p cimrili\u011fi azaltmas\u0131", "Toplumda dilencili\u011fi azaltmas\u0131", "Sosyal adaleti sa\u011flamas\u0131", "Toplumsal \u00e7at\u0131\u015fmay\u0131 \u00f6nlemesi"], "dogru": 0, "aciklama": "Kulluk bilincini diri tutmak, \u015f\u00fck\u00fcr duygusunu geli\u015ftirmek, c\u00f6mertli\u011fi art\u0131rmak ve di\u011ferk\u00e2ml\u0131k kazand\u0131rmak bireysel faydalard\u0131r."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "A\u015fa\u011f\u0131dakilerden hangisi zek\u00e2t ve sadakan\u0131n TOPLUMSAL faydalar\u0131ndan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Zengin ile fakir aras\u0131ndaki sevgi ve sayg\u0131 ba\u011flar\u0131n\u0131 g\u00fc\u00e7lendirmesi", "Gelir da\u011f\u0131l\u0131m\u0131ndaki dengesizli\u011fi azaltarak sosyal adaleti sa\u011flamas\u0131", "Toplumda dilencili\u011fi ve h\u0131rs\u0131zl\u0131k gibi su\u00e7lar\u0131 azaltmas\u0131", "Ki\u015finin yaln\u0131zca kendi mal\u0131n\u0131 daha \u00e7ok biriktirmesini sa\u011flamas\u0131"], "dogru": 3, "aciklama": "Zek\u00e2t ve sadaka mal biriktirme h\u0131rs\u0131n\u0131 de\u011fil, payla\u015fmay\u0131 te\u015fvik eder ve toplumsal dayan\u0131\u015fmay\u0131 g\u00fc\u00e7lendirir."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "Osmanl\u0131 D\u00f6nemi'nde zenginlerin esnaf\u0131 gezerek ihtiya\u00e7 sahiplerinin veresiye bor\u00e7lar\u0131n\u0131 \u00f6deyip defterden sildirdikleri uygulamaya ne ad verilir?", "secenekler": ["Zimem defteri", "Sadaka ta\u015f\u0131", "Dar\u00fclaceze", "Gurabahane-i Laklakan"], "dogru": 0, "aciklama": "Mahalle esnaf\u0131n\u0131n veresiye bor\u00e7lar\u0131 yazd\u0131\u011f\u0131 deftere zimem defteri denir; zenginler bor\u00e7luyu incitmeden bu bor\u00e7lar\u0131 kapat\u0131rd\u0131."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "K\u00fclt\u00fcr\u00fcm\u00fczde yard\u0131m eden ile yard\u0131m alan\u0131n birbirini g\u00f6rmemesini ve ihtiya\u00e7 sahibinin onurunun incinmemesini sa\u011flayan uygulama hangisidir?", "secenekler": ["Sadaka ta\u015f\u0131", "\u00d6\u015f\u00fcr", "Nisap", "\u0130hlas"], "dogru": 0, "aciklama": "Cami avlular\u0131 gibi yerlere konulan oyuk ta\u015flara b\u0131rak\u0131lan sadakalar\u0131 ihtiya\u00e7 sahipleri kimseye g\u00f6r\u00fcnmeden al\u0131rd\u0131."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "Osmanl\u0131 D\u00f6nemi'nde 19. y\u00fczy\u0131lda ba\u015fta leylekler olmak \u00fczere yaral\u0131 ve hasta g\u00f6\u00e7men ku\u015flar\u0131n bak\u0131m ve tedavisi amac\u0131yla kurulan vak\u0131f kurumu hangisidir?", "secenekler": ["Gurabahane-i Laklakan", "Dar\u00fclaceze", "Vak\u0131f Guraba Hastanesi", "Hilf\u00fclfudul"], "dogru": 0, "aciklama": "Gurabahane-i Laklakan, g\u00f6\u00e7men ku\u015flar\u0131n ve leyleklerin tedavisi i\u00e7in kurulmu\u015f vak\u0131f k\u00fclt\u00fcr\u00fcm\u00fcz\u00fcn zarif bir \u00f6rne\u011fidir."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "1896 y\u0131l\u0131nda Sultan II. Abd\u00fclhamid taraf\u0131ndan kimsesiz \u00e7ocuklar\u0131, ya\u015fl\u0131 ve muhta\u00e7lar\u0131 bar\u0131nd\u0131rmak amac\u0131yla \u0130stanbul'da kurulan hay\u0131r kurumu hangisidir?", "secenekler": ["Dar\u00fclaceze", "Vak\u0131f Guraba Hastanesi", "Gurabahane-i Laklakan", "K\u0131z\u0131lay"], "dogru": 0, "aciklama": "Dar\u00fclaceze, kimsesiz ve muhta\u00e7 insanlar\u0131n bar\u0131nmas\u0131 ve bak\u0131m\u0131 i\u00e7in kurulmu\u015ftur."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "1845 y\u0131l\u0131nda Bezmi\u00e2lem Valide Sultan taraf\u0131ndan fakir ve kimsesizlerin \u00fccretsiz tedavi edilmesi amac\u0131yla yapt\u0131r\u0131lan sa\u011fl\u0131k kurumu hangisidir?", "secenekler": ["Vak\u0131f Guraba Hastanesi", "Dar\u00fclaceze", "Gurabahane-i Laklakan", "\u015eifahane-i Kebir"], "dogru": 0, "aciklama": "Bezmi\u00e2lem Valide Sultan taraf\u0131ndan yapt\u0131r\u0131lan Vak\u0131f Guraba Hastanesi yoksul hastalara \u00fccretsiz hizmet vermi\u015ftir."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "'M\u00fcminler, birbirlerini sevmede, birbirlerine merhamet ve \u015fefkat g\u00f6stermede t\u0131pk\u0131 bir organ\u0131 rahats\u0131zland\u0131\u011f\u0131nda di\u011fer organlar\u0131 da uykusuzluk ve y\u00fcksek ate\u015fle bu ac\u0131y\u0131 payla\u015fan bir bedene benzer.' hadisinde vurgulanan temel de\u011fer nedir?", "secenekler": ["Toplumsal birlik, beraberlik ve dayan\u0131\u015fma", "Ticarette k\u00e2r elde etme", "Bireysel ibadetlerin fazileti", "\u0130lim \u00f6\u011frenmenin \u00f6nemi"], "dogru": 0, "aciklama": "Hadiste M\u00fcsl\u00fcmanlar\u0131n bir b\u00fct\u00fcn oldu\u011fu, birinin s\u0131k\u0131nt\u0131s\u0131n\u0131n di\u011ferlerini de ilgilendirdi\u011fi vurgulanmaktad\u0131r."}, {"konu": "Faydalar\u0131 ve K\u00fclt\u00fcr\u00fcm\u00fcz", "soru": "A\u015fa\u011f\u0131dakilerden hangisi 'Sa\u011f elin verdi\u011fini sol el g\u00f6rmemelidir.' hadisiyle verilmek istenen mesajd\u0131r?", "secenekler": ["Yard\u0131mlar\u0131n gizlice ve g\u00f6steri\u015ften uzak yap\u0131lmas\u0131 gerekti\u011fi", "Yard\u0131mlar\u0131n sadece sa\u011f elle verilmesi gerekti\u011fi", "Sadece solak olanlara yard\u0131m edilebilece\u011fi", "Yard\u0131m miktar\u0131n\u0131n herkese a\u00e7\u0131klanmas\u0131 gerekti\u011fi"], "dogru": 0, "aciklama": "Hadis, yard\u0131mla\u015fmada gizlili\u011fe ve ihlasl\u0131 olmaya dikkat \u00e7eker."}, {"konu": "Hz. \u015euayb (as)", "soru": "Hz. \u015euayb (as), Kuzeybat\u0131 Arabistan ve Akabe K\u00f6rfezi'nin do\u011fu k\u0131y\u0131lar\u0131nda ya\u015fayan hangi halka peygamber olarak g\u00f6nderilmi\u015ftir?", "secenekler": ["Medyen halk\u0131na", "Semud kavmine", "Ad kavmine", "\u0130srailo\u011fullar\u0131na"], "dogru": 0, "aciklama": "Hz. \u015euayb (as), ticaret yollar\u0131 \u00fczerinde ya\u015fayan Medyen halk\u0131na peygamber olarak g\u00f6nderilmi\u015ftir."}, {"konu": "Hz. \u015euayb (as)", "soru": "Hz. \u015euayb'\u0131n (as) g\u00f6nderildi\u011fi Medyen halk\u0131n\u0131n inan\u00e7 ve toplumsal hayattaki en belirgin yanl\u0131\u015flar\u0131 nelerdi?", "secenekler": ["Tevhit inanc\u0131ndan sapmalar\u0131 ve \u00f6l\u00e7\u00fc-tart\u0131da hile yapmalar\u0131", "Ticareti tamamen yasaklamalar\u0131", "Gemi yaparak denizcilikle u\u011fra\u015fmalar\u0131", "Sadece tar\u0131mla u\u011fra\u015f\u0131p \u015fehir d\u0131\u015f\u0131na \u00e7\u0131kmamalar\u0131"], "dogru": 0, "aciklama": "Medyen halk\u0131 putlara tap\u0131yor ve ticarette \u00f6l\u00e7\u00fc-tart\u0131da hile yaparak insanlar\u0131n haklar\u0131n\u0131 eksiltiyordu."}, {"konu": "Hz. \u015euayb (as)", "soru": "Hz. \u015euayb (as), \u00e7ok g\u00fczel ve etkili konu\u015ftu\u011fu, ustaca bir hitabet yetene\u011fine sahip oldu\u011fu i\u00e7in hangi unvanla tan\u0131nm\u0131\u015ft\u0131r?", "secenekler": ["Hat\u00eebu'l-Enbiya (Peygamberlerin Hatibi)", "Halilullah (Allah'\u0131n Dostu)", "Kelimullah", "Ruhullah"], "dogru": 0, "aciklama": "Etkili ve g\u00fczel konu\u015fmas\u0131 sebebiyle Hz. \u015euayb'a 'Hat\u00eebu'l-Enbiya' denilmi\u015ftir."}, {"konu": "Hz. \u015euayb (as)", "soru": "'Ey kavmim! \u00d6l\u00e7\u00fcy\u00fc ve tart\u0131y\u0131 adaletle tam yap\u0131n. \u0130nsanlar\u0131n e\u015fyalar\u0131n\u0131 (mallar\u0131n\u0131 ve haklar\u0131n\u0131) eksiltmeyin. Yery\u00fcz\u00fcnde bozgunculuk yaparak kar\u0131\u015f\u0131kl\u0131k \u00e7\u0131karmay\u0131n.' (Hud suresi, 85. ayet) uyar\u0131s\u0131n\u0131 yapan peygamber kimdir?", "secenekler": ["Hz. \u015euayb (as)", "Hz. Yusuf (as)", "Hz. Nuh (as)", "Hz. Yunus (as)"], "dogru": 0, "aciklama": "Hz. \u015euayb (as) kavmini hem tevhide hem de ticarette d\u00fcr\u00fcstl\u00fck ve adalete davet etmi\u015ftir."}, {"konu": "Hz. \u015euayb (as)", "soru": "Medyen halk\u0131n\u0131n ileri gelenleri Hz. \u015euayb'\u0131n (as) davetine kar\u015f\u0131 nas\u0131l bir tav\u0131r sergilemi\u015flerdir?", "secenekler": ["Namaz\u0131yla alay etmi\u015f, onu yalanc\u0131l\u0131kla su\u00e7lam\u0131\u015f ve ta\u015flayarak \u00f6ld\u00fcrmekle tehdit etmi\u015flerdir.", "Davetini hemen kabul edip mallar\u0131n\u0131 payla\u015fm\u0131\u015flard\u0131r.", "Ticaretteki hileleri kendi istekleriyle b\u0131rakm\u0131\u015flard\u0131r.", "Hz. \u015euayb'\u0131 \u015fehirlerine y\u00f6netici se\u00e7mi\u015flerdir."], "dogru": 0, "aciklama": "Medyenliler Hz. \u015euayb'\u0131 k\u00fc\u00e7\u00fcmsemi\u015f, namaz\u0131yla alay etmi\u015f ve yurtlar\u0131ndan \u00e7\u0131karmakla/ta\u015flamakla tehdit etmi\u015flerdir."}, {"konu": "Hz. \u015euayb (as)", "soru": "Uyar\u0131lar\u0131 dikkate almayan ve zul\u00fcmde \u0131srar eden Medyen halk\u0131n\u0131n sonu nas\u0131l olmu\u015ftur?", "secenekler": ["Korkun\u00e7 bir ses/sars\u0131nt\u0131 ile helak olmu\u015f, Hz. \u015euayb ve inananlar kurtulmu\u015ftur.", "Ba\u015fka bir \u00fclkeye g\u00f6\u00e7 ederek zenginle\u015fmi\u015flerdir.", "Tufan sular\u0131nda gemiyle kurtulmu\u015flard\u0131r.", "K\u0131tl\u0131k y\u0131llar\u0131n\u0131 Hz. \u015euayb'\u0131n ambarlar\u0131yla a\u015fm\u0131\u015flard\u0131r."], "dogru": 0, "aciklama": "Hud suresi 94-95. ayetlerde zulmedenleri korkun\u00e7 bir sesin yakalad\u0131\u011f\u0131, Hz. \u015euayb ve m\u00fcminlerin ise rahmetle kurtar\u0131ld\u0131\u011f\u0131 bildirilir."}, {"konu": "Hz. \u015euayb (as)", "soru": "Hz. \u015euayb'\u0131n (as) k\u0131ssas\u0131ndan \u00e7\u0131kar\u0131labilecek en kapsaml\u0131 ilke a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["\u0130nan\u00e7 ile ticari ahlak birbirinden ayr\u0131lamaz; insan her alanda d\u00fcr\u00fcst ve adil olmal\u0131d\u0131r.", "Ticarette k\u00e2r etmek i\u00e7in her yol m\u00fcbaht\u0131r.", "\u0130badetler sadece bireysel hayat\u0131 ilgilendirir, toplumu etkilemez.", "Tehditlerle kar\u015f\u0131la\u015f\u0131nca hak davadan vazge\u00e7ilmelidir."], "dogru": 0, "aciklama": "Hz. \u015euayb k\u0131ssas\u0131, Allah'a (cc) iman\u0131n al\u0131\u015fveri\u015fte d\u00fcr\u00fcstl\u00fck ve kul hakk\u0131na sayg\u0131yla b\u00fct\u00fcnle\u015fmesi gerekti\u011fini \u00f6\u011fretir."}, {"konu": "Hz. \u015euayb (as)", "soru": "Mutaffifin suresi 1-3. ayetlerde '\u00d6l\u00e7\u00fcde ve tart\u0131da hile yapanlar\u0131n vay h\u00e2line! Onlar insanlardan \u00f6l\u00e7\u00fcp ald\u0131klar\u0131 zaman tam \u00f6l\u00e7erler, verdikleri zaman eksik \u00f6l\u00e7\u00fcp tartarlar.' buyrularak hangi davran\u0131\u015f k\u0131nanmaktad\u0131r?", "secenekler": ["Ticarette \u00e7ifte standart ve hile yapmak", "Sadakay\u0131 gizlice vermek", "Yoksullara bor\u00e7 vermek", "Zek\u00e2t\u0131 mal\u0131n kendisinden vermek"], "dogru": 0, "aciklama": "Al\u0131rken tam al\u0131p verirken eksik tartmak kul hakk\u0131na girmektir ve kesin olarak yasaklanm\u0131\u015ft\u0131r."}, {"konu": "Maun Suresi", "soru": "Kur'an-\u0131 Kerim'in 107. suresi olan ve 7 ayetten olu\u015fan Maun suresi ad\u0131n\u0131 son ayette ge\u00e7en 'maun' kelimesinden al\u0131r. 'Maun' ne demektir?", "secenekler": ["Yard\u0131m, zek\u00e2t ve kom\u015fular\u0131n birbirinden al\u0131p verdi\u011fi g\u00fcnl\u00fck ihtiya\u00e7 maddeleri", "G\u00f6ky\u00fcz\u00fcndeki y\u0131ld\u0131zlar ve gezegenler", "K\u00e2be'nin etraf\u0131nda yedi kez d\u00f6nmek", "Zenginlik \u00f6l\u00e7\u00fcs\u00fc olan seksen gram alt\u0131n"], "dogru": 0, "aciklama": "Maun; yard\u0131m, zek\u00e2t ve kom\u015fular aras\u0131nda \u00f6d\u00fcn\u00e7 al\u0131n\u0131p verilen k\u00fc\u00e7\u00fck g\u00fcnl\u00fck ihtiya\u00e7 e\u015fyalar\u0131 anlam\u0131na gelir."}, {"konu": "Maun Suresi", "soru": "Maun suresinin ilk ayeti olan 'Eraeytellez\u00ee y\u00fckezzib\u00fc bidd\u00een' ifadesinin anlam\u0131 a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["G\u00f6rd\u00fcn m\u00fc, o hesap ve ceza g\u00fcn\u00fcn\u00fc yalanlayan\u0131?", "Yaz\u0131klar olsun o namaz k\u0131lanlara ki", "Onlar namazlar\u0131yla g\u00f6steri\u015f yaparlar.", "Ufac\u0131k bir yard\u0131ma bile engel olurlar."], "dogru": 0, "aciklama": "1. ayette ahiret ve hesap g\u00fcn\u00fcn\u00fc ink\u00e2r eden kimsenin davran\u0131\u015flar\u0131na dikkat \u00e7ekilir."}, {"konu": "Maun Suresi", "soru": "Maun suresine g\u00f6re hesap ve ceza g\u00fcn\u00fcn\u00fc yalanlayan kimsenin en belirgin \u00f6zellikleri nelerdir?", "secenekler": ["Yetimi itip kakmas\u0131 ve yoksulu doyurmaya \u00f6nayak olmamas\u0131", "Ticarette her zaman d\u00fcr\u00fcst davranmas\u0131", "Kom\u015fular\u0131na s\u00fcrekli ikramda bulunmas\u0131", "\u0130badetlerini samimiyetle gizlice yapmas\u0131"], "dogru": 0, "aciklama": "2-3. ayetlerde hesap g\u00fcn\u00fcn\u00fc yalanlayan ki\u015finin yetimi itip kakt\u0131\u011f\u0131 ve yoksulu yedirmeyi \u00f6zendirmedi\u011fi bildirilir."}, {"konu": "Maun Suresi", "soru": "Maun suresinin son d\u00f6rt ayetinde ele\u015ftirilen insan tipi a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["Namazlar\u0131n\u0131 ciddiye almayan, g\u00f6steri\u015f i\u00e7in ibadet eden ve en k\u00fc\u00e7\u00fck yard\u0131ma bile engel olan riyak\u00e2r insan", "Zek\u00e2t\u0131n\u0131 gizlice ihtiya\u00e7 sahiplerine ula\u015ft\u0131ran kimse", "Yetimlere ve kimsesizlere sahip \u00e7\u0131kan kimse", "Yolculukta kald\u0131\u011f\u0131 i\u00e7in yard\u0131m isteyen kimse"], "dogru": 0, "aciklama": "Surede namaz\u0131ndan gafil olan, ibadetlerini g\u00f6steri\u015f (riya) i\u00e7in yapan ve en basit yard\u0131m\u0131 (maun) esirgeyenler k\u0131nan\u0131r."}, {"konu": "Maun Suresi", "soru": "Bir kimsenin ibadetleri ve g\u00fczel davran\u0131\u015flar\u0131 Allah (cc) r\u0131zas\u0131 i\u00e7in de\u011fil de insanlara g\u00f6steri\u015f olsun diye yapmas\u0131na ne ad verilir?", "secenekler": ["Riya", "\u0130hlas", "\u0130nfak", "\u0130sar"], "dogru": 0, "aciklama": "G\u00f6steri\u015f ve ikiy\u00fczl\u00fcl\u00fck anlam\u0131na gelen 'riya' Maun suresinde ele\u015ftirilir; z\u0131dd\u0131 ise samimiyet anlam\u0131na gelen 'ihlas't\u0131r."}, {"konu": "Maun Suresi", "soru": "\u0130badetleri ve iyilikleri g\u00f6steri\u015ften, \u00e7\u0131kar hesaplar\u0131ndan ar\u0131nd\u0131rarak yaln\u0131zca Allah'\u0131n (cc) r\u0131zas\u0131n\u0131 g\u00f6zetmeye ne ad verilir?", "secenekler": ["\u0130hlas", "Riya", "Nisap", "\u00d6\u015f\u00fcr"], "dogru": 0, "aciklama": "\u0130hlas; kalbi g\u00f6steri\u015ften temizleyip her hay\u0131rl\u0131 i\u015fi yaln\u0131zca Allah (cc) r\u0131zas\u0131 i\u00e7in yapmakt\u0131r."}, {"konu": "Maun Suresi", "soru": "Maun suresinin 6 ve 7. ayetleri olan 'Ellez\u00eeneh\u00fcm y\u00fcr\u00e2\u00fbne / Veyemne\u00fbnel m\u00e2\u00fbn' ayetlerinin anlam\u0131 s\u0131ras\u0131yla nedir?", "secenekler": ["Onlar g\u00f6steri\u015f yaparlar. / Ufac\u0131k bir yard\u0131ma bile engel olurlar.", "\u0130\u015fte o, yetimi itip kakar. / Yoksula yedirmeyi \u00f6zendirmez.", "G\u00f6rd\u00fcn m\u00fc hesap g\u00fcn\u00fcn\u00fc yalanlayan\u0131? / Yaz\u0131klar olsun o namaz k\u0131lanlara.", "Rahman ve Rah\u00eem olan Allah'\u0131n ad\u0131yla. / Hamt \u00e2lemlerin Rabbine mahsustur."], "dogru": 0, "aciklama": "6. ayet 'Onlar (namazlar\u0131yla) g\u00f6steri\u015f yaparlar.', 7. ayet ise 'Ufac\u0131k bir yard\u0131ma bile engel olurlar.' anlam\u0131ndad\u0131r."}, {"konu": "Maun Suresi", "soru": "Maun suresinden \u00e7\u0131kar\u0131labilecek en temel mesaj a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["Samimi iman ve ibadet, mutlaka yetimi g\u00f6zetmek ve yard\u0131mla\u015fmakla b\u00fct\u00fcnle\u015fmelidir.", "Sadece \u015feklen namaz k\u0131lmak yeterlidir, yard\u0131mla\u015fma \u015fart de\u011fildir.", "Kom\u015fulara g\u00fcnl\u00fck e\u015fya \u00f6d\u00fcn\u00e7 vermek do\u011fru de\u011fildir.", "Yard\u0131mlar insanlar\u0131n \u00f6vg\u00fcs\u00fcn\u00fc kazanmak i\u00e7in a\u00e7\u0131k\u00e7a ilan edilmelidir."], "dogru": 0, "aciklama": "Maun suresi, Allah'a (cc) samimi kulluk (ihlas) ile toplumsal yard\u0131mla\u015fman\u0131n birbirinden ayr\u0131lamayaca\u011f\u0131n\u0131 vurgular."}];
+
+    var aktifSorular = [];
+    var isShuffled = false;
+    var currentView = 'board';
+    var modeCount = 1;
+    var teams = [];
+    var currentTeam = 0;
+    var soloStats = { score: 0, correct: 0, wrong: 0 };
+    var usedQuestions = {};
+    var activeQuestionIndex = null;
+    var answered = false;
+    var soundOn = true;
+    var activeFilter = 'Tümü';
+
+    var testPool = [];
+    var testIdx = 0;
+    var testAnswered = false;
+    var testCorrect = 0;
+    var testWrong = 0;
+
+    var audioCtx = null;
+    function playTone(freq, duration, type) {
+      if (!type) type = 'sine';
+      if (!soundOn) return;
+      try {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.12);
+      setTimeout(function() { playTone(659.25, 0.12); }, 110);
+      setTimeout(function() { playTone(783.99, 0.28); }, 220);
+    }
+
+    function playWrong() {
+      playTone(240, 0.2, 'sawtooth');
+      setTimeout(function() { playTone(180, 0.3, 'sawtooth'); }, 180);
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? 'Ses: Açık' : 'Ses: Kapalı';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function() {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      }
+    }
+
+    function cloneQuestions() {
+      var list = [];
+      for (var i = 0; i < orijinalSorular.length; i++) {
+        var q = orijinalSorular[i];
+        list.push({
+          id: i + 1,
+          konu: q.konu,
+          soru: q.soru,
+          secenekler: q.secenekler.slice(),
+          dogru: q.dogru,
+          aciklama: q.aciklama
+        });
+      }
+      return list;
+    }
+
+    function shuffleArray(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function shuffleQuestionOptions(q) {
+      var pairs = [];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        pairs.push({ text: q.secenekler[i], isCorrect: i === q.dogru });
+      }
+      shuffleArray(pairs);
+      q.secenekler = [];
+      for (var k = 0; k < pairs.length; k++) {
+        q.secenekler.push(pairs[k].text);
+        if (pairs[k].isCorrect) q.dogru = k;
+      }
+    }
+
+    function shuffleQuestions() {
+      aktifSorular = cloneQuestions();
+      shuffleArray(aktifSorular);
+      for (var i = 0; i < aktifSorular.length; i++) {
+        shuffleQuestionOptions(aktifSorular[i]);
+      }
+      isShuffled = true;
+      document.getElementById('shuffleBadge').classList.add('show');
+      usedQuestions = {};
+      setupPlayers();
+      renderBoard();
+      if (currentView === 'test') {
+        startTest(false);
+      }
+      playTone(440, 0.08);
+      setTimeout(function() { playTone(660, 0.12); }, 80);
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('tabBoard').classList.toggle('active', view === 'board');
+      document.getElementById('tabTest').classList.toggle('active', view === 'test');
+      document.getElementById('boardView').classList.toggle('hidden', view !== 'board');
+      document.getElementById('testView').classList.toggle('hidden', view !== 'test');
+      if (view === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setFilter(topic, btn) {
+      activeFilter = topic;
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setupPlayers() {
+      modeCount = parseInt(document.getElementById('gameMode').value, 10);
+      soloStats = { score: 0, correct: 0, wrong: 0 };
+      teams = [];
+      for (var i = 1; i <= modeCount; i++) {
+        teams.push({ name: i + '. Grup', score: 0 });
+      }
+      currentTeam = 0;
+      renderScoreboard();
+    }
+
+    function renderScoreboard() {
+      var area = document.getElementById('scoreboardArea');
+      if (modeCount === 1) {
+        area.innerHTML =
+          '<div class="solo-bar">' +
+            '<div class="solo-stat"><span>MOD</span><strong style="font-size:1.1rem;">Bireysel</strong></div>' +
+            '<div class="solo-stat ok"><span>DOĞRU</span><strong>' + soloStats.correct + '</strong></div>' +
+            '<div class="solo-stat no"><span>YANLIŞ</span><strong>' + soloStats.wrong + '</strong></div>' +
+            '<div class="solo-stat"><span>TOPLAM PUAN</span><strong>' + soloStats.score + '</strong></div>' +
+          '</div>';
+      } else {
+        var sb = document.createElement('div');
+        sb.className = 'scoreboard';
+        for (var idx = 0; idx < teams.length; idx++) {
+          (function(index) {
+            var t = teams[index];
+            var div = document.createElement('div');
+            div.className = 'team-card' + (index === currentTeam ? ' active' : '');
+            div.onclick = function() { currentTeam = index; renderScoreboard(); };
+            div.innerHTML =
+              '<div class="team-name">' + t.name + '</div>' +
+              '<div class="team-score">' + t.score + '</div>' +
+              '<div class="turn-badge">SIRA BU GRUPTA</div>';
+            sb.appendChild(div);
+          })(idx);
+        }
+        area.innerHTML = '';
+        area.appendChild(sb);
+      }
+    }
+
+    function getFilteredQuestions() {
+      var res = [];
+      for (var i = 0; i < aktifSorular.length; i++) {
+        if (activeFilter === 'Tümü' || aktifSorular[i].konu === activeFilter) {
+          res.push(aktifSorular[i]);
+        }
+      }
+      return res;
+    }
+
+    function renderBoard() {
+      var board = document.getElementById('board');
+      board.innerHTML = '';
+      var filtered = getFilteredQuestions();
+      var solvedInFilter = 0;
+      for (var i = 0; i < filtered.length; i++) {
+        if (usedQuestions[filtered[i].id]) solvedInFilter++;
+      }
+      document.getElementById('progressPill').textContent = 'Çözülen: ' + solvedInFilter + ' / ' + filtered.length;
+
+      for (var displayIdx = 0; displayIdx < filtered.length; displayIdx++) {
+        (function(s, num) {
+          var tile = document.createElement('div');
+          var isUsed = !!usedQuestions[s.id];
+          tile.className = 'q-tile' + (isUsed ? ' used' : '');
+          tile.innerHTML = num + '<span>' + (isUsed ? 'Çözüldü' : s.konu) + '</span>';
+          if (!isUsed) {
+            tile.onclick = function() { openQuestion(s, num); };
+          }
+          board.appendChild(tile);
+        })(filtered[displayIdx], displayIdx + 1);
+      }
+    }
+
+    function openQuestion(q, displayNum) {
+      activeQuestionIndex = q;
+      answered = false;
+      var headerLabel = modeCount === 1 ? ('Soru ' + displayNum) : ('Soru ' + displayNum + ' • ' + teams[currentTeam].name);
+      document.getElementById('qNumber').textContent = headerLabel;
+      document.getElementById('qTopic').textContent = q.konu;
+      document.getElementById('qText').textContent = q.soru;
+      var fb = document.getElementById('qFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      var opts = document.getElementById('qOptions');
+      opts.innerHTML = '';
+      var letters = ['A', 'B', 'C', 'D'];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        (function(optIdx, text) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = letters[optIdx] + ') ' + text;
+          btn.onclick = function() { checkBoardAnswer(optIdx, btn); };
+          opts.appendChild(btn);
+        })(i, q.secenekler[i]);
+      }
+
+      document.getElementById('qModal').classList.add('open');
+    }
+
+    function checkBoardAnswer(selectedIdx, btn) {
+      if (answered) return;
+      answered = true;
+      var q = activeQuestionIndex;
+      var allBtns = document.querySelectorAll('#qOptions .opt-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+      }
+
+      var fb = document.getElementById('qFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = 'Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = 'Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      usedQuestions[q.id] = true;
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      renderBoard();
+    }
+
+    function closeQuestion() {
+      document.getElementById('qModal').classList.remove('open');
+    }
+
+    function startTest(forceShuffle) {
+      if (forceShuffle) {
+        aktifSorular = cloneQuestions();
+        shuffleArray(aktifSorular);
+        for (var i = 0; i < aktifSorular.length; i++) {
+          shuffleQuestionOptions(aktifSorular[i]);
+        }
+        isShuffled = true;
+        document.getElementById('shuffleBadge').classList.add('show');
+      }
+
+      var limit = parseInt(document.getElementById('testLimit').value, 10);
+      var filtered = getFilteredQuestions();
+      testPool = filtered.slice(0, Math.min(limit, filtered.length));
+      testIdx = 0;
+      testCorrect = 0;
+      testWrong = 0;
+      setupPlayers();
+
+      document.getElementById('testActiveArea').classList.remove('hidden');
+      document.getElementById('testResultArea').classList.add('hidden');
+      renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+      var q = testPool[testIdx];
+      testAnswered = false;
+      var pct = Math.round((testIdx / testPool.length) * 100);
+      document.getElementById('testBarFill').style.width = pct + '%';
+      document.getElementById('progressPill').textContent = 'Test: ' + (testIdx + 1) + ' / ' + testPool.length;
+
+      var headerLabel = modeCount === 1
+        ? ('Soru ' + (testIdx + 1) + ' / ' + testPool.length)
+        : ('Soru ' + (testIdx + 1) + ' / ' + testPool.length + ' • ' + teams[currentTeam].name);
+      document.getElementById('tNumber').textContent = headerLabel;
+      document.getElementById('tTopic').textContent = q.konu;
+      document.getElementById('tText').textContent = q.soru;
+
+      var fb = document.getElementById('tFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      var nextBtn = document.getElementById('tNextBtn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = (testIdx === testPool.length - 1) ? 'Testi Bitir' : 'Sonraki Soru';
+      document.getElementById('tHint').textContent = 'Cevabınızı seçin.';
+
+      var opts = document.getElementById('tOptions');
+      opts.innerHTML = '';
+      var letters = ['A', 'B', 'C', 'D'];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        (function(optIdx, text) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = letters[optIdx] + ') ' + text;
+          btn.onclick = function() { checkTestAnswer(optIdx, btn); };
+          opts.appendChild(btn);
+        })(i, q.secenekler[i]);
+      }
+    }
+
+    function checkTestAnswer(selectedIdx, btn) {
+      if (testAnswered) return;
+      testAnswered = true;
+      var q = testPool[testIdx];
+      var allBtns = document.querySelectorAll('#tOptions .opt-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+      }
+
+      var fb = document.getElementById('tFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        testCorrect++;
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = 'Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        testWrong++;
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = 'Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      document.getElementById('tNextBtn').disabled = false;
+      document.getElementById('tHint').textContent = 'Devam etmek için butona tıklayın.';
+    }
+
+    function nextTestQuestion() {
+      if (testIdx < testPool.length - 1) {
+        testIdx++;
+        renderTestQuestion();
+      } else {
+        showTestResults();
+      }
+    }
+
+    function showTestResults() {
+      document.getElementById('testBarFill').style.width = '100%';
+      document.getElementById('testActiveArea').classList.add('hidden');
+      var resArea = document.getElementById('testResultArea');
+      resArea.classList.remove('hidden');
+
+      var percent = Math.round((testCorrect / testPool.length) * 100);
+      var extraHtml = '';
+      if (modeCount > 1) {
+        var sorted = teams.slice().sort(function(a, b) { return b.score - a.score; });
+        extraHtml = '<div style="margin:16px 0; text-align:left; max-width:420px; margin-left:auto; margin-right:auto;">';
+        for (var i = 0; i < sorted.length; i++) {
+          var t = sorted[i];
+          var bg = i === 0 ? '#fef3c7' : '#f8fafc';
+          var prefix = i === 0 ? '1. (Birinci) ' : ((i + 1) + '. ');
+          extraHtml += '<div style="display:flex; justify-content:space-between; padding:10px 14px; background:' + bg + '; border-radius:10px; margin-bottom:6px; font-weight:700;"><span>' + prefix + t.name + '</span><span>' + t.score + ' Puan</span></div>';
+        }
+        extraHtml += '</div>';
+      }
+
+      resArea.innerHTML =
+        '<h2>Test Tamamlandı!</h2>' +
+        '<div class="result-grid">' +
+          '<div class="res-card"><span>TOPLAM SORU</span><strong>' + testPool.length + '</strong></div>' +
+          '<div class="res-card"><span>DOĞRU</span><strong style="color:var(--success)">' + testCorrect + '</strong></div>' +
+          '<div class="res-card"><span>YANLIŞ</span><strong style="color:var(--danger)">' + testWrong + '</strong></div>' +
+          '<div class="res-card"><span>BAŞARI ORANI</span><strong style="color:var(--primary)">%' + percent + '</strong></div>' +
+        '</div>' +
+        extraHtml +
+        '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">' +
+          '<button class="btn-purple" onclick="startTest(true)">Karışık Yeni Test Başlat</button>' +
+          '<button class="btn-primary" onclick="startTest(false)">Aynı Testi Tekrar Çöz</button>' +
+        '</div>';
+    }
+
+    function resetAll() {
+      aktifSorular = cloneQuestions();
+      isShuffled = false;
+      document.getElementById('shuffleBadge').classList.remove('show');
+      usedQuestions = {};
+      setupPlayers();
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function initApp() {
+      aktifSorular = cloneQuestions();
+      setupPlayers();
+      renderBoard();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
