@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>5. Sınıf 2. Ünite: Namaz İbadeti - 50 Soruluk Etkinlik</title>
+  <style>
+    :root {
+      --bg: #eef4fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-light: #3b82f6;
+      --accent: #f97316;
+      --purple: #7c3aed;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+    body { padding: 12px; }
+    body.focus-mode { padding: 6px; }
+    body.focus-mode header,
+    body.focus-mode .mode-switcher,
+    body.focus-mode .toolbar { display: none !important; }
+    body.focus-mode #focusExitBar { display: flex !important; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Odak Modu Çıkış Çubuğu (Google Sites iframe içinde de çalışır) */
+    #focusExitBar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 3px 0 0; font-size: 0.85rem; opacity: 0.92; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    button, select {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s, opacity 0.14s;
+      font-size: 0.88rem;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    .btn-light { background: rgba(255,255,255,0.2); color: white; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+
+    /* Giriş (Ana Menü) Kartı */
+    .welcome-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin-top: 14px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    .welcome-card h2 { color: var(--primary); margin: 0 0 8px; font-size: 1.6rem; }
+    .welcome-card p { color: var(--muted); margin: 0 0 20px; font-size: 0.96rem; }
+    .start-main-btn {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      font-size: 1.05rem;
+      padding: 12px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+      margin-bottom: 20px;
+    }
+    .mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+    .mode-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.18s;
+      text-align: center;
+    }
+    .mode-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.14);
+    }
+    .mode-card h3 { margin: 0 0 6px; color: var(--primary); font-size: 1.05rem; }
+    .mode-card small { color: var(--muted); font-size: 0.85rem; display: block; }
+    .welcome-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .welcome-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    /* Oyun Üst Barı */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 8px;
+      background: white;
+      padding: 8px 12px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn { background: #f1f5f9; color: var(--text); padding: 8px 14px; border-radius: 10px; }
+    .tab-btn.active { background: var(--primary); color: white; }
+    .shuffle-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .shuffle-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: #ede9fe;
+      color: var(--purple);
+      display: none;
+    }
+    .shuffle-badge.show { display: inline-block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter-btn {
+      background: white;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .progress-pill {
+      background: white;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.84rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Skorboard */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      border: 3px solid transparent;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+    .team-card.active { border-color: var(--accent); background: #fff7ed; }
+    .team-name { font-weight: 700; font-size: 0.92rem; }
+    .team-score { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .turn-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      background: var(--accent);
+      color: white;
+      padding: 2px 7px;
+      border-radius: 99px;
+      visibility: hidden;
+    }
+    .team-card.active .turn-badge { visibility: visible; }
+
+    .solo-bar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--primary);
+    }
+    .solo-stat { text-align: center; }
+    .solo-stat span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .solo-stat strong { font-size: 1.2rem; color: var(--primary); }
+    .solo-stat.ok strong { color: var(--success); }
+    .solo-stat.no strong { color: var(--danger); }
+
+    /* Tahta (Kutu Seçme) */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .q-tile {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      border-radius: 12px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.18);
+      padding: 4px;
+      text-align: center;
+    }
+    .q-tile span { font-size: 0.62rem; font-weight: 500; opacity: 0.92; margin-top: 2px; line-height: 1.1; }
+    .q-tile:hover:not(.used) { transform: scale(1.05); }
+    .q-tile.used { background: #cbd5e1; color: #64748b; cursor: default; box-shadow: none; }
+
+    /* Sıralı Test Kartı */
+    .test-container {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .test-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .test-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #3b82f6);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .test-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+    }
+
+    /* Soru ve Şıklar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 18px;
+      max-width: 820px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-height: 94dvh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .topic-tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .q-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.42;
+      margin-bottom: 16px;
+    }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; color: #166534; }
+    .feedback.no { background: #fee2e2; color: #991b1b; }
+    .modal-footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .result-box { text-align: center; padding: 14px 6px; }
+    .result-box h2 { color: var(--primary); margin-top: 0; font-size: 1.6rem; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .res-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+    .res-card span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .res-card strong { font-size: 1.6rem; color: var(--text); }
+    .hidden { display: none !important; }
+
+    /* MOBİL TEK EKRAN SIKILAŞTIRMASI (Kaydırmayı en aza indirir) */
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      header { padding: 10px 12px; border-radius: 12px; }
+      header h1 { font-size: 1rem; }
+      header p { font-size: 0.74rem; }
+      button, select { padding: 6px 10px; font-size: 0.8rem; }
+      .mode-cards { grid-template-columns: 1fr; gap: 8px; }
+      .welcome-card { padding: 16px 12px; }
+      .welcome-card h2 { font-size: 1.25rem; }
+      .test-container { padding: 12px; border-radius: 14px; }
+      .test-settings { margin-bottom: 8px; padding-bottom: 8px; font-size: 0.8rem; }
+      .modal { padding: 14px; border-radius: 14px; }
+      .q-text { font-size: 0.98rem; line-height: 1.35; margin-bottom: 10px; }
+      .options { grid-template-columns: 1fr; gap: 7px; }
+      .opt-btn { padding: 9px 11px; font-size: 0.88rem; line-height: 1.25; }
+      .feedback { margin-top: 8px; padding: 8px 10px; font-size: 0.82rem; }
+      .modal-footer { margin-top: 10px; }
+      .board-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+      .q-tile { height: 58px; font-size: 1.15rem; }
+      .solo-bar { padding: 6px 8px; }
+      .solo-stat strong { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="focusExitBar">
+      <span>5. Sınıf 2. Ünite: Namaz İbadeti</span>
+      <button class="btn-light" onclick="toggleFullscreen()">Tam Ekrandan Çık</button>
+    </div>
+
+    <header>
+      <div>
+        <h1>5. Sınıf Din Kültürü ve Ahlak Bilgisi</h1>
+        <p>2. Ünite: Namaz İbadeti • 50 Soruluk Etkileşimli Etkinlik</p>
+      </div>
+      <div class="controls">
+        <button class="btn-light" id="fsBtn" onclick="toggleFullscreen()">Tam Ekran</button>
+        <button class="btn-light" id="soundBtn" onclick="toggleSound()">Ses: Açık</button>
+        <button class="btn-light" onclick="goHome()">Ana Menü</button>
+      </div>
+    </header>
+
+    <!-- ANA MENÜ (GİRİŞ EKRANI) -->
+    <div id="welcomeScreen" class="welcome-card">
+      <h2>Namaz Ünitesi 50 Soruluk Bilgi Yarışması</h2>
+      <p>Namaz ibadeti, namaz çeşitleri, abdest, gusül, teyemmüm, namazın şartları, rekat sayıları ve Tahiyyat duası</p>
+      <button class="start-main-btn" onclick="startGame()">ETKİNLİĞE BAŞLA</button>
+
+      <div class="mode-cards">
+        <div class="mode-card selected" id="cardSolo" onclick="selectStartMode('solo')">
+          <h3>Bireysel Çalışma</h3>
+          <small>Soruları kendi hızında sıralı test veya kutu seçerek çöz, açıklamaları gör</small>
+        </div>
+        <div class="mode-card" id="cardGroup" onclick="selectStartMode('group')">
+          <h3>Sınıf / Grup Yarışması</h3>
+          <small>Akıllı tahtada 2, 3, 4 veya 5 grup halinde puanlı yarışın</small>
+        </div>
+      </div>
+
+      <div class="welcome-options">
+        <div id="groupSelectWrap" class="hidden">
+          <span>Grup Sayısı:</span>
+          <select id="startGroupCount" style="background:#f1f5f9; color:#1e293b; margin-left:4px;">
+            <option value="2">2 Grup</option>
+            <option value="3" selected>3 Grup</option>
+            <option value="4">4 Grup</option>
+            <option value="5">5 Grup</option>
+          </select>
+        </div>
+        <label>
+          <input type="checkbox" id="startShuffleCheck" checked />
+          Soruları ve Şıkları Karıştır
+        </label>
+        <label>
+          <span>Başlangıç Görünümü:</span>
+          <select id="startViewSelect" style="background:#f1f5f9; color:#1e293b;">
+            <option value="test" selected>Sıralı Test Modu</option>
+            <option value="board">Kutu Seçme (Tahta)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- OYUN EKRANI -->
+    <div id="gameScreen" class="hidden">
+      <div class="mode-switcher">
+        <div class="mode-tabs">
+          <button class="tab-btn" id="tabBoard" onclick="switchView('board')">Kutu Seçme (Tahta)</button>
+          <button class="tab-btn active" id="tabTest" onclick="switchView('test')">Sıralı Test Modu</button>
+        </div>
+        <div class="shuffle-group">
+          <select id="gameMode" onchange="setupPlayers()" style="background:#f1f5f9; color:#1e293b;">
+            <option value="1" selected>Bireysel</option>
+            <option value="2">2 Grup</option>
+            <option value="3">3 Grup</option>
+            <option value="4">4 Grup</option>
+            <option value="5">5 Grup</option>
+          </select>
+          <span class="shuffle-badge" id="shuffleBadge">Karışık Sıra</span>
+          <button class="btn-purple" onclick="shuffleQuestions()">Soruları Karıştır</button>
+          <button class="btn-outline" onclick="resetAll()">Sıfırla</button>
+        </div>
+      </div>
+
+      <div id="scoreboardArea" style="margin: 8px 0;"></div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" onclick="setFilter('Tümü', this)">Tümü (50)</button>
+          <button class="filter-btn" onclick="setFilter('Namaz İbadeti', this)">Namaz İbadeti (10)</button>
+          <button class="filter-btn" onclick="setFilter('Abdest, Gusül, Teyemmüm', this)">Abdest, Gusül, Teyemmüm (12)</button>
+          <button class="filter-btn" onclick="setFilter('Namazın Şartları', this)">Namazın Şartları (10)</button>
+          <button class="filter-btn" onclick="setFilter('Namaz Çeşitleri ve Rekatlar', this)">Çeşitler ve Rekatlar (12)</button>
+          <button class="filter-btn" onclick="setFilter('Tahiyyat Duası ve Dualar', this)">Tahiyyat ve Dualar (6)</button>
+        </div>
+        <div class="progress-pill" id="progressPill">Çözülen: 0 / 50</div>
+      </div>
+
+      <div id="boardView" class="hidden">
+        <div class="board-grid" id="board"></div>
+      </div>
+
+      <div id="testView">
+        <div class="test-container">
+          <div class="test-settings">
+            <div>
+              <strong>Soru Sayısı:</strong>
+              <select id="testLimit" onchange="startTest(false)" style="background:#f1f5f9; color:#1e293b; margin-left:4px;">
+                <option value="10">10 Soru</option>
+                <option value="20" selected>20 Soru</option>
+                <option value="30">30 Soru</option>
+                <option value="999">Tümü (50)</option>
+              </select>
+            </div>
+            <button class="btn-outline" onclick="startTest(true)">Karışık Yeni Test</button>
+          </div>
+
+          <div id="testActiveArea">
+            <div class="test-bar-wrap"><div class="test-bar-fill" id="testBarFill"></div></div>
+            <div class="modal-top">
+              <span id="tNumber">Soru 1 / 20</span>
+              <span class="topic-tag" id="tTopic">Namaz İbadeti</span>
+            </div>
+            <div class="q-text" id="tText"></div>
+            <div class="options" id="tOptions"></div>
+            <div class="feedback" id="tFeedback"></div>
+            <div class="modal-footer">
+              <span id="tHint" style="color:var(--muted); font-size:0.84rem;">Cevabınızı seçin.</span>
+              <button class="btn-primary" id="tNextBtn" onclick="nextTestQuestion()" disabled>Sonraki Soru</button>
+            </div>
+          </div>
+
+          <div id="testResultArea" class="result-box hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tahta Soru Modalı -->
+  <div class="modal-backdrop" id="qModal">
+    <div class="modal">
+      <div class="modal-top">
+        <span id="qNumber">Soru 1</span>
+        <span class="topic-tag" id="qTopic">Namaz İbadeti</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button class="btn-primary" onclick="closeQuestion()">Tahtaya Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var orijinalSorular = [{"konu": "Namaz \u0130badeti", "soru": "Arap\u00e7ada 'sal\u00e2t' kelimesiyle ifade edilen namaz, s\u00f6zl\u00fckte a\u015fa\u011f\u0131daki anlamlardan hangisine gelir?", "secenekler": ["Dua etmek, ba\u011f\u0131\u015flanma dilemek ve y\u00f6nelmek", "Yolculu\u011fa \u00e7\u0131kmak ve ziyaret etmek", "Oru\u00e7 tutmak ve sabretmek", "Payla\u015fmak ve yard\u0131mla\u015fmak"], "dogru": 0, "aciklama": "Namaz\u0131n Arap\u00e7a kar\u015f\u0131l\u0131\u011f\u0131 olan 'sal\u00e2t' s\u00f6zl\u00fckte dua etmek, rahmet ve ba\u011f\u0131\u015flanma dilemek anlamlar\u0131na gelir."}, {"konu": "Namaz \u0130badeti", "soru": "\u0130slam'\u0131n be\u015f temel \u015fart\u0131ndan biri olan be\u015f vakit namaz, hangi peygamberimiz zaman\u0131nda ve hangi \u00f6nemli olayda farz k\u0131l\u0131nm\u0131\u015ft\u0131r?", "secenekler": ["Hz. Muhammed (sav) - Mira\u00e7 Gecesi", "Hz. \u0130brahim (as) - K\u00e2be'nin in\u015fas\u0131", "Hz. Musa (as) - Sina Da\u011f\u0131", "Hz. Muhammed (sav) - Hicret gecesi"], "dogru": 0, "aciklama": "Be\u015f vakit namaz, Hicret'ten \u00f6nce ger\u00e7ekle\u015fen Mira\u00e7 Gecesi'nde farz k\u0131l\u0131nm\u0131\u015ft\u0131r."}, {"konu": "Namaz \u0130badeti", "soru": "A\u015fa\u011f\u0131dakilerden hangisi bir kimseye namaz\u0131n farz olmas\u0131n\u0131n \u015fartlar\u0131ndan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["M\u00fcsl\u00fcman olmak", "Ak\u0131ll\u0131 olmak", "Ergenlik \u00e7a\u011f\u0131na girmi\u015f olmak", "Zengin olmak"], "dogru": 3, "aciklama": "Namaz beden ile yap\u0131lan bir ibadettir; zengin olma \u015fart\u0131 yoktur. M\u00fcsl\u00fcman, ak\u0131ll\u0131 ve ergen olmak yeterlidir."}, {"konu": "Namaz \u0130badeti", "soru": "Hz. Muhammed (sav), 'Namaz dinin ...' hadisinde namaz\u0131 neye benzetmi\u015ftir?", "secenekler": ["Dire\u011fidir", "G\u00f6lgesidir", "S\u00fcs\u00fcd\u00fcr", "Yolcusudur"], "dogru": 0, "aciklama": "Hz. Peygamber, 'Namaz dinin dire\u011fidir.' buyurarak namaz\u0131n \u0130slam'daki temel yerini vurgulam\u0131\u015ft\u0131r."}, {"konu": "Namaz \u0130badeti", "soru": "Kur'an-\u0131 Kerim'de '\u015e\u00fcphesiz namaz, insan\u0131 hay\u00e2s\u0131zl\u0131ktan ve k\u00f6t\u00fcl\u00fckten al\u0131koyar.' (Ankebut suresi, 45. ayet) buyrulmas\u0131 namaz\u0131n hangi y\u00f6n\u00fcn\u00fc vurgular?", "secenekler": ["\u0130nsan\u0131n ahlak\u0131n\u0131 g\u00fczelle\u015ftirdi\u011fini", "Sadece camide k\u0131l\u0131nmas\u0131 gerekti\u011fini", "Yaln\u0131zca ya\u015fl\u0131lara farz oldu\u011funu", "Mal ile yap\u0131lan bir ibadet oldu\u011funu"], "dogru": 0, "aciklama": "Bilin\u00e7le k\u0131l\u0131nan namaz, insana Allah'\u0131n (cc) huzurunda oldu\u011fu bilincini vererek onu k\u00f6t\u00fc davran\u0131\u015flardan uzakla\u015ft\u0131r\u0131r."}, {"konu": "Namaz \u0130badeti", "soru": "Hz. Peygamber'in 'Birinizin kap\u0131s\u0131n\u0131n \u00f6n\u00fcnden g\u00fcnde be\u015f defa y\u0131kand\u0131\u011f\u0131 bir nehir aksa, \u00fczerinde hi\u00e7 kir kal\u0131r m\u0131?' benzetmesiyle anlatt\u0131\u011f\u0131 ibadet hangisidir?", "secenekler": ["Be\u015f vakit namaz", "Ramazan orucu", "Zek\u00e2t ibadeti", "Kurban kesmek"], "dogru": 0, "aciklama": "Hz. Peygamber, g\u00fcnde be\u015f vakit k\u0131l\u0131nan namaz\u0131n insan\u0131 k\u00fc\u00e7\u00fck g\u00fcnahlardan ve manevi kirlerden ar\u0131nd\u0131rd\u0131\u011f\u0131n\u0131 bu \u00f6rnekle a\u00e7\u0131klam\u0131\u015ft\u0131r."}, {"konu": "Namaz \u0130badeti", "soru": "A\u015fa\u011f\u0131dakilerden hangisi namaz ibadetinin insana kazand\u0131rd\u0131\u011f\u0131 al\u0131\u015fkanl\u0131klardan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Zaman\u0131 planl\u0131 ve d\u00fczenli kullanmak", "Maddi ve manevi temizli\u011fe \u00f6zen g\u00f6stermek", "\u0130nsanlarla kibirlenerek \u00fcst\u00fcnl\u00fck taslamak", "Allah'a (cc) \u015f\u00fckretme bilinci kazanmak"], "dogru": 2, "aciklama": "Namaz, insana tevazu (al\u00e7akg\u00f6n\u00fcll\u00fcl\u00fck), temizlik, zaman bilinci ve \u015f\u00fck\u00fcr al\u0131\u015fkanl\u0131\u011f\u0131 kazand\u0131r\u0131r."}, {"konu": "Namaz \u0130badeti", "soru": "Cemaatle k\u0131l\u0131nan namazlar\u0131n toplumsal a\u00e7\u0131dan en \u00f6nemli faydas\u0131 a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["M\u00fcsl\u00fcmanlar aras\u0131nda birlik, beraberlik ve karde\u015flik ba\u011flar\u0131n\u0131 g\u00fc\u00e7lendirmesi", "Namaz\u0131n rekat say\u0131s\u0131n\u0131 azaltmas\u0131", "Abdest alma \u015fart\u0131n\u0131 kald\u0131rmas\u0131", "Sadece tek ba\u015f\u0131na ibadet etmeyi \u00f6\u011fretmesi"], "dogru": 0, "aciklama": "Cemaatle namazda insanlar zengin-fakir ayr\u0131m\u0131 olmadan ayn\u0131 safta durarak karde\u015flik ve dayan\u0131\u015fma duygular\u0131n\u0131 peki\u015ftirir."}, {"konu": "Namaz \u0130badeti", "soru": "Namaz vakitlerinin girdi\u011fini M\u00fcsl\u00fcmanlara duyurmak i\u00e7in okunan \u00e7a\u011fr\u0131ya ne ad verilir?", "secenekler": ["Ezan", "Kamet", "Hutbe", "Salavat"], "dogru": 0, "aciklama": "Ezan, namaz vaktinin girdi\u011fini ilan etmek ve M\u00fcsl\u00fcmanlar\u0131 namaza davet etmek i\u00e7in okunur."}, {"konu": "Namaz \u0130badeti", "soru": "Farz namazlara ba\u015flamadan hemen \u00f6nce okunan ve ezan\u0131n s\u00f6zlerine 'Kad k\u00e2meti's-sal\u00e2h' ifadesi eklenerek s\u00f6ylenen \u00e7a\u011fr\u0131ya ne denir?", "secenekler": ["Kamet", "Telbiye", "Te\u015frik tekbiri", "Kunut"], "dogru": 0, "aciklama": "Kamet, farz namazlara (cuma namaz\u0131 hari\u00e7) ba\u015flamadan hemen \u00f6nce okunur."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "A\u015fa\u011f\u0131dakilerden hangisi abdestin farzlar\u0131ndan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Y\u00fcz\u00fc y\u0131kamak", "Kollar\u0131 dirseklerle beraber y\u0131kamak", "Ba\u015f\u0131n d\u00f6rtte birini meshetmek", "A\u011fza ve burna su vermek"], "dogru": 3, "aciklama": "Abdestin 4 farz\u0131: Y\u00fcz\u00fc y\u0131kamak, kollar\u0131 dirseklerle beraber y\u0131kamak, ba\u015f\u0131n d\u00f6rtte birini meshetmek ve ayaklar\u0131 topuklarla beraber y\u0131kamakt\u0131r. A\u011fza ve burna su vermek abdestin s\u00fcnnetidir."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Abdest al\u0131rken organlar\u0131n y\u0131kanma s\u0131ras\u0131 a\u015fa\u011f\u0131dakilerden hangisinde do\u011fru verilmi\u015ftir?", "secenekler": ["Eller - A\u011f\u0131z ve Burun - Y\u00fcz - Kollar - Ba\u015f, Kulak, Boyun - Ayaklar", "Ayaklar - Y\u00fcz - Eller - Kollar - Ba\u015f", "Y\u00fcz - Ayaklar - A\u011f\u0131z - Kollar - Ba\u015f", "Kollar - Eller - Y\u00fcz - Ayaklar - Kulaklar"], "dogru": 0, "aciklama": "Abdestte eller bileklere kadar y\u0131kan\u0131r, a\u011fza ve burna su verilir, y\u00fcz ve kollar y\u0131kan\u0131r, ba\u015f-kulak-boyun meshedilir ve son olarak ayaklar y\u0131kan\u0131r."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "A\u015fa\u011f\u0131daki durumlardan hangisi abdesti BOZMAZ?", "secenekler": ["Uyumak", "V\u00fccudun herhangi bir yerinden kan \u00e7\u0131k\u0131p akmas\u0131", "Tuvalet ihtiyac\u0131n\u0131 gidermek", "Namaz d\u0131\u015f\u0131nda g\u00fclmek veya konu\u015fmak"], "dogru": 3, "aciklama": "Namaz d\u0131\u015f\u0131nda g\u00fclmek veya konu\u015fmak abdesti bozmaz. Uyumak, bay\u0131lmak, kan veya irin akmas\u0131 ve tuvalet ihtiyac\u0131 abdesti bozar."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "A\u015fa\u011f\u0131dakilerden hangisi abdest al\u0131rken dikkat edilmesi gereken s\u00fcnnet ve edeplerden biridir?", "secenekler": ["Suyu israf etmemek ve sa\u011f taraftan ba\u015flamak", "Sadece sol eli y\u0131kamak", "Niyet etmeden h\u0131zl\u0131ca bitirmek", "Besmele \u00e7ekmemek"], "dogru": 0, "aciklama": "Abdeste niyet ve besmele ile ba\u015flamak, sa\u011f organlardan ba\u015flamak, organlar\u0131 \u00fc\u00e7er kez y\u0131kamak ve suyu israf etmemek s\u00fcnnettir."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "T\u00fcm v\u00fccudu kuru yer kalmayacak \u015fekilde y\u0131kayarak yap\u0131lan temizli\u011fe ne ad verilir?", "secenekler": ["Gus\u00fcl (Boy abdesti)", "Teyemm\u00fcm", "Mesh", "\u0130stibra"], "dogru": 0, "aciklama": "A\u011fza ve burna su verip t\u00fcm bedeni kuru yer kalmayacak \u015fekilde y\u0131kamaya gus\u00fcl (boy abdesti) denir."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Gus\u00fcl abdestinin farzlar\u0131 a\u015fa\u011f\u0131dakilerden hangisinde eksiksiz olarak verilmi\u015ftir?", "secenekler": ["A\u011fza su vermek, burna su vermek, b\u00fct\u00fcn v\u00fccudu kuru yer kalmayacak \u015fekilde y\u0131kamak", "Y\u00fcz\u00fc y\u0131kamak, kollar\u0131 y\u0131kamak, ba\u015f\u0131 meshetmek", "Niyet etmek, elleri topra\u011fa vurmak, y\u00fcz\u00fc meshetmek", "Sadece ba\u015f\u0131 ve ayaklar\u0131 y\u0131kamak"], "dogru": 0, "aciklama": "Gusl\u00fcn 3 farz\u0131 vard\u0131r: A\u011fza bolca su vermek, burna su \u00e7ekip temizlemek ve t\u00fcm v\u00fccudu kuru yer kalmadan y\u0131kamak."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Suyun bulunmad\u0131\u011f\u0131 veya sa\u011fl\u0131k gibi bir sebeple suyun kullan\u0131lamad\u0131\u011f\u0131 durumlarda temiz toprakla yap\u0131lan abdeste ne ad verilir?", "secenekler": ["Teyemm\u00fcm", "Gus\u00fcl", "Vakit abdesti", "Kaza"], "dogru": 0, "aciklama": "Su bulunmad\u0131\u011f\u0131nda veya suyu kullanmak sa\u011fl\u0131\u011fa zararl\u0131 oldu\u011funda temiz toprak ya da toprak cinsinden bir maddeyle teyemm\u00fcm yap\u0131l\u0131r."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Teyemm\u00fcm\u00fcn farzlar\u0131 a\u015fa\u011f\u0131dakilerden hangisidir?", "secenekler": ["Niyet etmek ve elleri temiz topra\u011fa iki kez vurup \u00f6nce y\u00fcz\u00fc, sonra kollar\u0131 meshetmek", "Y\u00fcz\u00fc, kollar\u0131 ve ayaklar\u0131 suyla y\u0131kamak", "Sadece elleri topra\u011fa s\u00fcr\u00fcp dua etmek", "Ba\u015f\u0131n d\u00f6rtte birini ve ayaklar\u0131 meshetmek"], "dogru": 0, "aciklama": "Teyemm\u00fcm\u00fcn 2 farz\u0131 vard\u0131r: Niyet etmek; elleri temiz topra\u011fa vurup \u00f6nce y\u00fcz\u00fc, ikinci vuru\u015fta ise kollar\u0131 dirseklerle beraber meshetmek."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Teyemm\u00fcmle ilgili a\u015fa\u011f\u0131daki ifadelerden hangisi YANLI\u015eTIR?", "secenekler": ["\u0130slam dininin insanlara sa\u011flad\u0131\u011f\u0131 kolayl\u0131klardan biridir.", "Hem normal abdest hem de gus\u00fcl yerine yap\u0131labilir.", "Su bulundu\u011funda ve kullanma imk\u00e2n\u0131 do\u011fdu\u011funda teyemm\u00fcm bozulur.", "Suyun bol oldu\u011fu normal zamanlarda da keyf\u00ee olarak yap\u0131labilir."], "dogru": 3, "aciklama": "Teyemm\u00fcm yaln\u0131zca su bulunmad\u0131\u011f\u0131nda veya suyun kullan\u0131lmas\u0131na engel bir mazeret (hastal\u0131k vb.) oldu\u011funda yap\u0131l\u0131r."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Abdestli olan bir kimse a\u015fa\u011f\u0131dakilerden hangisini yapabilir?", "secenekler": ["Namaz k\u0131labilir, Kur'an-\u0131 Kerim'e dokunabilir ve K\u00e2be'yi tavaf edebilir.", "Sadece dua edebilir, namaz k\u0131lamaz.", "Yaln\u0131zca cuma namaz\u0131n\u0131 k\u0131labilir.", "Sadece ak\u015fam namaz\u0131n\u0131 k\u0131labilir."], "dogru": 0, "aciklama": "Abdest; namaz k\u0131lmak, K\u00e2be'yi tavaf etmek ve Kur'an-\u0131 Kerim'e dokunmak i\u00e7in gereklidir."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "A\u015fa\u011f\u0131daki durumlardan hangisi teyemm\u00fcm\u00fc bozar?", "secenekler": ["Abdesti bozan herhangi bir durumun ger\u00e7ekle\u015fmesi veya suyun bulunmas\u0131", "G\u00fcl\u00fcmsemek", "Kitap okumak", "Ayakkab\u0131 giymek"], "dogru": 0, "aciklama": "Abdesti bozan her \u015fey teyemm\u00fcm\u00fc de bozar; ayr\u0131ca suyun bulunmas\u0131 veya suyu kullanma engelinin kalkmas\u0131 da teyemm\u00fcm\u00fc sona erdirir."}, {"konu": "Abdest, Gus\u00fcl, Teyemm\u00fcm", "soru": "Abdestin farzlar\u0131 ile gusl\u00fcn farzlar\u0131 kar\u015f\u0131la\u015ft\u0131r\u0131ld\u0131\u011f\u0131nda a\u015fa\u011f\u0131dakilerden hangisi do\u011frudur?", "secenekler": ["A\u011fza ve burna su vermek abdestte s\u00fcnnet, gus\u00fclde farzd\u0131r.", "Ba\u015f\u0131 meshetmek hem abdestte hem gus\u00fclde farzd\u0131r.", "Ayaklar\u0131 y\u0131kamak teyemm\u00fcmde farzd\u0131r.", "Gus\u00fclde niyet etmek gerekmez, a\u011fza su vermek s\u00fcnnettir."], "dogru": 0, "aciklama": "A\u011fza ve burna su vermek normal abdestte s\u00fcnnet iken, gus\u00fcl abdestinin \u00fc\u00e7 farz\u0131ndan ikisidir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz\u0131n haz\u0131rl\u0131k (d\u0131\u015f\u0131ndaki) \u015fartlar\u0131 ve k\u0131l\u0131n\u0131\u015f (i\u00e7indeki) \u015fartlar\u0131 toplam ka\u00e7 tanedir?", "secenekler": ["6 d\u0131\u015f\u0131ndan, 6 i\u00e7inden olmak \u00fczere toplam 12 \u015fartt\u0131r.", "4 d\u0131\u015f\u0131ndan, 4 i\u00e7inden olmak \u00fczere toplam 8 \u015fartt\u0131r.", "5 d\u0131\u015f\u0131ndan, 5 i\u00e7inden olmak \u00fczere toplam 10 \u015fartt\u0131r.", "3 d\u0131\u015f\u0131ndan, 6 i\u00e7inden olmak \u00fczere toplam 9 \u015fartt\u0131r."], "dogru": 0, "aciklama": "Namaz\u0131n 6's\u0131 d\u0131\u015f\u0131ndan (haz\u0131rl\u0131k \u015fartlar\u0131), 6's\u0131 i\u00e7inden (r\u00fck\u00fcnleri) olmak \u00fczere toplam 12 farz\u0131 vard\u0131r."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz\u0131n haz\u0131rl\u0131k \u015fartlar\u0131ndan biri olan 'Hadesten Taharet' ne anlama gelir?", "secenekler": ["Abdesti olmayanlar\u0131n abdest almas\u0131, gereken durumlarda gus\u00fcl veya teyemm\u00fcm yapmas\u0131", "Namaz k\u0131l\u0131nacak yerin ve elbisenin temiz olmas\u0131", "Namazda K\u00e2be y\u00f6n\u00fcne d\u00f6n\u00fclmesi", "Namaz vaktinin girmi\u015f olmas\u0131"], "dogru": 0, "aciklama": "Hadesten taharet, abdestsizlik (hades) h\u00e2lini abdest, gus\u00fcl veya teyemm\u00fcm ile gidermektir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz k\u0131lacak ki\u015finin bedeninin, elbisesinin ve namaz k\u0131laca\u011f\u0131 yerin g\u00f6r\u00fcn\u00fcr kirlerden temiz olmas\u0131na ne ad verilir?", "secenekler": ["Necasetten Taharet", "Hadesten Taharet", "Setr-i Avret", "\u0130stikbal-i K\u0131ble"], "dogru": 0, "aciklama": "Necasetten taharet; beden, elbise ve namaz k\u0131l\u0131nacak mek\u00e2n\u0131n maddi kirlerden (necasetten) ar\u0131nd\u0131r\u0131lmas\u0131d\u0131r."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz k\u0131larken K\u00e2be y\u00f6n\u00fcne d\u00f6nmeye ne ad verilir?", "secenekler": ["\u0130stikbal-i K\u0131ble", "Setr-i Avret", "\u0130ftitah Tekbiri", "K\u0131yam"], "dogru": 0, "aciklama": "Namaz\u0131 Mekke'de bulunan K\u00e2be'ye y\u00f6nelerek k\u0131lmaya '\u0130stikbal-i K\u0131ble' denir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz k\u0131larken dinen \u00f6rt\u00fclmesi gereken yerlerin \u00f6rt\u00fclmesini ifade eden haz\u0131rl\u0131k \u015fart\u0131 hangisidir?", "secenekler": ["Setr-i Avret", "Vakit", "Niyet", "K\u0131raat"], "dogru": 0, "aciklama": "Setr-i avret, namaz k\u0131larken v\u00fccutta \u00f6rt\u00fclmesi gereken yerlerin temiz ve uygun giysilerle \u00f6rt\u00fclmesidir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "A\u015fa\u011f\u0131dakilerden hangisi namaz\u0131n DI\u015eINDAK\u0130 (haz\u0131rl\u0131k) \u015fartlar\u0131ndan biri DE\u011e\u0130LD\u0130R?", "secenekler": ["Vakit", "Niyet", "\u0130stikbal-i K\u0131ble", "R\u00fck\u00fb"], "dogru": 3, "aciklama": "R\u00fck\u00fb, namaz\u0131n d\u0131\u015f\u0131ndaki de\u011fil i\u00e7indeki \u015fartlardan (r\u00fck\u00fcnlerden) biridir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaza 'Allahu Ekber' diyerek ba\u015flamaya ne ad verilir?", "secenekler": ["\u0130ftitah Tekbiri", "K\u0131yam", "K\u0131raat", "Kade-i Ahire"], "dogru": 0, "aciklama": "Namaz\u0131n ilk r\u00fckn\u00fc olan ba\u015flang\u0131\u00e7 tekbirine '\u0130ftitah Tekbiri' denir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namazda ayakta durmaya ve ayaktayken Kur'an-\u0131 Kerim'den ayet veya sure okumaya s\u0131ras\u0131yla ne ad verilir?", "secenekler": ["K\u0131yam - K\u0131raat", "R\u00fck\u00fb - Secde", "K\u0131raat - Kade-i Ahire", "Secde - K\u0131yam"], "dogru": 0, "aciklama": "Namazda ayakta durmaya k\u0131yam, ayakta Kur'an okumaya ise k\u0131raat denir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namazda elleri dizlere koyarak e\u011filmeye 'r\u00fck\u00fb'; al\u0131n, burun, eller, dizler ve ayak parmak u\u00e7lar\u0131n\u0131 yere koymaya ise ne ad verilir?", "secenekler": ["Secde", "K\u0131yam", "Kade-i Ahire", "\u0130ftitah Tekbiri"], "dogru": 0, "aciklama": "Al\u0131n, burun, eller, dizler ve ayak parmak u\u00e7lar\u0131n\u0131n yere konulmas\u0131yla yap\u0131lan r\u00fckne secde denir."}, {"konu": "Namaz\u0131n \u015eartlar\u0131", "soru": "Namaz\u0131n sonunda Ettehiyyat\u00fc duas\u0131n\u0131 okuyacak kadar bir s\u00fcre oturmaya ne ad verilir?", "secenekler": ["Kade-i Ahire (Son Oturu\u015f)", "K\u0131yam", "R\u00fck\u00fb", "\u0130stikbal-i K\u0131ble"], "dogru": 0, "aciklama": "Namaz\u0131n son rekat\u0131nda Ettehiyyat\u00fc duas\u0131n\u0131 okuyacak kadar oturmak (Kade-i Ahire) namaz\u0131n i\u00e7indeki farzlardand\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "G\u00fcnde be\u015f vakit k\u0131l\u0131nan namazlar\u0131n toplam rekat say\u0131s\u0131 ka\u00e7t\u0131r?", "secenekler": ["40 rekat (Vitir ile birlikte)", "25 rekat", "30 rekat", "50 rekat"], "dogru": 0, "aciklama": "Sabah (4) + \u00d6\u011fle (10) + \u0130kindi (8) + Ak\u015fam (5) + Yats\u0131 (10) + Vitir (3) = toplam 40 rekatt\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Sabah namaz\u0131n\u0131n s\u00fcnnet ve farz rekat say\u0131lar\u0131 a\u015fa\u011f\u0131dakilerden hangisinde do\u011fru verilmi\u015ftir?", "secenekler": ["2 rekat s\u00fcnnet, 2 rekat farz (Toplam 4 rekat)", "4 rekat s\u00fcnnet, 4 rekat farz (Toplam 8 rekat)", "3 rekat farz, 2 rekat s\u00fcnnet (Toplam 5 rekat)", "2 rekat farz, 3 rekat s\u00fcnnet (Toplam 5 rekat)"], "dogru": 0, "aciklama": "Sabah namaz\u0131 \u00f6nce 2 rekat s\u00fcnnet, sonra 2 rekat farz olmak \u00fczere toplam 4 rekatt\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "\u00d6\u011fle namaz\u0131n\u0131n rekat da\u011f\u0131l\u0131m\u0131 a\u015fa\u011f\u0131dakilerden hangisinde do\u011fru verilmi\u015ftir?", "secenekler": ["4 ilk s\u00fcnnet + 4 farz + 2 son s\u00fcnnet (Toplam 10 rekat)", "4 ilk s\u00fcnnet + 4 farz (Toplam 8 rekat)", "2 ilk s\u00fcnnet + 4 farz + 2 son s\u00fcnnet (Toplam 8 rekat)", "3 farz + 2 son s\u00fcnnet (Toplam 5 rekat)"], "dogru": 0, "aciklama": "\u00d6\u011fle namaz\u0131 4 rekat ilk s\u00fcnnet, 4 rekat farz ve 2 rekat son s\u00fcnnet olmak \u00fczere toplam 10 rekatt\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "\u0130kindi namaz\u0131 toplam ka\u00e7 rekatt\u0131r ve nas\u0131l k\u0131l\u0131n\u0131r?", "secenekler": ["4 rekat s\u00fcnnet + 4 rekat farz (Toplam 8 rekat)", "4 rekat farz + 2 rekat s\u00fcnnet (Toplam 6 rekat)", "2 rekat s\u00fcnnet + 4 rekat farz (Toplam 6 rekat)", "4 rekat ilk s\u00fcnnet + 4 rekat farz + 2 rekat son s\u00fcnnet (10 rekat)"], "dogru": 0, "aciklama": "\u0130kindi namaz\u0131 \u00f6nce 4 rekat s\u00fcnnet, ard\u0131ndan 4 rekat farz olmak \u00fczere toplam 8 rekatt\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Ak\u015fam namaz\u0131n\u0131n di\u011fer vakit namazlar\u0131ndan farkl\u0131 olarak \u00f6nce farz\u0131n\u0131n k\u0131l\u0131nmas\u0131yla olu\u015fan rekat da\u011f\u0131l\u0131m\u0131 hangisidir?", "secenekler": ["3 rekat farz + 2 rekat s\u00fcnnet (Toplam 5 rekat)", "2 rekat s\u00fcnnet + 3 rekat farz (Toplam 5 rekat)", "4 rekat farz + 2 rekat s\u00fcnnet (Toplam 6 rekat)", "3 rekat s\u00fcnnet + 3 rekat farz (Toplam 6 rekat)"], "dogru": 0, "aciklama": "Ak\u015fam namaz\u0131 \u00f6nce 3 rekat farz, sonra 2 rekat s\u00fcnnet olmak \u00fczere toplam 5 rekatt\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Yats\u0131 namaz\u0131ndan sonra k\u0131l\u0131nan ve 3. rekat\u0131nda Kunut dualar\u0131n\u0131n okundu\u011fu vacip namaz hangisidir?", "secenekler": ["Vitir namaz\u0131", "Teravih namaz\u0131", "Bayram namaz\u0131", "Cuma namaz\u0131"], "dogru": 0, "aciklama": "Yats\u0131 namaz\u0131n\u0131n ard\u0131ndan k\u0131l\u0131nan 3 rekatl\u0131k vacip namaza vitir namaz\u0131 denir ve 3. rekatta Kunut dualar\u0131 okunur."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "A\u015fa\u011f\u0131daki namazlardan hangisinin din\u00ee h\u00fckm\u00fc VAC\u0130P'tir?", "secenekler": ["Vitir namaz\u0131 ve Bayram namazlar\u0131", "Be\u015f vakit namaz ve Cuma namaz\u0131", "Teravih namaz\u0131", "Cenaze namaz\u0131"], "dogru": 0, "aciklama": "Vitir namaz\u0131 ile Ramazan ve Kurban bayram\u0131 namazlar\u0131n\u0131n h\u00fckm\u00fc vaciptir."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Cuma g\u00fcn\u00fc \u00f6\u011fle namaz\u0131 vaktinde camide cemaatle k\u0131l\u0131nan ve \u00f6ncesinde hutbe okunan farz namaz hangisidir?", "secenekler": ["Cuma namaz\u0131", "Bayram namaz\u0131", "Teravih namaz\u0131", "Cenaze namaz\u0131"], "dogru": 0, "aciklama": "Cuma namaz\u0131, cuma g\u00fcn\u00fc \u00f6\u011fle vaktinde cemaatle k\u0131l\u0131nmas\u0131 farz olan ve 2 rekatl\u0131k farz\u0131ndan \u00f6nce hutbe okunan bir namazd\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Ramazan ay\u0131na \u00f6zg\u00fc olan, yats\u0131 namaz\u0131ndan sonra cemaatle veya tek ba\u015f\u0131na k\u0131l\u0131nabilen 20 rekatl\u0131k s\u00fcnnet namaz hangisidir?", "secenekler": ["Teravih namaz\u0131", "Vitir namaz\u0131", "Cuma namaz\u0131", "Bayram namaz\u0131"], "dogru": 0, "aciklama": "Teravih namaz\u0131 yaln\u0131zca ramazan ay\u0131nda yats\u0131 namaz\u0131 ile vitir namaz\u0131 aras\u0131nda k\u0131l\u0131nan s\u00fcnnet bir namazd\u0131r."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "R\u00fck\u00fbsu ve secdesi bulunmayan, ayakta k\u0131l\u0131narak vefat eden M\u00fcsl\u00fcman i\u00e7in dua edilen ve h\u00fckm\u00fc farz-\u0131 kifaye olan namaz hangisidir?", "secenekler": ["Cenaze namaz\u0131", "Bayram namaz\u0131", "Cuma namaz\u0131", "Teravih namaz\u0131"], "dogru": 0, "aciklama": "Cenaze namaz\u0131 ayakta k\u0131l\u0131nan bir dua niteli\u011findedir; r\u00fck\u00fb ve secdesi yoktur, bir grup M\u00fcsl\u00fcman\u0131n k\u0131lmas\u0131yla di\u011ferlerinden sorumluluk kalkar (farz-\u0131 kifaye)."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Ramazan ve Kurban bayramlar\u0131n\u0131n birinci g\u00fcn\u00fc g\u00fcne\u015f do\u011fduktan yakla\u015f\u0131k 45 dakika sonra cemaatle k\u0131l\u0131nan 2 rekatl\u0131k namaz hangisidir?", "secenekler": ["Bayram namaz\u0131", "Cuma namaz\u0131", "Vitir namaz\u0131", "Sabah namaz\u0131"], "dogru": 0, "aciklama": "Bayram namaz\u0131 y\u0131lda iki kez cemaatle k\u0131l\u0131nan 2 rekatl\u0131k vacip bir namazd\u0131r; namazdan sonra hutbe okunur."}, {"konu": "Namaz \u00c7e\u015fitleri ve Rekatlar", "soru": "Yats\u0131 namaz\u0131n\u0131n rekat da\u011f\u0131l\u0131m\u0131 (vitir hari\u00e7) a\u015fa\u011f\u0131dakilerden hangisinde do\u011fru verilmi\u015ftir?", "secenekler": ["4 ilk s\u00fcnnet + 4 farz + 2 son s\u00fcnnet (Toplam 10 rekat)", "4 ilk s\u00fcnnet + 4 farz (Toplam 8 rekat)", "2 ilk s\u00fcnnet + 4 farz + 2 son s\u00fcnnet (Toplam 8 rekat)", "3 farz + 2 son s\u00fcnnet (Toplam 5 rekat)"], "dogru": 0, "aciklama": "Yats\u0131 namaz\u0131 4 ilk s\u00fcnnet, 4 farz ve 2 son s\u00fcnnet (10 rekat) olarak k\u0131l\u0131n\u0131r; ard\u0131ndan 3 rekat vitir namaz\u0131 eklenince 13 rekat olur."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Namazda oturu\u015flarda (kade) okunan Tahiyyat (Ettehiyyat\u00fc) duas\u0131n\u0131n ilk c\u00fcmlesi 'Ettehiyy\u00e2t\u00fc lill\u00e2hi ve's-salev\u00e2t\u00fc ve't-tayyib\u00e2t' ne anlama gelir?", "secenekler": ["B\u00fct\u00fcn dil, beden ve mal ile yap\u0131lan ibadetler Allah'a (cc) mahsustur.", "Allah'tan ba\u015fka ilah yoktur.", "Ey Rabbimiz! Bize d\u00fcnyada ve ahirette iyilik ver.", "Rahman ve Rah\u00eem olan Allah'\u0131n ad\u0131yla."], "dogru": 0, "aciklama": "Tahiyyat duas\u0131, dil, beden ve mal ile yap\u0131lan b\u00fct\u00fcn ibadet ve \u00f6vg\u00fclerin yaln\u0131zca Allah'a (cc) ait oldu\u011funu ifade ederek ba\u015flar."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Tahiyyat (Ettehiyyat\u00fc) duas\u0131nda 'Essel\u00e2m\u00fc aleyke eyy\u00fchen-nebiyy\u00fc ve rahmetull\u00e2hi ve berek\u00e2t\u00fch' c\u00fcmlesiyle kime selam verilmektedir?", "secenekler": ["Hz. Muhammed'e (sav)", "Meleklere", "Anne ve babaya", "Sa\u011fdaki ve soldaki cemaate"], "dogru": 0, "aciklama": "'Ey Peygamber! Allah'\u0131n selam\u0131, rahmeti ve bereketi senin \u00fczerine olsun.' anlam\u0131ndaki bu c\u00fcmle Hz. Muhammed'e (sav) selam g\u00f6nderir."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Tahiyyat (Ettehiyyat\u00fc) duas\u0131n\u0131n sonunda yer alan ve \u0130slam'\u0131n temel inanc\u0131n\u0131 dile getiren b\u00f6l\u00fcm hangisidir?", "secenekler": ["Kelime-i \u015eehadet (E\u015fhed\u00fc en l\u00e2 il\u00e2he illallah...)", "Besmele", "Fatiha suresi", "Kunut duas\u0131"], "dogru": 0, "aciklama": "Tahiyyat duas\u0131, 'E\u015fhed\u00fc en l\u00e2 il\u00e2he illallah ve e\u015fhed\u00fc enne Muhammeden abd\u00fch\u00fb ve ras\u00fbl\u00fch' (Kelime-i \u015eehadet) ile sona erer."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Namaza ba\u015flarken iftitah tekbirinden hemen sonra ilk rekatta okunan dua hangisidir?", "secenekler": ["S\u00fcbhaneke duas\u0131", "Rabbena dualar\u0131", "Salli ve Barik dualar\u0131", "Tahiyyat duas\u0131"], "dogru": 0, "aciklama": "Namaz\u0131n ilk rekat\u0131nda iftitah tekbirinin ard\u0131ndan S\u00fcbhaneke duas\u0131 okunur, sonra E\u00fbz\u00fc-Besmele \u00e7ekilip Fatiha'ya ge\u00e7ilir."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Namaz\u0131n her rekat\u0131nda k\u0131yamda (ayakta) mutlaka okunmas\u0131 gereken sure hangisidir?", "secenekler": ["Fatiha suresi", "\u0130hlas suresi", "Kevser suresi", "Fil suresi"], "dogru": 0, "aciklama": "Fatiha suresi namaz\u0131n her rekat\u0131nda okunur."}, {"konu": "Tahiyyat Duas\u0131 ve Dualar", "soru": "Namaz\u0131n son oturu\u015funda Tahiyyat duas\u0131n\u0131n ard\u0131ndan s\u0131ras\u0131yla hangi dualar okunarak selam verilir?", "secenekler": ["Salli - Barik - Rabbena dualar\u0131", "S\u00fcbhaneke - Fatiha", "Kunut - Ezan", "E\u00fbz\u00fc - Besmele"], "dogru": 0, "aciklama": "Son oturu\u015fta s\u0131ras\u0131yla Ettehiyyat\u00fc, Allah\u00fcmme Salli, Allah\u00fcmme Barik ve Rabbena dualar\u0131 okunup \u00f6nce sa\u011fa sonra sola selam verilir."}];
+
+    var aktifSorular = [];
+    var startMode = 'solo';
+    var isShuffled = false;
+    var currentView = 'test';
+    var modeCount = 1;
+    var teams = [];
+    var currentTeam = 0;
+    var soloStats = { score: 0, correct: 0, wrong: 0 };
+    var usedQuestions = {};
+    var activeQuestionIndex = null;
+    var answered = false;
+    var soundOn = true;
+    var activeFilter = 'Tümü';
+
+    var testPool = [];
+    var testIdx = 0;
+    var testAnswered = false;
+    var testCorrect = 0;
+    var testWrong = 0;
+
+    var audioCtx = null;
+    function playTone(freq, duration, type) {
+      if (!type) type = 'sine';
+      if (!soundOn) return;
+      try {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.11);
+      setTimeout(function() { playTone(659.25, 0.11); }, 100);
+      setTimeout(function() { playTone(783.99, 0.24); }, 200);
+    }
+
+    function playWrong() {
+      playTone(240, 0.18, 'sawtooth');
+      setTimeout(function() { playTone(180, 0.25, 'sawtooth'); }, 160);
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? 'Ses: Açık' : 'Ses: Kapalı';
+    }
+
+    function toggleFullscreen() {
+      var isFocus = document.body.classList.contains('focus-mode');
+      if (!document.fullscreenElement && !isFocus) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(function() {
+            document.body.classList.add('focus-mode');
+          });
+        } else {
+          document.body.classList.add('focus-mode');
+        }
+      } else {
+        document.body.classList.remove('focus-mode');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function() {});
+        }
+      }
+    }
+
+    function selectStartMode(mode) {
+      startMode = mode;
+      document.getElementById('cardSolo').classList.toggle('selected', mode === 'solo');
+      document.getElementById('cardGroup').classList.toggle('selected', mode === 'group');
+      document.getElementById('groupSelectWrap').classList.toggle('hidden', mode !== 'group');
+    }
+
+    function goHome() {
+      document.body.classList.remove('focus-mode');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      document.getElementById('gameScreen').classList.add('hidden');
+    }
+
+    function startGame() {
+      var shouldShuffle = document.getElementById('startShuffleCheck').checked;
+      var selectedView = document.getElementById('startViewSelect').value;
+      var gm = document.getElementById('gameMode');
+      if (startMode === 'solo') {
+        gm.value = '1';
+      } else {
+        gm.value = document.getElementById('startGroupCount').value;
+      }
+
+      aktifSorular = cloneQuestions();
+      if (shouldShuffle) {
+        shuffleArray(aktifSorular);
+        for (var i = 0; i < aktifSorular.length; i++) {
+          shuffleQuestionOptions(aktifSorular[i]);
+        }
+        isShuffled = true;
+        document.getElementById('shuffleBadge').classList.add('show');
+      } else {
+        isShuffled = false;
+        document.getElementById('shuffleBadge').classList.remove('show');
+      }
+
+      usedQuestions = {};
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      setupPlayers();
+      switchView(selectedView);
+    }
+
+    function cloneQuestions() {
+      var list = [];
+      for (var i = 0; i < orijinalSorular.length; i++) {
+        var q = orijinalSorular[i];
+        list.push({
+          id: i + 1,
+          konu: q.konu,
+          soru: q.soru,
+          secenekler: q.secenekler.slice(),
+          dogru: q.dogru,
+          aciklama: q.aciklama
+        });
+      }
+      return list;
+    }
+
+    function shuffleArray(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function shuffleQuestionOptions(q) {
+      var pairs = [];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        pairs.push({ text: q.secenekler[i], isCorrect: i === q.dogru });
+      }
+      shuffleArray(pairs);
+      q.secenekler = [];
+      for (var k = 0; k < pairs.length; k++) {
+        q.secenekler.push(pairs[k].text);
+        if (pairs[k].isCorrect) q.dogru = k;
+      }
+    }
+
+    function shuffleQuestions() {
+      aktifSorular = cloneQuestions();
+      shuffleArray(aktifSorular);
+      for (var i = 0; i < aktifSorular.length; i++) {
+        shuffleQuestionOptions(aktifSorular[i]);
+      }
+      isShuffled = true;
+      document.getElementById('shuffleBadge').classList.add('show');
+      usedQuestions = {};
+      setupPlayers();
+      renderBoard();
+      if (currentView === 'test') {
+        startTest(false);
+      }
+      playTone(440, 0.08);
+      setTimeout(function() { playTone(660, 0.12); }, 80);
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('tabBoard').classList.toggle('active', view === 'board');
+      document.getElementById('tabTest').classList.toggle('active', view === 'test');
+      document.getElementById('boardView').classList.toggle('hidden', view !== 'board');
+      document.getElementById('testView').classList.toggle('hidden', view !== 'test');
+      if (view === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setFilter(topic, btn) {
+      activeFilter = topic;
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setupPlayers() {
+      modeCount = parseInt(document.getElementById('gameMode').value, 10);
+      soloStats = { score: 0, correct: 0, wrong: 0 };
+      teams = [];
+      for (var i = 1; i <= modeCount; i++) {
+        teams.push({ name: i + '. Grup', score: 0 });
+      }
+      currentTeam = 0;
+      renderScoreboard();
+    }
+
+    function renderScoreboard() {
+      var area = document.getElementById('scoreboardArea');
+      if (modeCount === 1) {
+        area.innerHTML =
+          '<div class="solo-bar">' +
+            '<div class="solo-stat"><span>MOD</span><strong style="font-size:0.95rem;">Bireysel</strong></div>' +
+            '<div class="solo-stat ok"><span>DOĞRU</span><strong>' + soloStats.correct + '</strong></div>' +
+            '<div class="solo-stat no"><span>YANLIŞ</span><strong>' + soloStats.wrong + '</strong></div>' +
+            '<div class="solo-stat"><span>PUAN</span><strong>' + soloStats.score + '</strong></div>' +
+          '</div>';
+      } else {
+        var sb = document.createElement('div');
+        sb.className = 'scoreboard';
+        for (var idx = 0; idx < teams.length; idx++) {
+          (function(index) {
+            var t = teams[index];
+            var div = document.createElement('div');
+            div.className = 'team-card' + (index === currentTeam ? ' active' : '');
+            div.onclick = function() { currentTeam = index; renderScoreboard(); };
+            div.innerHTML =
+              '<div class="team-name">' + t.name + '</div>' +
+              '<div class="team-score">' + t.score + '</div>' +
+              '<div class="turn-badge">SIRA BU GRUPTA</div>';
+            sb.appendChild(div);
+          })(idx);
+        }
+        area.innerHTML = '';
+        area.appendChild(sb);
+      }
+    }
+
+    function getFilteredQuestions() {
+      var res = [];
+      for (var i = 0; i < aktifSorular.length; i++) {
+        if (activeFilter === 'Tümü' || aktifSorular[i].konu === activeFilter) {
+          res.push(aktifSorular[i]);
+        }
+      }
+      return res;
+    }
+
+    function renderBoard() {
+      var board = document.getElementById('board');
+      board.innerHTML = '';
+      var filtered = getFilteredQuestions();
+      var solvedInFilter = 0;
+      for (var i = 0; i < filtered.length; i++) {
+        if (usedQuestions[filtered[i].id]) solvedInFilter++;
+      }
+      document.getElementById('progressPill').textContent = 'Çözülen: ' + solvedInFilter + ' / ' + filtered.length;
+
+      for (var displayIdx = 0; displayIdx < filtered.length; displayIdx++) {
+        (function(s, num) {
+          var tile = document.createElement('div');
+          var isUsed = !!usedQuestions[s.id];
+          tile.className = 'q-tile' + (isUsed ? ' used' : '');
+          tile.innerHTML = num + '<span>' + (isUsed ? 'Çözüldü' : s.konu) + '</span>';
+          if (!isUsed) {
+            tile.onclick = function() { openQuestion(s, num); };
+          }
+          board.appendChild(tile);
+        })(filtered[displayIdx], displayIdx + 1);
+      }
+    }
+
+    function openQuestion(q, displayNum) {
+      activeQuestionIndex = q;
+      answered = false;
+      var headerLabel = modeCount === 1 ? ('Soru ' + displayNum) : ('Soru ' + displayNum + ' • ' + teams[currentTeam].name);
+      document.getElementById('qNumber').textContent = headerLabel;
+      document.getElementById('qTopic').textContent = q.konu;
+      document.getElementById('qText').textContent = q.soru;
+      var fb = document.getElementById('qFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      var opts = document.getElementById('qOptions');
+      opts.innerHTML = '';
+      var letters = ['A', 'B', 'C', 'D'];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        (function(optIdx, text) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = letters[optIdx] + ') ' + text;
+          btn.onclick = function() { checkBoardAnswer(optIdx, btn); };
+          opts.appendChild(btn);
+        })(i, q.secenekler[i]);
+      }
+
+      document.getElementById('qModal').classList.add('open');
+    }
+
+    function checkBoardAnswer(selectedIdx, btn) {
+      if (answered) return;
+      answered = true;
+      var q = activeQuestionIndex;
+      var allBtns = document.querySelectorAll('#qOptions .opt-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+      }
+
+      var fb = document.getElementById('qFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = 'Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = 'Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      usedQuestions[q.id] = true;
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      renderBoard();
+    }
+
+    function closeQuestion() {
+      document.getElementById('qModal').classList.remove('open');
+    }
+
+    function startTest(forceShuffle) {
+      if (forceShuffle) {
+        aktifSorular = cloneQuestions();
+        shuffleArray(aktifSorular);
+        for (var i = 0; i < aktifSorular.length; i++) {
+          shuffleQuestionOptions(aktifSorular[i]);
+        }
+        isShuffled = true;
+        document.getElementById('shuffleBadge').classList.add('show');
+      }
+
+      var limit = parseInt(document.getElementById('testLimit').value, 10);
+      var filtered = getFilteredQuestions();
+      testPool = filtered.slice(0, Math.min(limit, filtered.length));
+      testIdx = 0;
+      testCorrect = 0;
+      testWrong = 0;
+      setupPlayers();
+
+      document.getElementById('testActiveArea').classList.remove('hidden');
+      document.getElementById('testResultArea').classList.add('hidden');
+      renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+      var q = testPool[testIdx];
+      testAnswered = false;
+      var pct = Math.round((testIdx / testPool.length) * 100);
+      document.getElementById('testBarFill').style.width = pct + '%';
+      document.getElementById('progressPill').textContent = 'Test: ' + (testIdx + 1) + ' / ' + testPool.length;
+
+      var headerLabel = modeCount === 1
+        ? ('Soru ' + (testIdx + 1) + ' / ' + testPool.length)
+        : ('Soru ' + (testIdx + 1) + ' / ' + testPool.length + ' • ' + teams[currentTeam].name);
+      document.getElementById('tNumber').textContent = headerLabel;
+      document.getElementById('tTopic').textContent = q.konu;
+      document.getElementById('tText').textContent = q.soru;
+
+      var fb = document.getElementById('tFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      var nextBtn = document.getElementById('tNextBtn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = (testIdx === testPool.length - 1) ? 'Testi Bitir' : 'Sonraki Soru';
+      document.getElementById('tHint').textContent = 'Cevabınızı seçin.';
+
+      var opts = document.getElementById('tOptions');
+      opts.innerHTML = '';
+      var letters = ['A', 'B', 'C', 'D'];
+      for (var i = 0; i < q.secenekler.length; i++) {
+        (function(optIdx, text) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.textContent = letters[optIdx] + ') ' + text;
+          btn.onclick = function() { checkTestAnswer(optIdx, btn); };
+          opts.appendChild(btn);
+        })(i, q.secenekler[i]);
+      }
+    }
+
+    function checkTestAnswer(selectedIdx, btn) {
+      if (testAnswered) return;
+      testAnswered = true;
+      var q = testPool[testIdx];
+      var allBtns = document.querySelectorAll('#tOptions .opt-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+      }
+
+      var fb = document.getElementById('tFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        testCorrect++;
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = 'Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        testWrong++;
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = 'Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      document.getElementById('tNextBtn').disabled = false;
+      document.getElementById('tHint').textContent = 'Devam etmek için butona tıklayın.';
+    }
+
+    function nextTestQuestion() {
+      if (testIdx < testPool.length - 1) {
+        testIdx++;
+        renderTestQuestion();
+      } else {
+        showTestResults();
+      }
+    }
+
+    function showTestResults() {
+      document.getElementById('testBarFill').style.width = '100%';
+      document.getElementById('testActiveArea').classList.add('hidden');
+      var resArea = document.getElementById('testResultArea');
+      resArea.classList.remove('hidden');
+
+      var percent = Math.round((testCorrect / testPool.length) * 100);
+      var extraHtml = '';
+      if (modeCount > 1) {
+        var sorted = teams.slice().sort(function(a, b) { return b.score - a.score; });
+        extraHtml = '<div style="margin:14px 0; text-align:left; max-width:420px; margin-left:auto; margin-right:auto;">';
+        for (var i = 0; i < sorted.length; i++) {
+          var t = sorted[i];
+          var bg = i === 0 ? '#fef3c7' : '#f8fafc';
+          var prefix = i === 0 ? '1. (Birinci) ' : ((i + 1) + '. ');
+          extraHtml += '<div style="display:flex; justify-content:space-between; padding:9px 12px; background:' + bg + '; border-radius:10px; margin-bottom:6px; font-weight:700;"><span>' + prefix + t.name + '</span><span>' + t.score + ' Puan</span></div>';
+        }
+        extraHtml += '</div>';
+      }
+
+      resArea.innerHTML =
+        '<h2>Test Tamamlandı!</h2>' +
+        '<div class="result-grid">' +
+          '<div class="res-card"><span>TOPLAM SORU</span><strong>' + testPool.length + '</strong></div>' +
+          '<div class="res-card"><span>DOĞRU</span><strong style="color:var(--success)">' + testCorrect + '</strong></div>' +
+          '<div class="res-card"><span>YANLIŞ</span><strong style="color:var(--danger)">' + testWrong + '</strong></div>' +
+          '<div class="res-card"><span>BAŞARI ORANI</span><strong style="color:var(--primary)">%' + percent + '</strong></div>' +
+        '</div>' +
+        extraHtml +
+        '<div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:14px;">' +
+          '<button class="btn-purple" onclick="startTest(true)">Karışık Yeni Test Başlat</button>' +
+          '<button class="btn-primary" onclick="startTest(false)">Aynı Testi Tekrar Çöz</button>' +
+        '</div>';
+    }
+
+    function resetAll() {
+      aktifSorular = cloneQuestions();
+      isShuffled = false;
+      document.getElementById('shuffleBadge').classList.remove('show');
+      usedQuestions = {};
+      setupPlayers();
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function initApp() {
+      aktifSorular = cloneQuestions();
+      setupPlayers();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
