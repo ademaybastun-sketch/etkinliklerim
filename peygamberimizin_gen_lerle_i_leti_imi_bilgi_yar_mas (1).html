@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peygamberimizin Gençlerle İletişimi - Bilgi Yarışması</title>
+  <style>
+    /* =========================================================
+       TEMEL TASARIM VE STÜDYO TEMASI (TAMAMEN ÇEVRİMDIŞI)
+       ========================================================= */
+    :root {
+      --bg-deep: #04091e;
+      --bg-mid: #0a1747;
+      --bg-card: #0e2061;
+      --gold-1: #fcd34d;
+      --gold-2: #f59e0b;
+      --gold-3: #b45309;
+      --teal-1: #2dd4bf;
+      --blue-1: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --orange-1: #ea580c;
+      --orange-2: #fb923c;
+      --green-1: #16a34a;
+      --green-2: #4ade80;
+      --red-1: #dc2626;
+      --red-2: #f87171;
+      --border-gold: rgba(252, 211, 77, 0.42);
+      --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: radial-gradient(circle at 40% 25%, #162f82 0%, #0a1747 48%, #04091e 100%);
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       GİRİŞ EKRANI
+       ========================================================= */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 30%, #17328a 0%, #091540 55%, #030718 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .start-screen.hidden {
+      display: none;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 760px;
+      background: linear-gradient(160deg, rgba(14, 32, 97, 0.96), rgba(4, 9, 30, 0.98));
+      border: 2.5px solid var(--gold-1);
+      border-radius: 24px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(252, 211, 77, 0.18);
+    }
+
+    .start-pill {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(252, 211, 77, 0.14);
+      border: 1.5px solid var(--gold-1);
+      color: var(--gold-1);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .start-title {
+      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+      font-weight: 900;
+      color: var(--gold-1);
+      text-shadow: 0 3px 16px rgba(245, 158, 11, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .start-sub {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .mode-card {
+      background: rgba(4, 9, 30, 0.75);
+      border: 2px solid rgba(252, 211, 77, 0.3);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-main);
+    }
+
+    .mode-card:hover {
+      border-color: var(--gold-1);
+      transform: translateY(-2px);
+    }
+
+    .mode-card.selected {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.24), rgba(10, 23, 71, 0.95));
+      border-color: var(--gold-1);
+      box-shadow: 0 0 22px rgba(252, 211, 77, 0.28);
+    }
+
+    .mode-card strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
+    .mode-card span {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-gold-lg {
+      padding: 14px 34px;
+      border-radius: 14px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(135deg, #fcd34d, #d97706);
+      color: #04091e;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.42);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-gold-lg:hover {
+      transform: scale(1.03);
+    }
+
+    /* =========================================================
+       ANA UYGULAMA İSKELETİ
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* ÜST KONTROL ÇUBUĞU */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, rgba(4, 9, 30, 0.96), rgba(10, 23, 71, 0.92));
+      border-bottom: 2px solid var(--border-gold);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e3a8a, #04091e);
+      border: 2px solid var(--gold-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--gold-1);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text span {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .contestant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 32, 97, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .contestant-badge:hover {
+      border-color: var(--gold-1);
+    }
+
+    .contestant-badge strong {
+      color: var(--gold-1);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(252, 211, 77, 0.42);
+      background: rgba(14, 32, 97, 0.88);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-tool:hover:not(:disabled) {
+      background: rgba(29, 58, 148, 0.95);
+      border-color: var(--gold-1);
+      transform: translateY(-1px);
+    }
+
+    .btn-tool:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-tool.active {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      border-color: #fef08a;
+      color: #fff;
+    }
+
+    /* =========================================================
+       ANA İÇERİK (SAHNE + 25 BASAMAKLI ÖDÜL AĞACI)
+       ========================================================= */
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      min-height: 0;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 24px 20px;
+      gap: 14px;
+    }
+
+    /* ÜST SAHNE: JOKERLER VE ÇEKİL BUTONU */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .lifelines {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lifeline-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      height: 56px;
+      padding: 4px 12px;
+      border-radius: 28px;
+      border: 2px solid var(--gold-2);
+      background: linear-gradient(180deg, #17348f, #08133b);
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .lifeline-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold-1);
+      box-shadow: 0 0 16px rgba(252, 211, 77, 0.45);
+    }
+
+    .lifeline-btn.armed {
+      border-color: var(--teal-1);
+      background: linear-gradient(180deg, #0f766e, #042f2e);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.65);
+    }
+
+    .lifeline-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+      filter: grayscale(0.8);
+    }
+
+    .lifeline-btn:disabled::after {
+      content: "✕";
+      position: absolute;
+      font-size: 2.1rem;
+      color: #ef4444;
+      font-weight: 900;
+      text-shadow: 0 0 6px #000;
+    }
+
+    .btn-walkaway {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid rgba(248, 113, 113, 0.72);
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.9), rgba(69, 10, 10, 0.95));
+      color: #fecaca;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-walkaway:hover:not(:disabled) {
+      background: linear-gradient(180deg, #dc2626, #991b1b);
+      color: #fff;
+    }
+
+    .btn-walkaway:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ORTA ALAN: ETİKETLER, ONAY ÇUBUĞU VE BİLGİ NOTU */
+    .center-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 105px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-counter-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(10, 23, 71, 0.92);
+      border: 1.5px solid var(--gold-1);
+      color: var(--gold-1);
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .q-type-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .q-type-badge.bilgi {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid var(--blue-1);
+      color: #7dd3fc;
+    }
+
+    .q-type-badge.yorum {
+      background: rgba(45, 212, 191, 0.16);
+      border: 1.5px solid var(--teal-1);
+      color: #5eead4;
+    }
+
+    /* INLINE ONAY ÇUBUĞU */
+    .confirm-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(154, 52, 18, 0.42);
+      border: 2px solid var(--orange-2);
+      padding: 10px 20px;
+      border-radius: 16px;
+      box-shadow: 0 0 22px rgba(251, 146, 60, 0.32);
+    }
+
+    .confirm-bar.show {
+      display: flex;
+    }
+
+    .confirm-bar span {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffedd5;
+    }
+
+    .btn-confirm {
+      padding: 9px 20px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #fcd34d, #ea580c);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-confirm:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-confirm:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-cancel {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(4, 9, 30, 0.8);
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* BİLGİ NOTU BANNER */
+    .info-banner {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(135deg, rgba(14, 32, 97, 0.96), rgba(4, 9, 30, 0.98));
+      border: 2px solid var(--gold-1);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .info-banner.show {
+      display: flex;
+    }
+
+    .info-banner-content {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .info-banner-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold-1);
+      margin-bottom: 4px;
+    }
+
+    .info-banner-text {
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+    }
+
+    .btn-next {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-next:hover {
+      filter: brightness(1.1);
+    }
+
+    /* SORU VE ŞIK KUTULARI */
+    .qa-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .question-frame {
+      background: linear-gradient(180deg, #10256e, #050c2b);
+      border: 2.5px solid var(--gold-1);
+      border-radius: 20px;
+      padding: 22px 28px;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(1.15rem, 1.85vw, 1.58rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 68px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-2);
+      background: linear-gradient(180deg, #122975, #071238);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-size: clamp(0.98rem, 1.3vw, 1.22rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #fef08a;
+      background: linear-gradient(180deg, #1b3ba3, #0b1b52);
+      transform: translateY(-1px);
+    }
+
+    .option-letter {
+      color: var(--gold-1);
+      font-weight: 900;
+      font-size: 1.18em;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(180deg, #ea580c, #9a3412);
+      border-color: #fed7aa;
+      color: #fff;
+    }
+
+    .option-btn.selected .option-letter {
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border-color: #bbf7d0;
+      color: #fff;
+      animation: flashCorrect 0.42s ease 3;
+    }
+
+    .option-btn.correct .option-letter {
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: linear-gradient(180deg, #ef4444, #991b1b);
+      border-color: #fecaca;
+      color: #fff;
+    }
+
+    .option-btn.wrong .option-letter {
+      color: #fff;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    @keyframes flashCorrect {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.4); }
+    }
+
+    /* =========================================================
+       SAĞ PANEL: 25 BASAMAKLI ÖDÜL AĞACI
+       ========================================================= */
+    .ladder-panel {
+      background: linear-gradient(180deg, rgba(6, 14, 44, 0.97), rgba(3, 8, 24, 0.99));
+      border-left: 2px solid var(--border-gold);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 64px);
+    }
+
+    .ladder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(252, 211, 77, 0.25);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+
+    .ladder-toggle-mobile {
+      display: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-1);
+      background: transparent;
+      color: var(--gold-1);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ladder-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ladder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 4px;
+    }
+
+    .ladder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .ladder-item .step-num {
+      width: 30px;
+      color: var(--gold-2);
+      font-weight: 800;
+    }
+
+    .ladder-item.milestone {
+      background: rgba(252, 211, 77, 0.16);
+      border: 1.5px solid rgba(252, 211, 77, 0.6);
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .ladder-item.milestone .step-num {
+      color: #fef08a;
+    }
+
+    .ladder-item.passed {
+      color: var(--green-2);
+    }
+
+    .ladder-item.current {
+      background: linear-gradient(90deg, #ea580c, #fcd34d);
+      color: #04091e;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(252, 211, 77, 0.6);
+    }
+
+    .ladder-item.current .step-num {
+      color: #04091e;
+    }
+
+    .ladder-footer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(252, 211, 77, 0.25);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .ladder-footer strong {
+      color: var(--gold-1);
+    }
+
+    /* =========================================================
+       MODALLAR
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #0e2061, #04091e);
+      border: 2px solid var(--gold-1);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+
+    .modal-box.wide {
+      max-width: 960px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(4, 9, 30, 0.75);
+      border-bottom: 1.5px solid rgba(252, 211, 77, 0.28);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      color: var(--gold-1);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #dc2626;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Seyirci Grafiği */
+    .audience-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 230px;
+      padding: 18px 10px 10px;
+      background: rgba(4, 9, 30, 0.6);
+      border-radius: 14px;
+      border: 1px solid rgba(252, 211, 77, 0.25);
+    }
+
+    .aud-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 74px;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .aud-pct {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gold-1);
+    }
+
+    .aud-bar-bg {
+      width: 48px;
+      height: 150px;
+      background: rgba(30, 58, 138, 0.4);
+      border-radius: 8px 8px 4px 4px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .aud-bar-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #fef08a, #d97706);
+      transition: height 1s ease;
+    }
+
+    .aud-letter {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    /* Telefon Jokeri */
+    .phone-box {
+      text-align: center;
+      padding: 12px;
+    }
+
+    .phone-bubble {
+      margin-top: 14px;
+      background: rgba(4, 9, 30, 0.85);
+      border: 1.5px solid var(--blue-1);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: #e0f2fe;
+    }
+
+    /* Numaralı Kura Çarkı */
+    .wheel-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 26px solid var(--gold-1);
+      margin-bottom: -10px;
+      z-index: 2;
+    }
+
+    #wheelCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 26px rgba(252, 211, 77, 0.35);
+    }
+
+    .wheel-winner {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(14, 32, 97, 0.92), rgba(4, 9, 30, 0.95));
+      border: 2px solid var(--gold-1);
+      width: 100%;
+      text-align: center;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 0 18px rgba(252, 211, 77, 0.22);
+    }
+
+    .wheel-winner-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--gold-1);
+    }
+
+    .wheel-winner-sub {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .wheel-counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .wheel-panel-box {
+      background: rgba(4, 9, 30, 0.78);
+      border: 1.5px solid rgba(252, 211, 77, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-1);
+      background: rgba(14, 32, 97, 0.95);
+      color: var(--gold-1);
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .stepper-btn:hover {
+      background: rgba(29, 58, 148, 0.95);
+    }
+
+    .stepper-input {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(252, 211, 77, 0.45);
+      background: #0f172a;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 42px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(252, 211, 77, 0.4);
+      background: rgba(14, 32, 97, 0.85);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: linear-gradient(135deg, #fcd34d, #d97706);
+      color: #04091e;
+      border-color: #fef08a;
+    }
+
+    .wheel-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .wheel-check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .drawn-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 76px;
+    }
+
+    .drawn-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .drawn-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .drawn-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(252, 211, 77, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Takım Skorları */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      background: rgba(4, 9, 30, 0.8);
+      border: 1.5px solid rgba(252, 211, 77, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .team-name-input {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      color: var(--gold-1);
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .team-score {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(14, 32, 97, 0.85);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--gold-1);
+      color: var(--gold-1);
+    }
+
+    /* Soru Editörü */
+    .editor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(252, 211, 77, 0.25);
+    }
+
+    .q-form {
+      display: grid;
+      gap: 10px;
+      background: rgba(4, 9, 30, 0.9);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-1);
+      margin-bottom: 16px;
+    }
+
+    .q-form input, .q-form textarea, .q-form select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .q-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q-list-item {
+      background: rgba(4, 9, 30, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sonuç Ekranı */
+    .result-box {
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .result-prize {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold-1);
+      margin: 12px 0;
+    }
+
+    .transfer-row {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(4, 9, 30, 0.75);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Toast Mesajı */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(4, 9, 30, 0.96);
+      border: 2px solid var(--gold-1);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      z-index: 350;
+      transition: transform 0.28s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .ladder-panel {
+        border-left: none;
+        border-top: 2px solid var(--border-gold);
+        max-height: none;
+      }
+      .ladder-toggle-mobile {
+        display: inline-block;
+      }
+      .ladder-panel.collapsed .ladder-scroll,
+      .ladder-panel.collapsed .ladder-footer {
+        display: none;
+      }
+      .ladder-scroll {
+        max-height: 260px;
+      }
+      .options-grid,
+      .mode-grid,
+      .wheel-layout,
+      .q-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- GİRİŞ EKRANI -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="start-pill">2. ÜNİTE • 25 SORULUK AKILLI TAHTA YARIŞMASI</div>
+      <h1 class="start-title">Kim Milyoner Olmak İster?</h1>
+      <p class="start-sub">Peygamberimizin Gençlerle İletişimi — Bilgi Yarışması</p>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" id="btnModeOrdered">
+          <strong>Sıralı Başla (Kolaydan Zora - 25 Soru)</strong>
+          <span>1. Baraj (8. Soru - 15.000 P), 2. Baraj (16. Soru - 150.000 P) ve 5.000.000 Puanlık Büyük Ödüle adım adım ilerleyin.</span>
+        </button>
+        <button type="button" class="mode-card" id="btnModeShuffled">
+          <strong>Karışık Başla (25 Soru)</strong>
+          <span>25 sorunun tamamı her yeni yarışmada rastgele karıştırılarak farklı bir sıralamayla sunulur.</span>
+        </button>
+      </div>
+
+      <div class="start-actions">
+        <button type="button" class="btn-gold-lg" id="btnStartNow">YARIŞMAYI BAŞLAT ▶</button>
+        <button type="button" class="btn-tool" id="btnStartWheel" style="padding:14px 20px;font-size:0.98rem;">🎡 Numara Çarkını Aç</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA UYGULAMA -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">★</div>
+        <div class="brand-text">
+          <strong>Kim Milyoner Olmak İster?</strong>
+          <span>Peygamberimizin Gençlerle İletişimi</span>
+        </div>
+      </div>
+
+      <button type="button" class="contestant-badge" id="contestantBadge" title="Numara çarkından yarışmacı seç">
+        <span>Yarışmacı:</span>
+        <strong id="contestantName">Yarışmacı</strong>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="btn-tool" id="btnWheel">🎡 Numara Çarkı</button>
+        <button type="button" class="btn-tool" id="btnTeams">🏆 Takım Skorları</button>
+        <button type="button" class="btn-tool" id="btnEditor">📝 Soru Editörü</button>
+        <button type="button" class="btn-tool" id="btnFastMode">⚡ Hızlı Mod: Kapalı</button>
+        <button type="button" class="btn-tool" id="btnSound">🔊 Ses Açık</button>
+        <button type="button" class="btn-tool" id="btnFullscreen">⛶ Tam Ekran</button>
+        <button type="button" class="btn-tool" id="btnRestart">⌂ Ana Menü</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- SOL SAHNE -->
+      <section class="stage">
+        <div class="stage-top">
+          <div class="lifelines">
+            <button type="button" class="lifeline-btn" id="joker50">
+              <span style="font-size:1.05rem;">%50</span>
+              <span style="font-size:0.7rem;color:#cbd5e1;">Yarı Yarıya</span>
+            </button>
+            <button type="button" class="lifeline-btn" id="jokerAudience">
+              <span style="font-size:1.05rem;">👥</span>
+              <span style="font-size:0.72rem;color:#cbd5e1;">Sınıfa Sor</span>
+            </button>
+            <button type="button" class="lifeline-btn" id="jokerPhone">
+              <span style="font-size:1.05rem;">📞</span>
+              <span style="font-size:0.72rem;color:#cbd5e1;">Telefon Jokeri</span>
+            </button>
+            <button type="button" class="lifeline-btn" id="jokerDouble">
+              <span style="font-size:1.05rem;">×2</span>
+              <span style="font-size:0.7rem;color:#cbd5e1;">Çift Cevap</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-walkaway" id="btnWalkAway">Çekil (Puanı Al)</button>
+        </div>
+
+        <div class="center-hub">
+          <div class="meta-row">
+            <div class="q-counter-pill" id="questionMeta">Soru 1 / 25 • 500 P</div>
+            <div class="q-type-badge bilgi" id="questionTypeBadge">Bilgi Sorusu</div>
+          </div>
+
+          <div class="confirm-bar" id="confirmBar">
+            <span id="confirmText">A şıkkı — Son Kararınız mı?</span>
+            <button type="button" class="btn-confirm" id="btnConfirmAnswer">Evet, Kesinleştir</button>
+            <button type="button" class="btn-cancel" id="btnCancelAnswer">Vazgeç</button>
+          </div>
+
+          <div class="info-banner" id="infoBanner">
+            <div class="info-banner-content">
+              <div class="info-banner-title" id="infoBannerTitle">Bilgi Notu</div>
+              <div class="info-banner-text" id="infoBannerText"></div>
+            </div>
+            <button type="button" class="btn-next" id="btnNextQuestion">Sonraki Soru →</button>
+          </div>
+        </div>
+
+        <div class="qa-area">
+          <div class="question-frame" id="questionText">Soru yükleniyor...</div>
+          <div class="options-grid">
+            <button type="button" class="option-btn" data-idx="0">
+              <span class="option-letter">A:</span>
+              <span id="opt0"></span>
+            </button>
+            <button type="button" class="option-btn" data-idx="1">
+              <span class="option-letter">B:</span>
+              <span id="opt1"></span>
+            </button>
+            <button type="button" class="option-btn" data-idx="2">
+              <span class="option-letter">C:</span>
+              <span id="opt2"></span>
+            </button>
+            <button type="button" class="option-btn" data-idx="3">
+              <span class="option-letter">D:</span>
+              <span id="opt3"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAĞ PANEL: 25 BASAMAKLI ÖDÜL AĞACI -->
+      <aside class="ladder-panel" id="ladderPanel">
+        <div class="ladder-header">
+          <span>25 BASAMAKLI ÖDÜL AĞACI</span>
+          <button type="button" class="ladder-toggle-mobile" id="btnToggleLadder">Gizle / Göster</button>
+        </div>
+        <div class="ladder-scroll" id="ladderScroll">
+          <ul class="ladder-list" id="ladderList"></ul>
+        </div>
+        <div class="ladder-footer">
+          <span>Baraj: <strong id="safePrizeText">0 P</strong></span>
+          <span>Mod: <strong id="modeLabelText">Sıralı</strong></span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL 1: SINIFA SOR (SEYİRCİ) -->
+  <div class="modal-backdrop" id="modalAudience">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>👥 Sınıfa Sor (Seyirci Oylaması)</h2>
+        <button type="button" class="modal-close" data-close="modalAudience">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:14px;color:#cbd5e1;text-align:center;">
+          Sınıfın oylama sonuçları aşağıda gösterilmiştir:
+        </p>
+        <div class="audience-chart" id="audienceChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TELEFON JOKERİ -->
+  <div class="modal-backdrop" id="modalPhone">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📞 Telefon Jokeri (Uzman İpucu)</h2>
+        <button type="button" class="modal-close" data-close="modalPhone">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="phone-box">
+          <div style="font-size:2.4rem;">📞</div>
+          <div style="font-weight:800;color:#fcd34d;margin-top:6px;">Bağlantı Kuruldu — Öğretmen / Uzman İpucu</div>
+          <div class="phone-bubble" id="phoneHintText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: NUMARALI KURA ÇARKI -->
+  <div class="modal-backdrop" id="modalWheel">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2>🎡 Numaralı Kura Çarkı</h2>
+        <button type="button" class="modal-close" data-close="modalWheel">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wheel-layout">
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="420" height="420" style="width:420px;height:420px;"></canvas>
+            <div class="wheel-winner" id="wheelWinnerBox">
+              <div class="wheel-winner-title" id="wheelWinnerTitle">Çarkı çevirmeye hazır!</div>
+              <div class="wheel-winner-sub" id="wheelWinnerSub">Sıra numarası belirlemek için butona tıklayın.</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn-confirm" id="btnSpinWheel" style="padding:11px 26px;font-size:1.02rem;">ÇARKI ÇEVİR</button>
+              <button type="button" class="btn-tool" id="btnAssignContestant" disabled>✓ Yarışmacı Olarak Ata</button>
+            </div>
+          </div>
+
+          <div class="wheel-panel-box">
+            <div class="wheel-counter">
+              <span>Sınıf Mevcudu</span>
+              <span id="wheelCountText">Çarkta 25 / 25 numara</span>
+            </div>
+
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn" id="btnSizeMinus" aria-label="Sınıf mevcudunu azalt">−</button>
+              <input type="number" class="stepper-input" id="classSizeInput" min="5" max="50" value="25" />
+              <button type="button" class="stepper-btn" id="btnSizePlus" aria-label="Sınıf mevcudunu artır">+</button>
+            </div>
+
+            <div class="preset-row" id="presetRow">
+              <button type="button" class="preset-btn" data-size="20">20</button>
+              <button type="button" class="preset-btn" data-size="22">22</button>
+              <button type="button" class="preset-btn active" data-size="25">25</button>
+              <button type="button" class="preset-btn" data-size="30">30</button>
+              <button type="button" class="preset-btn" data-size="35">35</button>
+            </div>
+
+            <label class="wheel-check-row">
+              <input type="checkbox" id="chkRemoveAfterSpin" checked />
+              <span>Çıkan numarayı çarktan çıkar</span>
+            </label>
+
+            <div class="drawn-box">
+              <div class="drawn-title">Çıkan Numaralar:</div>
+              <div class="drawn-badges" id="drawnBadges">
+                <span style="font-size:0.82rem;color:#64748b;">Henüz numara çekilmedi.</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-tool" id="btnResetNumbers" style="justify-content:center;border-color:rgba(56,189,248,0.6);color:#7dd3fc;">↻ Tüm Numaraları Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: TAKIM SKORLARI -->
+  <div class="modal-backdrop" id="modalTeams">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2>🏆 Takım Skorları</h2>
+        <button type="button" class="modal-close" data-close="modalTeams">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <span style="color:#cbd5e1;font-size:0.92rem;">Takım adlarını düzenleyebilir, puan ekleyip çıkarabilirsiniz.</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-tool" id="btnAddTeam">+ Takım Ekle</button>
+            <button type="button" class="btn-tool" id="btnResetTeams">Puanları Sıfırla</button>
+          </div>
+        </div>
+        <div class="teams-grid" id="teamsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: SORU EDİTÖRÜ -->
+  <div class="modal-backdrop" id="modalEditor">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2>📝 Soru Editörü</h2>
+        <button type="button" class="modal-close" data-close="modalEditor">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="editor-bar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-tool" id="btnShowAddQ">+ Yeni Soru Ekle</button>
+            <button type="button" class="btn-tool" id="btnExportJSON">⬇ JSON Dışa Aktar</button>
+            <button type="button" class="btn-tool" id="btnImportJSON">⬆ JSON İçe Aktar</button>
+            <input type="file" id="fileImportJSON" accept=".json" style="display:none;" />
+          </div>
+          <button type="button" class="btn-tool" id="btnResetQuestions">↻ Varsayılan 25 Soruya Sıfırla</button>
+        </div>
+
+        <div id="questionFormWrap" style="display:none;">
+          <form class="q-form" id="questionForm">
+            <input type="hidden" id="editQIndex" value="-1" />
+            <strong style="color:#fcd34d;" id="formTitle">Yeni Soru Ekle</strong>
+            <textarea id="fText" rows="2" placeholder="Soru metni..." required></textarea>
+            <div class="q-form-grid">
+              <input type="text" id="fOpt0" placeholder="A Şıkkı" required />
+              <input type="text" id="fOpt1" placeholder="B Şıkkı" required />
+              <input type="text" id="fOpt2" placeholder="C Şıkkı" required />
+              <input type="text" id="fOpt3" placeholder="D Şıkkı" required />
+            </div>
+            <div class="q-form-grid">
+              <select id="fCorrect">
+                <option value="0">Doğru Cevap: A</option>
+                <option value="1">Doğru Cevap: B</option>
+                <option value="2">Doğru Cevap: C</option>
+                <option value="3">Doğru Cevap: D</option>
+              </select>
+              <select id="fType">
+                <option value="Bilgi Sorusu">Tür: Bilgi Sorusu</option>
+                <option value="Yorum / Kavram Sorusu">Tür: Yorum / Kavram Sorusu</option>
+              </select>
+            </div>
+            <input type="text" id="fHint" placeholder="Telefon jokeri ipucu..." required />
+            <textarea id="fInfo" rows="2" placeholder="Cevap sonrası gösterilecek Bilgi Notu..." required></textarea>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button type="button" class="btn-cancel" id="btnCancelEditQ">İptal</button>
+              <button type="submit" class="btn-confirm">Kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="questionListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: YARIŞMA SONUCU -->
+  <div class="modal-backdrop" id="modalResult">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="resultHeader">🏆 Yarışma Tamamlandı</h2>
+        <button type="button" class="modal-close" data-close="modalResult">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="result-box">
+          <div style="font-size:1.08rem;color:#cbd5e1;" id="resultSubtitle"></div>
+          <div class="result-prize" id="resultPrize">0 P</div>
+          <div style="font-size:0.94rem;color:#94a3b8;" id="resultDetail"></div>
+
+          <div class="transfer-row" id="transferRow">
+            <span style="font-weight:700;color:#fcd34d;">Puanı Takıma Aktar:</span>
+            <select id="transferTeamSelect" style="padding:8px 12px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #fcd34d;"></select>
+            <button type="button" class="btn-confirm" id="btnTransferPrize" style="padding:8px 16px;font-size:0.9rem;">Puanı Aktar</button>
+          </div>
+
+          <div style="margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-confirm" id="btnPlayAgain">Yeniden Başlat</button>
+            <button type="button" class="btn-tool" id="btnSpinAfterGame">🎡 Yeni Öğrenci Seç</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      /* =========================================================
+         1. GÜVENLİ DEPOLAMA (IFRAME / ÇEVRİMDIŞI UYUMLU)
+         ========================================================= */
+      const SafeStorage = {
+        memory: {},
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (raw !== null) return JSON.parse(raw);
+          } catch (e) {
+            if (Object.prototype.hasOwnProperty.call(this.memory, key)) {
+              return JSON.parse(JSON.stringify(this.memory[key]));
+            }
+          }
+          return JSON.parse(JSON.stringify(fallback));
+        },
+        set(key, val) {
+          this.memory[key] = JSON.parse(JSON.stringify(val));
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            /* Depolama kısıtlı ortamda bellek yedeği kullanılır */
+          }
+        }
+      };
+
+      /* =========================================================
+         2. WEB AUDIO API SES SENTEZLEYİCİ (HARİCİ DOSYA YOK)
+         ========================================================= */
+      const SoundFX = {
+        ctx: null,
+        enabled: true,
+        ensureCtx() {
+          if (!this.enabled) return null;
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === "suspended") {
+              this.ctx.resume();
+            }
+            return this.ctx;
+          } catch (e) {
+            return null;
+          }
+        },
+        tone(freq, dur, type, vol, delay) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime + (delay || 0);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(vol || 0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.02);
+          } catch (e) {
+            /* Ses oluşturulamazsa sessiz devam et */
+          }
+        },
+        select() {
+          this.tone(440, 0.1, "triangle", 0.13, 0);
+          this.tone(554.37, 0.12, "triangle", 0.12, 0.07);
+        },
+        correct() {
+          this.tone(523.25, 0.14, "triangle", 0.16, 0);
+          this.tone(659.25, 0.16, "triangle", 0.16, 0.1);
+          this.tone(783.99, 0.28, "triangle", 0.18, 0.2);
+        },
+        wrong() {
+          this.tone(220, 0.28, "sawtooth", 0.12, 0);
+          this.tone(164.8, 0.45, "sawtooth", 0.14, 0.2);
+        },
+        joker() {
+          this.tone(660, 0.1, "sine", 0.14, 0);
+          this.tone(990, 0.16, "sine", 0.14, 0.08);
+        },
+        tick() {
+          this.tone(760, 0.035, "square", 0.06, 0);
+        },
+        fanfare() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => {
+            this.tone(n, 0.28, "triangle", 0.17, i * 0.1);
+          });
+        }
+      };
+
+      /* =========================================================
+         3. SABİT VERİLER: 25 ÖDÜL VE 25 SORU
+         ========================================================= */
+      const PRIZES = [
+        500, 1000, 2000, 3000, 5000,
+        7500, 10000, 15000, 20000, 30000,
+        45000, 60000, 80000, 100000, 125000,
+        150000, 200000, 300000, 500000, 750000,
+        1000000, 1500000, 2000000, 3000000, 5000000
+      ];
+      const BARAJ_1_IDX = 7;  // 8. Soru (15.000 P)
+      const BARAJ_2_IDX = 15; // 16. Soru (150.000 P)
+
+      const DEFAULT_QUESTIONS = [
+        {
+          type: "Bilgi Sorusu",
+          q: "Sahabilerden Üsame bin Şerik (ra), Hz. Peygamber konuşurken sahabilerin onu nasıl dinlediğini hangi benzetmeyle anlatmıştır?",
+          options: [
+            "Başlarının üzerinde kuş varmış gibi sessiz ve dikkatli",
+            "Dalgalanan bir deniz gibi coşkulu",
+            "Rüzgârda savrulan yaprak gibi hareketli",
+            "Yarışa hazırlanan atlılar gibi telaşlı"
+          ],
+          correct: 0,
+          hint: "Çok sessiz ve kıpırdamadan durmayı anlatan bir kuş benzetmesi.",
+          info: "Üsame bin Şerik (ra), sahabilerin Resulullah konuşurken başlarının üzerinde kuş varmış gibi sessiz ve dikkatli dinlediklerini aktarmıştır."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Kur'an-ı Kerim'de \"şefkat gösterip lütufta bulunma\" anlamına gelen ve Hz. Muhammed'in (sav) âlemlere gönderiliş gayesini ifade eden temel kavram nedir?",
+          options: ["İstişare", "Rahmet", "Hicret", "Tevekkül"],
+          correct: 1,
+          hint: "\"Ve seni ancak âlemlere ... olarak gönderdik\" ayetinde geçen kelime.",
+          info: "Rahmet, şefkat gösterip lütufta bulunma anlamında kullanılır; Hz. Muhammed (sav) bütün yaratılmışlara rahmet olarak gönderilmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Hz. Peygamber'in gençlik yıllarındaki ticari ortağı, onun dürüstlüğünü ve güvenilirliğini anlatırken hangisini söylemiştir?",
+          options: [
+            "\"Sen her zaman en çok kâr eden tüccardın.\"",
+            "\"Sen ne güzel ortaktın, beni oyalamaz benimle çekişmezdin.\"",
+            "\"Sen bütün kervanları tek başına yönetirdin.\"",
+            "\"Sen ticarette yalnızca yakınlarına indirim yapardın.\""
+          ],
+          correct: 1,
+          hint: "Oyalamamak ve çekişmemek ifadelerine dikkat et.",
+          info: "Erken yaşta ticarete atılan Hz. Peygamber'in ortağı, \"Sen ne güzel ortaktın beni oyalamaz benimle çekişmezdin.\" sözüyle onun güvenilirliğini övmüştür."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Cerir bin Abdullah (ra), Hz. Peygamber'in kendisine olan güler yüzlü yaklaşımını nasıl ifade etmiştir?",
+          options: [
+            "\"Beni her gördüğünde mutlaka gülümserdi.\"",
+            "\"Bana her hafta yeni bir görev verirdi.\"",
+            "\"Beni yalnızca bayram günlerinde kabul ederdi.\"",
+            "\"Benimle sadece mescitte konuşurdu.\""
+          ],
+          correct: 0,
+          hint: "Yüzdeki sıcak ve samimi bir ifadeyi anlatıyor.",
+          info: "Cerir bin Abdullah (ra), \"Resulullah beni hiç kapıdan çevirmedi. Beni her gördüğünde mutlaka gülümserdi.\" demiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "On sene boyunca Hz. Peygamber'in yanında bulunan Enes bin Malik (ra), Peygamberimizin kendisine bir kez olsun hangi kelimeyi bile söylemediğini aktarmıştır?",
+          options: ["\"Bekle!\"", "\"Öf!\"", "\"Dur!\"", "\"Sus!\""],
+          correct: 1,
+          hint: "Kur'an'da anne-babaya da söylenmemesi istenen tek heceli bıkkınlık ifadesi.",
+          info: "Enes bin Malik (ra), on yıl boyunca Resulullah'ın kendisine bir kez olsun \"Öf!\" bile demediğini, \"Niçin böyle yaptın?\" diye azarlamadığını belirtmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Abdullah bin Mesud'un (ra) aktardığına göre Hz. Peygamber, insanları usandırmamak amacıyla neye özen gösterirdi?",
+          options: [
+            "Vaaz için belirli günler seçmeye",
+            "Vaazları sadece gece yarısı yapmaya",
+            "Sohbetleri yalnızca yaşlılarla yapmaya",
+            "Her gün saatlerce uzun konuşmalar yapmaya"
+          ],
+          correct: 0,
+          hint: "İnsanları sıkmamak için her gün değil, uygun zamanları seçerdi.",
+          info: "Abdullah bin Mesud (ra), \"Peygamber (sav) bizleri usandırmamak amacıyla vaaz için belirli günler seçerdi.\" demiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Hz. Peygamber, Hz. Aişe'ye hitaben Allah'ın kendisini zorlaştırıcı olarak değil nasıl bir öğretmen olarak gönderdiğini buyurmuştur?",
+          options: ["Sert ve otoriter", "Kolaylaştırıcı", "Yalnızca eleştirici", "Sadece kural koyucu"],
+          correct: 1,
+          hint: "\"Zorlaştırıcı\" kelimesinin zıt anlamlısını düşün.",
+          info: "Hz. Peygamber, \"Allah beni sıkıntı verip zorlaştırıcı olarak göndermedi. Beni ancak kolaylaştırıcı bir öğretmen olarak gönderdi.\" buyurmuştur."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "\"Görüş alışverişinde bulunma, fikir alma, danışma\" anlamına gelen ve Hz. Peygamber'in gençlerle iletişiminde çok önem verdiği kavram nedir?",
+          options: ["İtikâf", "İstişare", "İnfak", "İhlas"],
+          correct: 1,
+          hint: "Önemli kararlar almadan önce başkalarının fikrini sormak.",
+          info: "İstişare, görüş alışverişinde bulunma ve danışmadır. Ebu Hüreyre (ra), ashabıyla Resulullah'tan daha fazla istişare eden kimse görmediğini söylemiştir."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "Uhud Savaşı'nda yüzünden yaralanmasına rağmen Hz. Peygamber'in \"Allah'ım, kavmimi affet, çünkü onlar bilmiyorlar.\" diye dua etmesi hangi özelliğini en güçlü biçimde gösterir?",
+          options: [
+            "Savaş stratejisindeki üstünlüğünü",
+            "Ticari konulardaki tecrübesini",
+            "Düşmanlarına dahi ulaşan engin merhametini",
+            "Hitabet sanatındaki hızını"
+          ],
+          correct: 2,
+          hint: "Kendisine zarar verenlere beddua etmek yerine bağışlanma diliyor.",
+          info: "Hz. Muhammed (sav), kendisine karşı savaşanlara dahi şefkat ve merhamet temelli yaklaşmış, Allah'ın onlara gazap etmesinden korkarak affedilmeleri için dua etmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Taif kuşatması dönüşünde Cirane bölgesinde arkadaşlarıyla ezanı alaycı şekilde taklit eden, ancak Hz. Peygamber'in şefkatli yaklaşımıyla Müslüman olan genç sahabi kimdir?",
+          options: ["Ebu Mahzure", "Muaz bin Cebel", "Kab bin Malik", "Hubab bin Münzir"],
+          correct: 0,
+          hint: "Ömrünün sonuna kadar Mekke'de müezzinlik yapan genç sahabi.",
+          info: "Hz. Peygamber, Ebu Mahzure'yi cezalandırmak yerine güzel sesini fark etmiş, ona ezanı öğretmiş, gümüş para verip alnını okşayarak dua etmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Ebu Mahzure olayı hangi seferin dönüşünde ve hangi bölgede yaşanmıştır?",
+          options: [
+            "Bedir Savaşı dönüşü - Kuba",
+            "Taif kuşatması dönüşü - Cirane",
+            "Hendek Savaşı dönüşü - Uhud",
+            "Hayber dönüşü - Akabe"
+          ],
+          correct: 1,
+          hint: "T harfiyle başlayan kuşatma ve C harfiyle başlayan mola yeri.",
+          info: "Hz. Peygamber ve ordusu Taif kuşatmasından dönerken Cirane bölgesinde mola vermiş, Ebu Mahzure ile bu molada karşılaşmıştır."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Ebu Mahzure ezanı okuduktan sonra Müslüman olunca Hz. Peygamber'den hangi görevi istemiş ve ömrünün sonuna kadar bu görevi sürdürmüştür?",
+          options: ["Medine'de komutanlık", "Yemen'de kadılık", "Mekke'de müezzinlik", "Şam'da elçilik"],
+          correct: 2,
+          hint: "Güzel sesiyle doğrudan bağlantılı bir cami görevi.",
+          info: "Ebu Mahzure, Hz. Peygamber'den kendisini Mekke'ye müezzin olarak görevlendirmesini istemiş ve ömrünün sonuna kadar bu görevi yapmıştır."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "İslam'ı öğrenmek için Medine'ye gelip birkaç hafta kalan gençlerin ailelerini özlediğini fark eden Hz. Peygamber onlara ne tavsiye etmiştir?",
+          options: [
+            "Özlemlerini unutup birkaç yıl daha Medine'de kalmalarını",
+            "Ailelerinin yanına dönüp öğrendiklerini kendi toplumlarına öğretmelerini",
+            "Ailelerinden tamamen uzaklaşıp ticaretle uğraşmalarını",
+            "Sadece yazılı mektupla iletişim kurmalarını"
+          ],
+          correct: 1,
+          hint: "Hem duygularına empati kurmuş hem de onlara öğreticilik sorumluluğu vermiştir.",
+          info: "Hz. Peygamber gençlerle aileleri hakkında sohbet etmiş, ardından ailelerinin yanına dönmelerini ve öğrendiklerini kendi toplumlarına öğretmelerini istemiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "\"Ashabıyla Resulullah'tan daha fazla istişare eden hiç kimseyi görmedim.\" sözü hangi sahabiye aittir?",
+          options: ["Ebu Hüreyre (ra)", "Enes bin Malik (ra)", "Üsame bin Şerik (ra)", "Bilal Habeşi (ra)"],
+          correct: 0,
+          hint: "En çok hadis rivayet eden sahabilerden biridir.",
+          info: "Ebu Hüreyre (ra), Hz. Peygamber'in çevresindekilerin akıl ve tecrübelerine verdiği değeri bu sözüyle vurgulamıştır."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Hz. Peygamber, Hudeybiye Antlaşması sonrasında sahabilere nasıl davranacağı konusunda hangi eşiyle istişare etmiş ve tavsiyesine göre hareket etmiştir?",
+          options: ["Hz. Hatice (ra)", "Hz. Ümmü Seleme (ra)", "Hz. Sevde (ra)", "Hz. Zeynep (ra)"],
+          correct: 1,
+          hint: "\"Ümmü...\" şeklinde başlayan ismiyle tanınır.",
+          info: "Hudeybiye Antlaşması şartlarının ağırlığı karşısında sahabiler tereddüt edince Hz. Peygamber eşi Ümmü Seleme (ra) ile istişare ederek onun tavsiyesini uygulamıştır."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Bedir Savaşı'nda ordunun konuşlanacağı en uygun yer konusunda yaptığı stratejik öneriyle Hz. Peygamber'in ordunun yerini değiştirmesini sağlayan sahabi kimdir?",
+          options: ["Ebu Zer (ra)", "Hubab bin Münzir (ra)", "Cerir bin Abdullah (ra)", "Abdullah bin Mesud (ra)"],
+          correct: 1,
+          hint: "H harfiyle başlayan sahabi, Bedir'deki su kuyularına yakın stratejik konumu önermiştir.",
+          info: "Bedir Savaşı'nda Hz. Peygamber sahabileriyle istişare etmiş ve Hubab bin Münzir'in (ra) önerisinin stratejik açıdan en doğru karar olması nedeniyle ordunun yerini değiştirmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Kur'an-ı Kerim'i ezbere bilen, âlimlere öncülük edeceği ifade edilen ve Hz. Peygamber tarafından Yemen'e kadı olarak gönderilen genç sahabi kimdir?",
+          options: ["Muaz bin Cebel (ra)", "Kab bin Malik (ra)", "Ebu Mahzure (ra)", "Üsame bin Şerik (ra)"],
+          correct: 0,
+          hint: "Yemen'e kadı olarak gönderilmesiyle meşhur ilmî yönü güçlü genç sahabi.",
+          info: "Hz. Peygamber, yetkinliğine güvendiği Muaz bin Cebel'i (ra) Yemen'e kadı olarak göndermeden önce bu büyük sorumluluk için bizzat hazırlamıştır."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Tebük Seferi'ne ağır davrandığı için katılamayan, ancak sefer dönüşünde mazeret uydurmayıp durumunu dürüstçe izah ederek tövbe eden sahabi kimdir?",
+          options: ["Kab bin Malik (ra)", "Muaz bin Cebel (ra)", "Ebu Hüreyre (ra)", "Cerir bin Abdullah (ra)"],
+          correct: 0,
+          hint: "Tövbesi kabul edilince tüm malını sadaka vermek isteyen sahabi.",
+          info: "Kab bin Malik (ra), Tebük Seferi'ne katılamayınca hatasını gizlememiş, dürüstçe itiraf edip tövbe etmiştir."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Tövbesi kabul edilince bütün malını Allah yolunda feda etmek isteyen Kab bin Malik'e (ra) Hz. Peygamber nasıl bir tavsiyede bulunmuştur?",
+          options: [
+            "Malının tamamını hemen dağıtmasını",
+            "Tüm malını değil, sadece bir kısmını sadaka olarak dağıtmasını",
+            "Hiç sadaka vermeyip malını biriktirmesini",
+            "Malını yalnızca akrabalarına borç vermesini"
+          ],
+          correct: 1,
+          hint: "İslam'da denge ve itidal ilkesini hatırlatan bir tavsiye.",
+          info: "Hz. Peygamber, Kab bin Malik'e tüm malını değil yalnızca bir kısmını Allah yolunda sadaka olarak dağıtmasını tavsiye ederek ölçülü olmayı öğretmiştir."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "\"Sen onlara sırf Allah'ın lütfettiği merhamet sayesinde yumuşak davrandın. Eğer kaba, katı kalpli olsaydın, hiç şüphesiz etrafından dağılır giderlerdi...\" ayeti temel olarak neyi vurgulamaktadır?",
+          options: [
+            "Sadece sert disiplinle başarı kazanılabileceğini",
+            "İslam'ın benimsenmesinde ve insanları bir arada tutmada yumuşak ve merhametli iletişimin etkisini",
+            "İnsanlarla yalnızca yazılı kurallarla iletişim kurulması gerektiğini",
+            "Gençlerin fikirlerinin dikkate alınmaması gerektiğini"
+          ],
+          correct: 1,
+          hint: "Yumuşak davranmak ile kaba olmanın iletişimdeki sonucunu karşılaştır.",
+          info: "Bu ayet, İslam'ın hızla benimsenmesi ve geniş coğrafyalara yayılmasında Hz. Peygamber'in merhametli ve yumuşak iletişiminin belirleyici etkisini ortaya koyar."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Hz. Peygamber'in hataların telafisi konusundaki tavsiyesine göre, yapılan bir kötülüğün ardından onu yok edip temizlemesi için ne yapılmalıdır?",
+          options: ["Başkalarını suçlamak", "Bir iyilik yapmak", "Hatayı herkesten saklamak", "Toplumdan tamamen uzaklaşmak"],
+          correct: 1,
+          hint: "\"Yaptığın kötülüğün ardından bir ... yap ki onu yok etsin ve temizlesin.\"",
+          info: "Hz. Peygamber, \"Yaptığın kötülüğün ardından bir iyilik yap ki onu yok etsin ve temizlesin. İnsanlara karşı da güzel ahlakla davran!\" buyurmuştur."
+        },
+        {
+          type: "Bilgi Sorusu",
+          q: "Tartışma sırasında Bilal Habeşi'yi (ra) ten renginden dolayı aşağıladığı için Hz. Peygamber tarafından \"kendisinde hâlâ cahiliyeden izler bulunan kimse\" sözüyle uyarılan ve sonrasında özür dileyen sahabi kimdir?",
+          options: ["Ebu Zer (ra)", "Enes bin Malik (ra)", "Hubab bin Münzir (ra)", "Muaz bin Cebel (ra)"],
+          correct: 0,
+          hint: "Hatasını anlayınca hemen gidip Bilal Habeşi'den özür dileyen sahabi.",
+          info: "Hz. Peygamber'in uyarısı üzerine çok pişman olan Ebu Zer (ra), Bilal Habeşi'den özür dilemiş ve bir daha insanları asla aşağılamamıştır."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "Hz. Peygamber'in Ebu Zer'i (ra) ten rengi üzerinden yaptığı kırmadan dolayı açıkça uyarması, insanlar arası iletişimde özellikle hangi değere verdiği önemi gösterir?",
+          options: [
+            "Ekonomik rekabet",
+            "İnsan onuru ve eşitlik (ırk/renk ayrımının reddi)",
+            "Sadece yaşça büyüklerin haklı sayılması",
+            "Tartışmalardan tamamen kaçınma"
+          ],
+          correct: 1,
+          hint: "Dış görünüş veya soy nedeniyle kimsenin üstün ya da aşağı görülmemesi.",
+          info: "Hz. Peygamber, dış görünüşe veya ten rengine dayalı ayrımcılığı cahiliye alışkanlığı olarak nitelemiş, insan onurunu ve eşitliğini korumuştur."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "Hz. Peygamber'in çevresindeki gençlerin yeteneklerini keşfedip yönlendirmesiyle ilgili olarak aşağıdakilerden hangisi bu yaklaşımın bir parçası DEĞİLDİR?",
+          options: [
+            "Bazı gençleri ilmî açıdan teşvik etmesi",
+            "Yetenekli gençleri askerî alanda görevlendirmesi",
+            "Yönetim kabiliyeti olanları erken yaşta yöneticiliğe ataması",
+            "Gençlere sorumluluk vermekten kaçınarak tüm işleri yalnızca yaşlılara bırakması"
+          ],
+          correct: 3,
+          hint: "Metinde yer alan olumlu tutumların tam tersi olan seçeneği bul.",
+          info: "Hz. Peygamber gençlerin güçlü yönlerini takdir etmiş; onları ilmî, askerî ve idari alanlarda sorumluluk almaya yönlendirmiştir."
+        },
+        {
+          type: "Yorum / Kavram Sorusu",
+          q: "Aşağıdakilerden hangisi Hz. Peygamber'in gençlerle iletişiminde benimsediği temel tutumlardan biri DEĞİLDİR?",
+          options: [
+            "Gençleri cesaretlendirmek ve onlara güvenmek",
+            "Gençlerin toplumun yanlış yönlerini sorgulamalarını sağlamak",
+            "Gençlere karşı her zaman merhametli olmak",
+            "Gençlerin hatalarını toplum içinde sertçe azarlayarak cezalandırmak"
+          ],
+          correct: 3,
+          hint: "Bilgi Görseli 2.1'deki beş temel tutumu hatırla ve uymayanı seç.",
+          info: "Hz. Peygamber gençleri cesaretlendirmiş, onlara değer vermiş, merhametle yaklaşmış, yanlışları sorgulamalarını sağlamış ve güvenerek sorumluluk vermiştir."
+        }
+      ];
+
+      /* =========================================================
+         4. UYGULAMA DURUMU
+         ========================================================= */
+      const KEY_Q = "pgi_milyoner_questions_v6";
+      const KEY_W = "pgi_milyoner_wheel_v6";
+      const KEY_T = "pgi_milyoner_teams_v6";
+
+      function buildNumberRange(n) {
+        const arr = [];
+        for (let i = 1; i <= n; i++) arr.push(i);
+        return arr;
+      }
+
+      let bank = SafeStorage.get(KEY_Q, DEFAULT_QUESTIONS);
+      if (!Array.isArray(bank) || !bank.length) {
+        bank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      }
+
+      let wheelData = SafeStorage.get(KEY_W, {
+        classSize: 25,
+        numbers: buildNumberRange(25),
+        drawn: [],
+        removeAfterSpin: true
+      });
+      if (!wheelData || typeof wheelData.classSize !== "number" || !Array.isArray(wheelData.numbers)) {
+        wheelData = {
+          classSize: 25,
+          numbers: buildNumberRange(25),
+          drawn: [],
+          removeAfterSpin: true
+        };
+      }
+
+      let teams = SafeStorage.get(KEY_T, [
+        { name: "Kervan 1", score: 0 },
+        { name: "Kervan 2", score: 0 },
+        { name: "Kervan 3", score: 0 },
+        { name: "Kervan 4", score: 0 }
+      ]);
+
+      const state = {
+        playMode: "ordered",
+        fastMode: false,
+        activeQuestions: [],
+        currentIdx: 0,
+        selectedOpt: null,
+        phase: "playing",
+        lifelines: { fifty: true, audience: true, phone: true, double: true },
+        doubleArmed: false,
+        eliminated: [],
+        earnedPrize: 0,
+        prizeTransferred: false,
+        lastWinnerNumber: null
+      };
+
+      /* =========================================================
+         5. DOM REFERANSLARI VE YARDIMCILAR
+         ========================================================= */
+      const el = {
+        startScreen: document.getElementById("startScreen"),
+        contestantName: document.getElementById("contestantName"),
+        questionMeta: document.getElementById("questionMeta"),
+        questionTypeBadge: document.getElementById("questionTypeBadge"),
+        questionText: document.getElementById("questionText"),
+        optBtns: Array.from(document.querySelectorAll(".option-btn")),
+        optTexts: [0, 1, 2, 3].map(function (i) { return document.getElementById("opt" + i); }),
+        confirmBar: document.getElementById("confirmBar"),
+        confirmText: document.getElementById("confirmText"),
+        infoBanner: document.getElementById("infoBanner"),
+        infoBannerTitle: document.getElementById("infoBannerTitle"),
+        infoBannerText: document.getElementById("infoBannerText"),
+        btnNextQuestion: document.getElementById("btnNextQuestion"),
+        ladderPanel: document.getElementById("ladderPanel"),
+        ladderList: document.getElementById("ladderList"),
+        safePrizeText: document.getElementById("safePrizeText"),
+        modeLabelText: document.getElementById("modeLabelText"),
+        joker50: document.getElementById("joker50"),
+        jokerAudience: document.getElementById("jokerAudience"),
+        jokerPhone: document.getElementById("jokerPhone"),
+        jokerDouble: document.getElementById("jokerDouble"),
+        btnWalkAway: document.getElementById("btnWalkAway"),
+        toast: document.getElementById("toast")
+      };
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString("tr-TR");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove("show");
+        }, 2500);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove("open");
+      }
+
+      /* =========================================================
+         6. OYUN AKIŞI
+         ========================================================= */
+      function getSafePrize() {
+        if (state.currentIdx > BARAJ_2_IDX) return PRIZES[BARAJ_2_IDX];
+        if (state.currentIdx > BARAJ_1_IDX) return PRIZES[BARAJ_1_IDX];
+        return 0;
+      }
+
+      function getCurrentPrize() {
+        return state.currentIdx > 0 ? PRIZES[state.currentIdx - 1] : 0;
+      }
+
+      function startNewGame() {
+        const pool = JSON.parse(JSON.stringify(bank));
+        if (state.playMode === "shuffled") {
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+        }
+        state.activeQuestions = pool.slice(0, 25);
+        state.currentIdx = 0;
+        state.selectedOpt = null;
+        state.phase = "playing";
+        state.lifelines = { fifty: true, audience: true, phone: true, double: true };
+        state.doubleArmed = false;
+        state.eliminated = [];
+        state.earnedPrize = 0;
+        state.prizeTransferred = false;
+
+        el.modeLabelText.textContent = state.playMode === "ordered" ? "Sıralı" : "Karışık";
+        updateLifelines();
+        renderLadder();
+        loadQuestion();
+      }
+
+      function renderLadder() {
+        el.ladderList.innerHTML = "";
+        const total = state.activeQuestions.length || 25;
+        for (let i = 0; i < total; i++) {
+          const amt = PRIZES[i] || PRIZES[PRIZES.length - 1];
+          const li = document.createElement("li");
+          li.className = "ladder-item";
+          if (i === BARAJ_1_IDX || i === BARAJ_2_IDX || i === total - 1) {
+            li.classList.add("milestone");
+          }
+          if (i < state.currentIdx) li.classList.add("passed");
+          if (i === state.currentIdx && state.phase !== "finished") li.classList.add("current");
+
+          const badge = i === BARAJ_1_IDX || i === BARAJ_2_IDX ? " ★" : i === total - 1 ? " 👑" : "";
+          li.innerHTML = `<span class="step-num">${i + 1}</span><span>${fmt(amt)} P${badge}</span>`;
+          el.ladderList.appendChild(li);
+        }
+        el.safePrizeText.textContent = fmt(getSafePrize()) + " P";
+
+        const activeItem = el.ladderList.querySelector(".ladder-item.current");
+        if (activeItem && typeof activeItem.scrollIntoView === "function") {
+          activeItem.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function loadQuestion() {
+        const qObj = state.activeQuestions[state.currentIdx];
+        if (!qObj) {
+          finishGame("win");
+          return;
+        }
+
+        state.phase = "playing";
+        state.selectedOpt = null;
+        state.eliminated = [];
+        state.doubleArmed = false;
+        el.jokerDouble.classList.remove("armed");
+
+        const total = state.activeQuestions.length;
+        const step = state.currentIdx + 1;
+        const prize = PRIZES[state.currentIdx] || 5000000;
+        const barajTag =
+          state.currentIdx === BARAJ_1_IDX ? " • 1. BARAJ" :
+          state.currentIdx === BARAJ_2_IDX ? " • 2. BARAJ" :
+          state.currentIdx === total - 1 ? " • BÜYÜK ÖDÜL" : "";
+
+        el.questionMeta.textContent = `Soru ${step} / ${total} • ${fmt(prize)} P${barajTag}`;
+
+        const qType = qObj.type || "Bilgi Sorusu";
+        el.questionTypeBadge.textContent = qType;
+        el.questionTypeBadge.className = "q-type-badge " + (qType.indexOf("Yorum") !== -1 ? "yorum" : "bilgi");
+
+        el.questionText.textContent = qObj.q;
+
+        el.optBtns.forEach(function (btn, idx) {
+          btn.className = "option-btn";
+          btn.disabled = false;
+          el.optTexts[idx].textContent = qObj.options[idx];
+        });
+
+        el.confirmBar.classList.remove("show");
+        el.infoBanner.classList.remove("show");
+        el.btnWalkAway.disabled = state.currentIdx === 0;
+
+        renderLadder();
+      }
+
+      function showInfoBanner(title, text, btnLabel, onNext) {
+        el.infoBannerTitle.textContent = title;
+        el.infoBannerText.textContent = text;
+        el.btnNextQuestion.textContent = btnLabel;
+        el.btnNextQuestion.onclick = onNext;
+        el.infoBanner.classList.add("show");
+      }
+
+      function validateAnswer() {
+        if (state.selectedOpt === null) return;
+        const qObj = state.activeQuestions[state.currentIdx];
+        const chosen = state.selectedOpt;
+
+        el.confirmBar.classList.remove("show");
+
+        if (chosen === qObj.correct) {
+          el.optBtns[chosen].classList.remove("selected");
+          el.optBtns[chosen].classList.add("correct");
+          state.phase = "answered";
+
+          if (state.currentIdx === state.activeQuestions.length - 1) {
+            SoundFX.fanfare();
+            state.earnedPrize = PRIZES[state.currentIdx];
+            showInfoBanner(
+              "👑 TEBRİKLER! 5.000.000 PUANLIK BÜYÜK ÖDÜLÜ KAZANDINIZ!",
+              qObj.info,
+              "Sonucu Gör →",
+              function () { finishGame("win"); }
+            );
+          } else {
+            SoundFX.correct();
+            showInfoBanner(
+              "✅ Doğru Cevap! — Bilgi Notu",
+              qObj.info,
+              "Sonraki Soru →",
+              function () {
+                state.currentIdx++;
+                loadQuestion();
+              }
+            );
+          }
+        } else {
+          if (state.doubleArmed) {
+            state.doubleArmed = false;
+            el.jokerDouble.classList.remove("armed");
+            el.optBtns[chosen].classList.remove("selected");
+            el.optBtns[chosen].classList.add("wrong");
+            el.optBtns[chosen].disabled = true;
+            state.eliminated.push(chosen);
+            state.selectedOpt = null;
+            state.phase = "playing";
+            SoundFX.wrong();
+            showToast("Çift Cevap Jokeri devrede! İkinci tahmininizi seçin.");
+            return;
+          }
+
+          el.optBtns[chosen].classList.remove("selected");
+          el.optBtns[chosen].classList.add("wrong");
+          el.optBtns[qObj.correct].classList.add("correct");
+          state.phase = "answered";
+          SoundFX.wrong();
+          showInfoBanner(
+            "❌ Yanlış Cevap — Bilgi Notu",
+            qObj.info,
+            "Sonucu Gör →",
+            function () { finishGame("lose"); }
+          );
+        }
+      }
+
+      el.optBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = Number(btn.dataset.idx);
+          if (state.phase !== "playing" && state.phase !== "confirming") return;
+          if (state.eliminated.indexOf(idx) !== -1) return;
+
+          SoundFX.select();
+          el.optBtns.forEach(function (b) { b.classList.remove("selected"); });
+          btn.classList.add("selected");
+          state.selectedOpt = idx;
+
+          if (state.fastMode) {
+            state.phase = "confirming";
+            validateAnswer();
+          } else {
+            state.phase = "confirming";
+            const letters = ["A", "B", "C", "D"];
+            el.confirmText.textContent = letters[idx] + " şıkkı — Son Kararınız mı?";
+            el.confirmBar.classList.add("show");
+          }
+        });
+      });
+
+      document.getElementById("btnConfirmAnswer").addEventListener("click", function () {
+        if (state.phase === "confirming") validateAnswer();
+      });
+
+      document.getElementById("btnCancelAnswer").addEventListener("click", function () {
+        if (state.phase !== "confirming") return;
+        el.optBtns.forEach(function (b) { b.classList.remove("selected"); });
+        state.selectedOpt = null;
+        state.phase = "playing";
+        el.confirmBar.classList.remove("show");
+      });
+
+      el.btnWalkAway.addEventListener("click", function () {
+        if (state.phase !== "playing" && state.phase !== "confirming") return;
+        state.phase = "answered";
+        const qObj = state.activeQuestions[state.currentIdx];
+        el.confirmBar.classList.remove("show");
+        el.optBtns[qObj.correct].classList.add("correct");
+        SoundFX.select();
+        showInfoBanner(
+          "✋ Çekildiniz — Doğru Cevap ve Bilgi Notu",
+          qObj.info,
+          "Puanı Al →",
+          function () { finishGame("walkaway"); }
+        );
+      });
+
+      function finishGame(reason) {
+        state.phase = "finished";
+        renderLadder();
+
+        let prize = 0;
+        let header = "🏆 Yarışma Tamamlandı";
+        let sub = "";
+        const name = el.contestantName.textContent;
+
+        if (reason === "win") {
+          prize = PRIZES[state.activeQuestions.length - 1] || 5000000;
+          header = "👑 BÜYÜK ÖDÜL KAZANILDI!";
+          sub = `${name} 25 sorunun tamamını doğru yanıtladı!`;
+        } else if (reason === "walkaway") {
+          prize = getCurrentPrize();
+          header = "✋ Yarışmadan Çekildiniz";
+          sub = `${name} mevcut puanını alarak yarışmadan ayrıldı.`;
+        } else {
+          prize = getSafePrize();
+          header = "Yarışma Sona Erdi";
+          sub = prize > 0
+            ? `${name} baraj puanıyla yarışmayı tamamladı.`
+            : `${name} bu turda baraja ulaşamadı. Tekrar deneyelim!`;
+        }
+
+        state.earnedPrize = prize;
+        document.getElementById("resultHeader").textContent = header;
+        document.getElementById("resultSubtitle").textContent = sub;
+        document.getElementById("resultPrize").textContent = fmt(prize) + " P";
+        document.getElementById("resultDetail").textContent =
+          `Tamamlanan Soru: ${reason === "win" ? state.activeQuestions.length : state.currentIdx} / ${state.activeQuestions.length}`;
+
+        const sel = document.getElementById("transferTeamSelect");
+        sel.innerHTML = teams.map(function (t, i) {
+          return `<option value="${i}">${t.name} (${fmt(t.score)} P)</option>`;
+        }).join("");
+
+        document.getElementById("transferRow").style.display = prize > 0 ? "flex" : "none";
+        const btnTr = document.getElementById("btnTransferPrize");
+        btnTr.disabled = false;
+        btnTr.textContent = "Puanı Aktar";
+
+        openModal("modalResult");
+      }
+
+      /* =========================================================
+         7. 4 JOKER
+         ========================================================= */
+      function updateLifelines() {
+        el.joker50.disabled = !state.lifelines.fifty;
+        el.jokerAudience.disabled = !state.lifelines.audience;
+        el.jokerPhone.disabled = !state.lifelines.phone;
+        el.jokerDouble.disabled = !state.lifelines.double;
+      }
+
+      el.joker50.addEventListener("click", function () {
+        if (!state.lifelines.fifty || state.phase !== "playing") return;
+        state.lifelines.fifty = false;
+        updateLifelines();
+        SoundFX.joker();
+
+        const qObj = state.activeQuestions[state.currentIdx];
+        const wrongs = [0, 1, 2, 3].filter(function (i) {
+          return i !== qObj.correct && state.eliminated.indexOf(i) === -1;
+        });
+        for (let i = wrongs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = wrongs[i];
+          wrongs[i] = wrongs[j];
+          wrongs[j] = tmp;
+        }
+        wrongs.slice(0, 2).forEach(function (idx) {
+          state.eliminated.push(idx);
+          el.optBtns[idx].classList.add("eliminated");
+        });
+      });
+
+      el.jokerAudience.addEventListener("click", function () {
+        if (!state.lifelines.audience || state.phase !== "playing") return;
+        state.lifelines.audience = false;
+        updateLifelines();
+        SoundFX.joker();
+
+        const qObj = state.activeQuestions[state.currentIdx];
+        const active = [0, 1, 2, 3].filter(function (i) {
+          return state.eliminated.indexOf(i) === -1;
+        });
+        const pcts = [0, 0, 0, 0];
+        let rem = 100;
+        const rightPct = Math.min(76, Math.max(48, 70 - state.currentIdx + Math.floor(Math.random() * 12)));
+        pcts[qObj.correct] = rightPct;
+        rem -= rightPct;
+
+        const others = active.filter(function (i) { return i !== qObj.correct; });
+        others.forEach(function (optIdx, k) {
+          if (k === others.length - 1) {
+            pcts[optIdx] = rem;
+          } else {
+            const share = Math.floor(Math.random() * (rem + 1));
+            pcts[optIdx] = share;
+            rem -= share;
+          }
+        });
+
+        const letters = ["A", "B", "C", "D"];
+        const chart = document.getElementById("audienceChart");
+        chart.innerHTML = letters.map(function (L, i) {
+          return `
+            <div class="aud-col">
+              <div class="aud-pct">%${pcts[i]}</div>
+              <div class="aud-bar-bg">
+                <div class="aud-bar-fill" data-target="${pcts[i]}"></div>
+              </div>
+              <div class="aud-letter">${L}</div>
+            </div>
+          `;
+        }).join("");
+
+        openModal("modalAudience");
+        setTimeout(function () {
+          chart.querySelectorAll(".aud-bar-fill").forEach(function (bar) {
+            bar.style.height = bar.dataset.target + "%";
+          });
+        }, 70);
+      });
+
+      el.jokerPhone.addEventListener("click", function () {
+        if (!state.lifelines.phone || state.phase !== "playing") return;
+        state.lifelines.phone = false;
+        updateLifelines();
+        SoundFX.joker();
+
+        const qObj = state.activeQuestions[state.currentIdx];
+        document.getElementById("phoneHintText").textContent = `"İpucu: ${qObj.hint}"`;
+        openModal("modalPhone");
+      });
+
+      el.jokerDouble.addEventListener("click", function () {
+        if (!state.lifelines.double || state.phase !== "playing") return;
+        state.lifelines.double = false;
+        state.doubleArmed = true;
+        updateLifelines();
+        el.jokerDouble.classList.add("armed");
+        SoundFX.joker();
+        showToast("Çift Cevap Jokeri aktif! İlk tahmin yanlışsa ikinci hakkınız olacak.");
+      });
+
+      /* =========================================================
+         8. NUMARALI KURA ÇARKI (HiDPI CANVAS • 1'DEN N'E)
+         ========================================================= */
+      const wheelCanvas = document.getElementById("wheelCanvas");
+      const wCtx = wheelCanvas.getContext("2d");
+      let wheelAngle = 0;
+      let isSpinning = false;
+      const wheelColors = [
+        "#2563eb", "#d97706", "#059669", "#7c3aed",
+        "#dc2626", "#0891b2", "#ca8a04", "#db2777",
+        "#4f46e5", "#ea580c", "#16a34a", "#9333ea"
+      ];
+
+      function saveWheelData() {
+        SafeStorage.set(KEY_W, wheelData);
+      }
+
+      function updateWheelUI() {
+        document.getElementById("classSizeInput").value = wheelData.classSize;
+        document.getElementById("chkRemoveAfterSpin").checked = wheelData.removeAfterSpin;
+        document.getElementById("wheelCountText").textContent =
+          `Çarkta ${wheelData.numbers.length} / ${wheelData.classSize} numara`;
+
+        document.querySelectorAll(".preset-btn").forEach(function (b) {
+          b.classList.toggle("active", Number(b.dataset.size) === wheelData.classSize);
+        });
+
+        const badgesWrap = document.getElementById("drawnBadges");
+        if (!wheelData.drawn.length) {
+          badgesWrap.innerHTML = `<span style="font-size:0.82rem;color:#64748b;">Henüz numara çekilmedi.</span>`;
+        } else {
+          badgesWrap.innerHTML = wheelData.drawn.map(function (num) {
+            return `<span class="drawn-badge">${num}</span>`;
+          }).join("");
+        }
+      }
+
+      function setClassSize(newSize) {
+        const clamped = Math.max(5, Math.min(50, Math.round(Number(newSize) || 25)));
+        wheelData.classSize = clamped;
+        wheelData.numbers = buildNumberRange(clamped);
+        wheelData.drawn = [];
+        state.lastWinnerNumber = null;
+        document.getElementById("btnAssignContestant").disabled = true;
+        document.getElementById("wheelWinnerTitle").textContent = "Çarkı çevirmeye hazır!";
+        document.getElementById("wheelWinnerSub").textContent =
+          `1'den ${clamped}'e kadar numaralar çarka yerleştirildi.`;
+        saveWheelData();
+        drawWheel();
+      }
+
+      function drawWheel() {
+        const list = wheelData.numbers.length ? wheelData.numbers : [0];
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
+        const cssSize = 420;
+        if (wheelCanvas.width !== cssSize * dpr) {
+          wheelCanvas.width = cssSize * dpr;
+          wheelCanvas.height = cssSize * dpr;
+        }
+        wCtx.save();
+        wCtx.scale(dpr, dpr);
+
+        const cx = cssSize / 2;
+        const cy = cssSize / 2;
+        const radius = cx - 8;
+        const slice = (Math.PI * 2) / list.length;
+
+        wCtx.clearRect(0, 0, cssSize, cssSize);
+
+        list.forEach(function (num, i) {
+          const start = wheelAngle + i * slice;
+          const end = start + slice;
+
+          wCtx.beginPath();
+          wCtx.moveTo(cx, cy);
+          wCtx.arc(cx, cy, radius, start, end);
+          wCtx.closePath();
+          wCtx.fillStyle = wheelData.numbers.length ? wheelColors[i % wheelColors.length] : "#1e293b";
+          wCtx.fill();
+          wCtx.lineWidth = 1.6;
+          wCtx.strokeStyle = "#fcd34d";
+          wCtx.stroke();
+
+          if (wheelData.numbers.length) {
+            wCtx.save();
+            wCtx.translate(cx, cy);
+            wCtx.rotate(start + slice / 2);
+            wCtx.textAlign = "right";
+            wCtx.textBaseline = "middle";
+            wCtx.fillStyle = "#ffffff";
+            const fontSize = list.length >= 36 ? 13 : list.length >= 26 ? 15 : list.length >= 16 ? 18 : 22;
+            wCtx.font = `900 ${fontSize}px "Segoe UI", system-ui, sans-serif`;
+            wCtx.shadowColor = "rgba(0,0,0,0.65)";
+            wCtx.shadowBlur = 4;
+            wCtx.fillText(String(num), radius - 14, 0);
+            wCtx.restore();
+          }
+        });
+
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+        wCtx.fillStyle = "#04091e";
+        wCtx.fill();
+        wCtx.lineWidth = 3;
+        wCtx.strokeStyle = "#fcd34d";
+        wCtx.stroke();
+
+        wCtx.restore();
+        updateWheelUI();
+      }
+
+      function openWheelModal() {
+        drawWheel();
+        openModal("modalWheel");
+      }
+
+      document.getElementById("btnSpinWheel").addEventListener("click", function () {
+        if (isSpinning) return;
+        if (!wheelData.numbers.length) {
+          showToast("Çarkta numara kalmadı! Tüm Numaraları Sıfırla butonuna basın.");
+          return;
+        }
+        isSpinning = true;
+        state.lastWinnerNumber = null;
+        document.getElementById("btnAssignContestant").disabled = true;
+        document.getElementById("wheelWinnerTitle").textContent = "Çark dönüyor...";
+        document.getElementById("wheelWinnerSub").textContent = "Sıra numarası belirleniyor...";
+
+        const extra = Math.PI * 2 * (5 + Math.random() * 4);
+        const startA = wheelAngle;
+        const targetA = startA + extra;
+        const duration = 3400;
+        const startT = performance.now();
+        let lastSlice = -1;
+
+        function animate(now) {
+          const t = Math.min((now - startT) / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          wheelAngle = startA + (targetA - startA) * ease;
+          drawWheel();
+
+          const slice = (Math.PI * 2) / wheelData.numbers.length;
+          const norm = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / slice) % wheelData.numbers.length;
+          if (idx !== lastSlice) {
+            lastSlice = idx;
+            SoundFX.tick();
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            isSpinning = false;
+            const chosenNum = wheelData.numbers[idx];
+            state.lastWinnerNumber = chosenNum;
+            document.getElementById("wheelWinnerTitle").textContent = `${chosenNum}. Sıradaki Öğrenci!`;
+            document.getElementById("wheelWinnerSub").textContent =
+              `Sınıf listesinde ${chosenNum} numaralı öğrenci yarışmaya davet ediliyor!`;
+            document.getElementById("btnAssignContestant").disabled = false;
+
+            if (wheelData.drawn.indexOf(chosenNum) === -1) {
+              wheelData.drawn.push(chosenNum);
+            }
+            if (wheelData.removeAfterSpin) {
+              wheelData.numbers.splice(idx, 1);
+            }
+            saveWheelData();
+            drawWheel();
+            SoundFX.fanfare();
+          }
+        }
+        requestAnimationFrame(animate);
+      });
+
+      document.getElementById("btnAssignContestant").addEventListener("click", function () {
+        if (state.lastWinnerNumber === null) return;
+        const label = `${state.lastWinnerNumber}. Sıradaki Öğrenci`;
+        el.contestantName.textContent = label;
+        closeModal("modalWheel");
+        showToast("Yarışmacı olarak atandı: " + label);
+      });
+
+      document.getElementById("btnSizeMinus").addEventListener("click", function () {
+        if (!isSpinning) setClassSize(wheelData.classSize - 1);
+      });
+
+      document.getElementById("btnSizePlus").addEventListener("click", function () {
+        if (!isSpinning) setClassSize(wheelData.classSize + 1);
+      });
+
+      document.getElementById("classSizeInput").addEventListener("change", function (e) {
+        if (!isSpinning) setClassSize(e.target.value);
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!isSpinning) setClassSize(Number(btn.dataset.size));
+        });
+      });
+
+      document.getElementById("chkRemoveAfterSpin").addEventListener("change", function (e) {
+        wheelData.removeAfterSpin = e.target.checked;
+        saveWheelData();
+      });
+
+      document.getElementById("btnResetNumbers").addEventListener("click", function () {
+        if (isSpinning) return;
+        setClassSize(wheelData.classSize);
+        showToast(`1'den ${wheelData.classSize}'e kadar tüm numaralar sıfırlandı.`);
+      });
+
+      /* =========================================================
+         9. TAKIM SKOR TABLOSU
+         ========================================================= */
+      function renderTeams() {
+        const grid = document.getElementById("teamsGrid");
+        grid.innerHTML = "";
+        teams.forEach(function (team, idx) {
+          const card = document.createElement("div");
+          card.className = "team-card";
+          card.innerHTML = `
+            <input class="team-name-input" value="${team.name}" data-team-name="${idx}" />
+            <div class="team-score">${fmt(team.score)} P</div>
+            <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn" data-add="${idx}" data-val="-1000">-1.000</button>
+              <button type="button" class="mini-btn" data-add="${idx}" data-val="1000">+1.000</button>
+              <button type="button" class="mini-btn" data-add="${idx}" data-val="5000">+5.000</button>
+            </div>
+            ${teams.length > 2 ? `<button type="button" class="mini-btn" style="color:#f87171;" data-del-team="${idx}">Takımı Sil</button>` : ""}
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll("[data-team-name]").forEach(function (inp) {
+          inp.addEventListener("change", function (e) {
+            const i = Number(e.target.dataset.teamName);
+            teams[i].name = e.target.value.trim() || `Kervan ${i + 1}`;
+            SafeStorage.set(KEY_T, teams);
+          });
+        });
+
+        grid.querySelectorAll("[data-add]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = Number(btn.dataset.add);
+            const val = Number(btn.dataset.val);
+            teams[i].score = Math.max(0, teams[i].score + val);
+            SafeStorage.set(KEY_T, teams);
+            renderTeams();
+          });
+        });
+
+        grid.querySelectorAll("[data-del-team]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            teams.splice(Number(btn.dataset.delTeam), 1);
+            SafeStorage.set(KEY_T, teams);
+            renderTeams();
+          });
+        });
+      }
+
+      document.getElementById("btnAddTeam").addEventListener("click", function () {
+        if (teams.length >= 6) {
+          showToast("En fazla 6 takım ekleyebilirsiniz.");
+          return;
+        }
+        teams.push({ name: `Kervan ${teams.length + 1}`, score: 0 });
+        SafeStorage.set(KEY_T, teams);
+        renderTeams();
+      });
+
+      document.getElementById("btnResetTeams").addEventListener("click", function () {
+        teams.forEach(function (t) { t.score = 0; });
+        SafeStorage.set(KEY_T, teams);
+        renderTeams();
+        showToast("Takım puanları sıfırlandı.");
+      });
+
+      document.getElementById("btnTransferPrize").addEventListener("click", function () {
+        if (state.prizeTransferred || state.earnedPrize <= 0) return;
+        const idx = Number(document.getElementById("transferTeamSelect").value);
+        if (teams[idx]) {
+          teams[idx].score += state.earnedPrize;
+          SafeStorage.set(KEY_T, teams);
+          state.prizeTransferred = true;
+          const btn = document.getElementById("btnTransferPrize");
+          btn.disabled = true;
+          btn.textContent = "Aktarıldı ✓";
+          showToast(`${fmt(state.earnedPrize)} P ${teams[idx].name} hanesine eklendi!`);
+        }
+      });
+
+      /* =========================================================
+         10. SORU EDİTÖRÜ VE JSON İÇE / DIŞA AKTARMA
+         ========================================================= */
+      function renderEditorList() {
+        const container = document.getElementById("questionListContainer");
+        container.innerHTML = bank.map(function (item, idx) {
+          return `
+            <div class="q-list-item">
+              <div style="flex:1;">
+                <strong style="color:#fcd34d;">${idx + 1}.</strong>
+                <span style="font-size:0.78rem;color:#7dd3fc;margin-right:6px;">[${item.type || "Bilgi Sorusu"}]</span>
+                ${item.q}
+                <div style="font-size:0.82rem;color:#4ade80;margin-top:4px;">Doğru: ${["A", "B", "C", "D"][item.correct]}) ${item.options[item.correct]}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button type="button" class="mini-btn" data-edit-q="${idx}">Düzenle</button>
+                <button type="button" class="mini-btn" style="color:#f87171;" data-del-q="${idx}">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-edit-q]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openQuestionForm(Number(btn.dataset.editQ));
+          });
+        });
+
+        container.querySelectorAll("[data-del-q]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (bank.length <= 1) {
+              showToast("En az 1 soru kalmalıdır.");
+              return;
+            }
+            bank.splice(Number(btn.dataset.delQ), 1);
+            SafeStorage.set(KEY_Q, bank);
+            renderEditorList();
+            showToast("Soru silindi.");
+          });
+        });
+      }
+
+      function openQuestionForm(idx) {
+        const wrap = document.getElementById("questionFormWrap");
+        wrap.style.display = "block";
+        document.getElementById("editQIndex").value = idx;
+        if (idx >= 0) {
+          const item = bank[idx];
+          document.getElementById("formTitle").textContent = `${idx + 1}. Soruyu Düzenle`;
+          document.getElementById("fText").value = item.q;
+          [0, 1, 2, 3].forEach(function (i) {
+            document.getElementById("fOpt" + i).value = item.options[i];
+          });
+          document.getElementById("fCorrect").value = item.correct;
+          document.getElementById("fType").value = item.type || "Bilgi Sorusu";
+          document.getElementById("fHint").value = item.hint;
+          document.getElementById("fInfo").value = item.info;
+        } else {
+          document.getElementById("formTitle").textContent = "Yeni Soru Ekle";
+          document.getElementById("questionForm").reset();
+        }
+      }
+
+      document.getElementById("btnShowAddQ").addEventListener("click", function () {
+        openQuestionForm(-1);
+      });
+
+      document.getElementById("btnCancelEditQ").addEventListener("click", function () {
+        document.getElementById("questionFormWrap").style.display = "none";
+      });
+
+      document.getElementById("questionForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const idx = Number(document.getElementById("editQIndex").value);
+        const obj = {
+          type: document.getElementById("fType").value,
+          q: document.getElementById("fText").value.trim(),
+          options: [0, 1, 2, 3].map(function (i) {
+            return document.getElementById("fOpt" + i).value.trim();
+          }),
+          correct: Number(document.getElementById("fCorrect").value),
+          hint: document.getElementById("fHint").value.trim(),
+          info: document.getElementById("fInfo").value.trim()
+        };
+        if (idx >= 0) bank[idx] = obj;
+        else bank.push(obj);
+
+        SafeStorage.set(KEY_Q, bank);
+        document.getElementById("questionFormWrap").style.display = "none";
+        renderEditorList();
+        showToast("Soru bankası güncellendi.");
+      });
+
+      document.getElementById("btnExportJSON").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(bank, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "peygamberimizin_genclerle_iletisimi_25_soru.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Soru bankası JSON olarak indirildi.");
+      });
+
+      document.getElementById("btnImportJSON").addEventListener("click", function () {
+        document.getElementById("fileImportJSON").click();
+      });
+
+      document.getElementById("fileImportJSON").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed) || !parsed.length || !parsed[0].q) throw new Error();
+            bank = parsed;
+            SafeStorage.set(KEY_Q, bank);
+            renderEditorList();
+            showToast(bank.length + " soru içe aktarıldı.");
+          } catch (err) {
+            showToast("Geçersiz JSON dosyası!");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnResetQuestions").addEventListener("click", function () {
+        bank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+        SafeStorage.set(KEY_Q, bank);
+        renderEditorList();
+        startNewGame();
+        showToast("Varsayılan 25 soru geri yüklendi.");
+      });
+
+      /* =========================================================
+         11. GİRİŞ EKRANI VE ÜST ÇUBUK OLAYLARI
+         ========================================================= */
+      document.getElementById("btnModeOrdered").addEventListener("click", function () {
+        state.playMode = "ordered";
+        document.getElementById("btnModeOrdered").classList.add("selected");
+        document.getElementById("btnModeShuffled").classList.remove("selected");
+      });
+
+      document.getElementById("btnModeShuffled").addEventListener("click", function () {
+        state.playMode = "shuffled";
+        document.getElementById("btnModeShuffled").classList.add("selected");
+        document.getElementById("btnModeOrdered").classList.remove("selected");
+      });
+
+      document.getElementById("btnStartNow").addEventListener("click", function () {
+        el.startScreen.classList.add("hidden");
+        startNewGame();
+      });
+
+      document.getElementById("btnStartWheel").addEventListener("click", openWheelModal);
+      document.getElementById("btnWheel").addEventListener("click", openWheelModal);
+      document.getElementById("contestantBadge").addEventListener("click", openWheelModal);
+
+      document.getElementById("btnFastMode").addEventListener("click", function (e) {
+        state.fastMode = !state.fastMode;
+        e.currentTarget.classList.toggle("active", state.fastMode);
+        e.currentTarget.textContent = state.fastMode ? "⚡ Hızlı Mod: Açık" : "⚡ Hızlı Mod: Kapalı";
+        showToast(state.fastMode ? "Hızlı Mod açıldı (Anında kontrol)" : "Klasik onay modu aktif");
+      });
+
+      document.getElementById("btnSound").addEventListener("click", function (e) {
+        SoundFX.enabled = !SoundFX.enabled;
+        e.currentTarget.classList.toggle("active", !SoundFX.enabled);
+        e.currentTarget.textContent = SoundFX.enabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
+      });
+
+      document.getElementById("btnFullscreen").addEventListener("click", function () {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          showToast("Tam ekran modu bu tarayıcıda desteklenmiyor.");
+        }
+      });
+
+      document.getElementById("btnTeams").addEventListener("click", function () {
+        renderTeams();
+        openModal("modalTeams");
+      });
+
+      document.getElementById("btnEditor").addEventListener("click", function () {
+        renderEditorList();
+        openModal("modalEditor");
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", function () {
+        el.startScreen.classList.remove("hidden");
+      });
+
+      document.getElementById("btnPlayAgain").addEventListener("click", function () {
+        closeModal("modalResult");
+        startNewGame();
+      });
+
+      document.getElementById("btnSpinAfterGame").addEventListener("click", function () {
+        closeModal("modalResult");
+        openWheelModal();
+      });
+
+      document.getElementById("btnToggleLadder").addEventListener("click", function () {
+        el.ladderPanel.classList.toggle("collapsed");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeModal(btn.dataset.close);
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+        bd.addEventListener("click", function (e) {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      /* İlk yükleme */
+      startNewGame();
+    });
+  </script>
+</body>
+</html>
