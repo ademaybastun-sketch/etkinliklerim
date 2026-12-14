@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Sınıf 2. Ünite: Hac, Umre ve Kurban - Test ve Yarışma</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --purple: #7c3aed;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: white;
+      padding: 16px 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+    }
+    header h1 { margin: 0; font-size: 1.38rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, opacity 0.15s;
+      font-size: 0.9rem;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    .btn-light { background: rgba(255,255,255,0.2); color: white; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+
+    /* Görünüm / Mod Barı */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 10px;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+    .shuffle-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .shuffle-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: #ede9fe;
+      color: var(--purple);
+      display: none;
+    }
+    .shuffle-badge.show { display: inline-block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      background: white;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+    }
+    .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .progress-pill {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+    }
+
+    /* Skorboard */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      border: 3px solid transparent;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .team-card.active {
+      border-color: var(--accent);
+      background: #fffbeb;
+      transform: scale(1.02);
+    }
+    .team-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .team-score { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .turn-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      background: var(--accent);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 99px;
+      visibility: hidden;
+    }
+    .team-card.active .turn-badge { visibility: visible; }
+
+    .solo-bar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--primary);
+    }
+    .solo-stat { text-align: center; }
+    .solo-stat span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .solo-stat strong { font-size: 1.45rem; color: var(--primary); }
+    .solo-stat.ok strong { color: var(--success); }
+    .solo-stat.no strong { color: var(--danger); }
+
+    /* Kutu Seçme (Tahta) Görünümü */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .q-tile {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      border-radius: 12px;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(15, 118, 110, 0.18);
+      transition: transform 0.15s, background 0.2s;
+      padding: 4px;
+      text-align: center;
+    }
+    .q-tile span { font-size: 0.68rem; font-weight: 500; opacity: 0.92; margin-top: 2px; line-height: 1.1; }
+    .q-tile:hover:not(.used) { transform: scale(1.06); }
+    .q-tile.used {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* Test Modu (Sıralı) Görünümü */
+    .test-container {
+      background: white;
+      border-radius: 20px;
+      padding: 26px;
+      margin-top: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .test-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .test-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #14b8a6);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .test-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Ortak Soru Stilleri */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: pop 0.18s ease-out;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    @keyframes pop { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .topic-tag {
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+    }
+    .q-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.48;
+      margin-bottom: 20px;
+    }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; color: #166534; }
+    .feedback.no { background: #fee2e2; color: #991b1b; }
+    .modal-footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Sonuç Ekranı */
+    .result-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+    .result-box h2 { color: var(--primary); margin-top: 0; font-size: 1.8rem; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .res-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .res-card span { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .res-card strong { font-size: 1.8rem; color: var(--text); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🕌 7. Sınıf 2. Ünite: Hac, Umre ve Kurban</h1>
+        <p>Tahta Yarışması • Sıralı Test • Soru Karıştırıcı • 50 Soru</p>
+      </div>
+      <div class="controls">
+        <select id="gameMode" onchange="setupPlayers()" style="background:white; color:#1e293b;">
+          <option value="1" selected>👤 Bireysel</option>
+          <option value="2">👥 2 Grup</option>
+          <option value="3">👥 3 Grup</option>
+          <option value="4">👥 4 Grup</option>
+          <option value="5">👥 5 Grup</option>
+        </select>
+        <button class="btn-light" onclick="toggleFullscreen()">🖥️ Tam Ekran</button>
+        <button class="btn-light" id="soundBtn" onclick="toggleSound()">🔊 Ses: Açık</button>
+        <button class="btn-light" onclick="resetAll()">🔄 Sıfırla</button>
+      </div>
+    </header>
+
+    <!-- Mod Değiştirici ve Karıştırıcı -->
+    <div class="mode-switcher">
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="tabBoard" onclick="switchView('board')">📋 Kutu Seçme (Tahta)</button>
+        <button class="tab-btn" id="tabTest" onclick="switchView('test')">📝 Sıralı Test Modu</button>
+      </div>
+      <div class="shuffle-group">
+        <span class="shuffle-badge" id="shuffleBadge">🔀 Karışık Sıra Aktif</span>
+        <button class="btn-purple" onclick="shuffleQuestions()">🔀 Soruları ve Şıkları Karıştır</button>
+      </div>
+    </div>
+
+    <div id="scoreboardArea" style="margin: 10px 0;"></div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" onclick="setFilter('Tümü', this)">Tümü (50)</button>
+        <button class="filter-btn" onclick="setFilter('Hac ve Umre', this)">Hac ve Umre (22)</button>
+        <button class="filter-btn" onclick="setFilter('Kurban İbadeti', this)">Kurban İbadeti (14)</button>
+        <button class="filter-btn" onclick="setFilter('Kültürümüz', this)">Kültürümüz (8)</button>
+        <button class="filter-btn" onclick="setFilter('Kâfirun Suresi', this)">Kâfirun Suresi (6)</button>
+      </div>
+      <div class="progress-pill" id="progressPill">Çözülen: 0 / 50</div>
+    </div>
+
+    <!-- 1. GÖRÜNÜM: KUTU SEÇME TAHTASI -->
+    <div id="boardView">
+      <div class="board-grid" id="board"></div>
+    </div>
+
+    <!-- 2. GÖRÜNÜM: SIRALI TEST MODU -->
+    <div id="testView" class="hidden">
+      <div class="test-container">
+        <div class="test-settings">
+          <div>
+            <strong>Test Soru Sayısı:</strong>
+            <select id="testLimit" onchange="startTest()" style="background:#f1f5f9; color:#1e293b; margin-left:6px;">
+              <option value="10">10 Soru</option>
+              <option value="20" selected>20 Soru</option>
+              <option value="30">30 Soru</option>
+              <option value="999">Tümü</option>
+            </select>
+          </div>
+          <button class="btn-outline" onclick="startTest(true)">🔀 Karışık Yeni Test Başlat</button>
+        </div>
+
+        <div id="testActiveArea">
+          <div class="test-bar-wrap"><div class="test-bar-fill" id="testBarFill"></div></div>
+          <div class="modal-top">
+            <span id="tNumber">Soru 1 / 20</span>
+            <span class="topic-tag" id="tTopic">Hac ve Umre</span>
+          </div>
+          <div class="q-text" id="tText"></div>
+          <div class="options" id="tOptions"></div>
+          <div class="feedback" id="tFeedback"></div>
+          <div class="modal-footer">
+            <span id="tHint" style="color:var(--muted); font-size:0.9rem;">Bir seçenek işaretleyin.</span>
+            <button class="btn-primary" id="tNextBtn" onclick="nextTestQuestion()" disabled>Sonraki Soru ➡️</button>
+          </div>
+        </div>
+
+        <div id="testResultArea" class="result-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tahta Soru Modalı -->
+  <div class="modal-backdrop" id="qModal">
+    <div class="modal">
+      <div class="modal-top">
+        <span id="qNumber">Soru 1</span>
+        <span class="topic-tag" id="qTopic">Hac ve Umre</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button class="btn-primary" onclick="closeQuestion()">Tahtaya Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const orijinalSorular = [{"konu": "Hac ve Umre", "soru": "Yeryüzünde inşa edilen ilk mabet olan Kâbe'yi, Nuh Tufanı'ndan sonra Allah'ın (cc) emriyle yeniden inşa eden peygamberler kimlerdir?", "secenekler": ["Hz. Adem ve Hz. Şit", "Hz. İbrahim ve Hz. İsmail", "Hz. Musa ve Hz. Harun", "Hz. Davud ve Hz. Süleyman"], "dogru": 1, "aciklama": "Hz. Adem tarafından yapılan Kâbe'nin yeri Nuh Tufanı'ndan sonra kaybolmuş, Allah'ın (cc) emriyle Hz. İbrahim ve oğlu Hz. İsmail tarafından yeniden inşa edilmiştir."}, {"konu": "Hac ve Umre", "soru": "Arapçada 'hac' kelimesi sözlükte hangi anlamlara gelmektedir?", "secenekler": ["Temizlenmek ve arınmak", "Gitmek, yönelmek, ziyaret etmek", "Paylaşmak ve yardımlaşmak", "Beklemek ve dua etmek"], "dogru": 1, "aciklama": "Hac sözlükte 'gitmek, yönelmek, ziyaret etmek' anlamlarına gelir."}, {"konu": "Hac ve Umre", "soru": "Hac ibadetinin yapılış şekli ve dinî hükmü aşağıdakilerden hangisinde doğru verilmiştir?", "secenekler": ["Sadece mal ile yapılan sünnet ibadet", "Sadece beden ile yapılan vacip ibadet", "Hem mal hem bedenle yapılan farz ibadet", "Hem mal hem bedenle yapılan sünnet ibadet"], "dogru": 2, "aciklama": "Hac, imkânı olan Müslümanların ömründe bir defa yerine getirmeleri gereken, hem mal hem bedenle yapılan farz bir ibadettir."}, {"konu": "Hac ve Umre", "soru": "Hac ibadeti hicri takvime göre hangi ayda ve hangi günlerde yerine getirilir?", "secenekler": ["Ramazan ayının son 10 gününde", "Recep ayının ilk 6 gününde", "Şaban ayının 15. gününde", "Zilhicce ayının 8-13. günlerinde"], "dogru": 3, "aciklama": "Hac, Zilhicce ayının 8 (Terviye Günü), 9 (Arife Günü), 10, 11, 12 ve 13. günlerinde yerine getirilir."}, {"konu": "Hac ve Umre", "soru": "Aşağıdakilerden hangisi bir Müslüman'a haccın farz olmasının şartlarından biri DEĞİLDİR?", "secenekler": ["Sağlıklı olmak", "Yol güvenliğine sahip olmak", "Evli olmak", "Belirli ekonomik güce sahip olmak"], "dogru": 2, "aciklama": "Haccın şartları: Müslüman olmak, akıllı ve ergen olmak, hür olmak, sağlıklı olmak, ekonomik güce ve yol güvenliğine sahip olmaktır."}, {"konu": "Hac ve Umre", "soru": "Aşağıdakilerden hangisi haccın farzlarından biri DEĞİLDİR?", "secenekler": ["İhrama girmek", "Arafat'ta vakfe yapmak", "Kâbe'yi tavaf etmek", "Şeytan taşlamak"], "dogru": 3, "aciklama": "Haccın farzları ihrama girmek, Arafat'ta vakfe yapmak ve Kâbe'yi tavaf etmektir. Şeytan taşlamak ise vaciptir."}, {"konu": "Hac ve Umre", "soru": "Aşağıdakilerden hangisi haccın vaciplerinden biri DEĞİLDİR?", "secenekler": ["Müzdelife'de vakfe yapmak", "Arafat'ta vakfe yapmak", "Veda tavafı yapmak", "Saçları tıraş etmek veya kısaltmak"], "dogru": 1, "aciklama": "Arafat'ta vakfe yapmak haccın farzlarındandır; Müzdelife vakfesi, şeytan taşlama, say, saç tıraşı ve veda tavafı vaciplerindendir."}, {"konu": "Hac ve Umre", "soru": "Hac ve umre yolculuğuna çıkanların Mekke çevresinde ihrama girmek zorunda oldukları sınırlara ne ad verilir?", "secenekler": ["Mikat", "Mina", "Müzdelife", "Arafat"], "dogru": 0, "aciklama": "Hz. Peygamber tarafından belirlenen ve ihramsız geçilemeyecek sınırlara mikat denir."}, {"konu": "Hac ve Umre", "soru": "İhramla ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?", "secenekler": ["Erkekler iki parçalı, dikişsiz beyaz örtü giyer.", "Kadınların günlük elbiseleri ihram yerine geçer.", "İhramlıyken parfüm ve kolonya kullanılabilir.", "İhramlıyken hayvanlara ve bitkilere zarar verilmez."], "dogru": 2, "aciklama": "İhramlıyken parfüm, kolonya gibi güzel kokular sürmek, tırnak kesmek, tıraş olmak ve kavga etmek yasaktır."}, {"konu": "Hac ve Umre", "soru": "İhrama girenlerin okuduğu 'Lebbeyk Allahümme lebbeyk...' şeklinde başlayan ve 'Buyur Allah'ım, buyur!' anlamına gelen duaya ne denir?", "secenekler": ["Teşrik tekbiri", "Telbiye", "Salavat", "Gülbank"], "dogru": 1, "aciklama": "Hac ve umre için ihrama girenlerin okuduğu bu duaya telbiye denir."}, {"konu": "Hac ve Umre", "soru": "Kâbe'nin etrafında saat yönünün tersine bir tur dönmeye ne ad verilir?", "secenekler": ["Tavaf", "Say", "Şavt", "Vakfe"], "dogru": 2, "aciklama": "Kâbe'nin etrafında 1 kez dönmeye şavt, 7 şavta ise tavaf denir."}, {"konu": "Hac ve Umre", "soru": "Kâbe'nin güneydoğu köşesinde yer alan, 30 cm çapındaki parlak siyah taş olan ve tavafın başlangıç-bitiş noktası kabul edilen taş hangisidir?", "secenekler": ["Hacerülesved", "Makam-ı İbrahim", "Safa Taşı", "Mikat Taşı"], "dogru": 0, "aciklama": "Tavafa Hacerülesved selamlanarak 'Bismillahi Allahüekber!' denilerek başlanır ve yine selamlanarak bitirilir."}, {"konu": "Hac ve Umre", "soru": "Safa ve Merve tepeleri arasında dördü gidiş, üçü dönüş olmak üzere toplam 7 kez gidip gelerek yapılan görev hangisidir?", "secenekler": ["Tavaf", "Vakfe", "Say", "Şavt"], "dogru": 2, "aciklama": "Safa'da başlayıp Merve'de biten bu görev say olarak adlandırılır."}, {"konu": "Hac ve Umre", "soru": "Say ibadeti yapılırken, oğlu Hz. İsmail için su arayışındaki azmi ve mücadelesi hatırlanan kişi kimdir?", "secenekler": ["Hz. Sare", "Hz. Hacer", "Hz. Meryem", "Hz. Hatice"], "dogru": 1, "aciklama": "Hz. Hacer, oğlu Hz. İsmail için Safa ve Merve tepeleri arasında koşmuş, bunun sonucunda zemzem suyu çıkmıştır."}, {"konu": "Hac ve Umre", "soru": "Arife Günü öğle namazı vaktinden Kurban Bayramı'nın 1. günü sabah namazına kadar Arafat'ta bir süre bekleyip dua etmeye ne denir?", "secenekler": ["Tavaf", "Say", "Vakfe", "İhram"], "dogru": 2, "aciklama": "Arafat'ta yapılan vakfe haccın farzlarından biridir ve burada öğle ile ikindi namazı birleştirilerek kılınır."}, {"konu": "Hac ve Umre", "soru": "Arafat ile Mina arasında yer alan, akşam ile yatsı namazlarının birleştirilerek kılındığı ve şeytan taşlamak için taş toplanan mekân hangisidir?", "secenekler": ["Müzdelife", "Safa", "Merve", "Medine"], "dogru": 0, "aciklama": "Hacı adayları Arife Günü güneş battıktan sonra Müzdelife'ye geçer, burada taş toplar ve vacip olan vakfeyi yaparlar."}, {"konu": "Hac ve Umre", "soru": "Mekke ile Arafat arasında bulunan, Kurban Bayramı'nın 1. günü şeytan taşlanan ve kurban kesilen bölge hangisidir?", "secenekler": ["Arafat", "Mina", "Müzdelife", "Taif"], "dogru": 1, "aciklama": "Mina'da şeytan taşlanır ve hac kurbanı kesilir."}, {"konu": "Hac ve Umre", "soru": "Mekke'den ayrılmadan önce yapılan ve haccın vaciplerinden olan tavaf aşağıdakilerden hangisidir?", "secenekler": ["Kudüm tavafı", "Ziyaret tavafı", "Umre tavafı", "Veda tavafı"], "dogru": 3, "aciklama": "Kâbe'ye ilk gelindiğinde kudüm tavafı, farz olan ziyaret tavafı, Mekke'den ayrılırken ise vacip olan veda tavafı yapılır."}, {"konu": "Hac ve Umre", "soru": "Kutsal topraklara giden Müslümanların Medine'deki Mescid-i Nebevi içinde ziyaret ettikleri, Hz. Peygamber'in kabri ile minberi arasındaki yere ne ad verilir?", "secenekler": ["Hacerülesved", "Ravza-i Mutahhara", "Mescid-i Haram", "Mikat"], "dogru": 1, "aciklama": "Hz. Peygamber'in kabri ile minberi arasında yer alan bu yere Ravza-i Mutahhara denir."}, {"konu": "Hac ve Umre", "soru": "İmkânı olan Müslümanların haccın yapıldığı günler dışında yılın herhangi bir vaktinde yapabildiği umre ibadetinin hükmü nedir?", "secenekler": ["Farz", "Vacip", "Sünnet", "Müstehap"], "dogru": 2, "aciklama": "Hac farz, umre ise sünnet olan bir ibadettir."}, {"konu": "Hac ve Umre", "soru": "Umrenin yapılış sırası aşağıdakilerden hangisinde doğru verilmiştir?", "secenekler": ["İhram - Vakfe - Tavaf - Tıraş", "İhram - Tavaf - Say - Saç Tıraşı", "Tavaf - İhram - Şeytan Taşlama - Say", "İhram - Say - Kurban - Tavaf"], "dogru": 1, "aciklama": "Umrede ihrama girilir, Kâbe tavaf edilir, Safa-Merve arasında say yapılır ve saçlar tıraş edilip/kısaltılıp ihramdan çıkılır."}, {"konu": "Hac ve Umre", "soru": "Aşağıdakilerden hangisi hac ve umre ibadetlerinin ORTAK yönlerinden biri DEĞİLDİR?", "secenekler": ["İhrama girmek", "Kâbe'yi tavaf etmek", "Safa ve Merve arasında say yapmak", "Arafat'ta vakfe yapmak"], "dogru": 3, "aciklama": "Arafat vakfesi ve şeytan taşlama sadece hac ibadetinde vardır; umrede yapılmaz."}, {"konu": "Kurban İbadeti", "soru": "Kurban kelimesi sözlükte hangi anlama gelmektedir?", "secenekler": ["Kendisiyle Allah'a (cc) yakınlaşılan şey", "Yılın belirli günlerinde yolculuk yapmak", "Allah'ın (cc) adıyla oruç tutmak", "Topluca namaz kılmak"], "dogru": 0, "aciklama": "Kurban sözlükte 'kendisiyle Allah'a (cc) yakınlaşılan şey' anlamına gelir."}, {"konu": "Kurban İbadeti", "soru": "Kurban ibadeti İslam tarihinde ne zaman emredilmiştir ve dinî hükmü nedir?", "secenekler": ["Hicret'ten önce - Farz", "Hicret'in 2. yılında - Vacip", "Hicret'in 5. yılında - Sünnet", "Veda Haccı'nda - Müstehap"], "dogru": 1, "aciklama": "Kurban, Hicret'in ikinci yılında emredilmiş, mal ile yapılan vacip bir ibadettir."}, {"konu": "Kurban İbadeti", "soru": "İslam'da bugünkü şekliyle kurban ibadeti, Allah'ın (cc) emrine büyük bir teslimiyet gösteren hangi iki peygamberin kıssasına dayanır?", "secenekler": ["Hz. Nuh ve Hz. Lut", "Hz. Yakup ve Hz. Yusuf", "Hz. İbrahim ve Hz. İsmail", "Hz. Zekeriya ve Hz. Yahya"], "dogru": 2, "aciklama": "Hz. İbrahim ve oğlu Hz. İsmail'in Allah'ın (cc) emrine gösterdikleri teslimiyet ve fedakârlık kurban ibadetinin temelini oluşturur."}, {"konu": "Kurban İbadeti", "soru": "Aşağıdakilerden hangisi kurban kesmekle yükümlü olmanın şartlarından biri DEĞİLDİR?", "secenekler": ["Mukim olmak (yolculuk hâlinde olmamak)", "Maddi durumu yeterli olmak", "Hacca gitmiş olmak", "Akıl sağlığı yerinde ve ergen olmak"], "dogru": 2, "aciklama": "Kurban kesmek için hacca gitmiş olma şartı yoktur; Müslüman, akıllı, ergen, hür, mukim ve maddi durumu yeterli olmak gerekir."}, {"konu": "Kurban İbadeti", "soru": "Bayram kurbanı hicri takvime göre hangi günlerde kesilebilir?", "secenekler": ["Zilhicce'nin 1, 2 ve 3. günlerinde", "Zilhicce'nin 10, 11 ve 12. günlerinde (Bayramın ilk üç günü)", "Ramazan Bayramı'nın ilk üç gününde", "Sadece Arife Günü'nde"], "dogru": 1, "aciklama": "Kurban, Zilhicce ayının 10, 11 ve 12. günlerinde yani Kurban Bayramı'nın ilk üç gününde kesilebilir."}, {"konu": "Kurban İbadeti", "soru": "'Onların etleri ve kanları asla Allah'a ulaşmaz. Fakat O'na sizin takvanız ulaşır...' (Hac suresi, 37. ayet) ayetinde kurban ibadetinin hangi yönü vurgulanmaktadır?", "secenekler": ["Kurbanlık hayvanın yaşı", "Kurban keserken samimiyet ve Allah'a bağlılık", "Kurban kesim yerlerinin temizliği", "Kurbanın sadece büyükbaş olması"], "dogru": 1, "aciklama": "Kurban ibadeti kulun Allah'a (cc) bağlılığının, samimiyetinin ve takvasının bir sembolüdür."}, {"konu": "Kurban İbadeti", "soru": "Kurban kesilirken Allah'ın (cc) adını anmak için hangi ifade söylenir?", "secenekler": ["Lebbeyk Allahümme lebbeyk", "Bismillahi Allahüekber", "Sübhanallahil azim", "Elhamdülillahi rabbil âlemin"], "dogru": 1, "aciklama": "Kurban, 'Bismillahi Allahüekber!' sözüyle Allah'ın (cc) adı anılarak kesilir."}, {"konu": "Kurban İbadeti", "soru": "Aşağıdaki hayvanlardan hangisi kurban EDİLEMEZ?", "secenekler": ["Koyun ve keçi", "Sığır ve manda", "Deve", "Tavuk, kaz ve ördek"], "dogru": 3, "aciklama": "Yalnızca koyun, keçi, sığır, manda ve deve kurban edilebilir; kümes hayvanları kurban edilmez."}, {"konu": "Kurban İbadeti", "soru": "Kurban edilecek hayvanların doldurması gereken en az yaş sınırları hangi seçenekte doğru verilmiştir?", "secenekler": ["Koyun-keçi: 1, Sığır-manda: 2, Deve: 5", "Koyun-keçi: 2, Sığır-manda: 3, Deve: 4", "Koyun-keçi: 1, Sığır-manda: 1, Deve: 2", "Koyun-keçi: 2, Sığır-manda: 4, Deve: 6"], "dogru": 0, "aciklama": "Koyun ve keçi 1 yaşını, sığır ve manda 2 yaşını, deve ise 5 yaşını doldurmuş olmalıdır."}, {"konu": "Kurban İbadeti", "soru": "Küçükbaş ve büyükbaş kurbanlıkların kaç kişi adına kesilebileceği hangi seçenekte doğru verilmiştir?", "secenekler": ["Küçükbaş: 3 kişi, Büyükbaş: 5 kişi", "Küçükbaş: 1 kişi, Büyükbaş: 1'den 7 kişiye kadar", "Küçükbaş: 2 kişi, Büyükbaş: 10 kişi", "Hepsi yalnızca 1 kişi adına kesilir"], "dogru": 1, "aciklama": "Koyun ve keçi 1 kişi adına; sığır, manda ve deve ise 1'den 7 kişiye kadar ortaklaşa kesilebilir."}, {"konu": "Kurban İbadeti", "soru": "Kurbanlık hayvan seçiminde dikkat edilecek hususlarla ilgili aşağıdakilerden hangisi YANLIŞTIR?", "secenekler": ["Görünümü sağlıklı ve bakışları canlı olmalıdır.", "Semiz (besili) olmalı, aşırı zayıf olmamalıdır.", "Bir ya da iki gözü kör olan hayvan kurban edilebilir.", "Kulağının veya kuyruğunun yarıdan fazlası kopmuş olmamalıdır."], "dogru": 2, "aciklama": "Bir ya da iki gözü kör olan, cildinde yara bulunan veya aşırı zayıf hayvanlar kurban edilmez."}, {"konu": "Kurban İbadeti", "soru": "Hz. Peygamber'in tavsiyesine göre kurban etinin paylaşımı nasıl yapılmalıdır?", "secenekler": ["Tamamı sadece aile içinde tüketilmelidir.", "Üçe bölünüp ihtiyaç sahiplerine, akraba-komşulara ve aileye ayrılmalıdır.", "Tamamı satılıp parası harcanmalıdır.", "Yarısı komşulara verilip yarısı saklanmalıdır."], "dogru": 1, "aciklama": "Hz. Peygamber etin üçe bölünerek ihtiyaç sahiplerine, akraba ve komşulara dağıtılmasını, bir kısmının da aile içinde yenmesini tavsiye etmiştir."}, {"konu": "Kurban İbadeti", "soru": "Kurban kesmek yerine parasının ihtiyaç sahiplerine bağışlanmasıyla ilgili doğru bilgi hangisidir?", "secenekler": ["Kurban ibadetinin yerini tutar.", "Kurban kesmenin yerini tutmaz.", "Sadece büyükbaş kurbanlar için geçerlidir.", "Sadece yolculukta geçerlidir."], "dogru": 1, "aciklama": "Kurban ibadetini sadece et paylaşımına indirgemek doğru değildir; parasını bağışlamak kurban kesmenin yerini tutmaz."}, {"konu": "Kurban İbadeti", "soru": "Alevi Bektaşi geleneğinde kesimden önce hayvana tuz ve su verilip Saffat suresinin 103-104. ayetleri ve dualar okunarak kurban kesilmesine ne ad verilir?", "secenekler": ["Kurban tığlama", "Hacı kapısı", "Teşrik tekbiri", "Ravza ziyareti"], "dogru": 0, "aciklama": "Alevi Bektaşi geleneğinde bu uygulamaya 'kurban tığlama' denir."}, {"konu": "Kültürümüz", "soru": "Ülkemizde hac yolculuğuna çıkan kişinin ailesi tarafından evin dış kapısının boyanarak dinî motiflerle süslenmesi geleneğine ne ad verilir?", "secenekler": ["Bayram kapısı", "Hacı kapısı", "Şükür kapısı", "Mikat kapısı"], "dogru": 1, "aciklama": "Bazı yörelerde hâlâ yaşatılan bu geleneğe 'hacı kapısı' denir."}, {"konu": "Kültürümüz", "soru": "Hacdan dönen kişileri tebrik etmek için yapılan ziyaretlerde hacılar misafirlerine geleneksel olarak neler ikram ederler?", "secenekler": ["Zemzem ve hurma", "Süt ve bal", "Şeker ve kolonya", "Çay ve lokum"], "dogru": 0, "aciklama": "Hacı ziyaretlerinde misafirlere kutsal topraklardan getirilen zemzem ve hurma ikram edilir."}, {"konu": "Kültürümüz", "soru": "Arife Günü sabah namazından bayramın 4. günü ikindi namazına kadar farz namazların ardından getirilen tekbire ne ad verilir?", "secenekler": ["Telbiye", "Teşrik tekbiri", "İhram tekbiri", "Kamet"], "dogru": 1, "aciklama": "'Allahu ekber Allahu ekber, Lâ ilahe illallahu vallahu ekber. Allahu ekber ve lillahi'l-hamd.' şeklinde getirilen bu tekbire teşrik tekbiri denir."}, {"konu": "Kültürümüz", "soru": "Kurban Bayramı'nın ilk günü camilerde kılınan bayram namazının dinî hükmü nedir?", "secenekler": ["Erkekler için farzdır.", "Erkekler için vaciptir, kadınlar ve çocuklar da kılabilir.", "Sadece yaşlılar için sünnettir.", "Yalnızca hacca gidenlere vaciptir."], "dogru": 1, "aciklama": "Bayram namazı erkekler için vaciptir; kadınlar ve çocuklar da kılabilir."}, {"konu": "Kültürümüz", "soru": "Kültürümüzde bazı yörelerde bayramlık elbiselerini Arife Günü'nde giyen çocuklara ne ad verilir?", "secenekler": ["Bayram Çiçeği", "Arife Çiçeği", "Bayram Yıldızı", "Şeker Çiçeği"], "dogru": 1, "aciklama": "Bayramlıklarını heyecanla Arife Günü'nde giyen çocuklara 'Arife Çiçeği' denir."}, {"konu": "Kültürümüz", "soru": "Yeni doğan çocuk için Allah'a (cc) şükretmek amacıyla kesilen, hükmü sünnet olan ve etinden herkesin yiyebildiği kurban çeşidi hangisidir?", "secenekler": ["Adak kurbanı", "Akika kurbanı", "Şükür kurbanı", "Hac kurbanı"], "dogru": 1, "aciklama": "Akika kurbanı yeni doğan çocuk için kesilir, hükmü sünnettir ve etinden herkes yiyebilir."}, {"konu": "Kültürümüz", "soru": "Bir dileğin gerçekleşmesi şartına bağlı olarak kesilen, hükmü vacip olan ve etinden adak sahibi ile ailesinin yiyemediği kurban hangisidir?", "secenekler": ["Akika kurbanı", "Şükür kurbanı", "Adak kurbanı", "Bayram kurbanı"], "dogru": 2, "aciklama": "Adak kurbanı vaciptir; etini adak sahibi ve ailesi dışındakiler (ihtiyaç sahipleri) yiyebilir."}, {"konu": "Kültürümüz", "soru": "Allah'ın (cc) verdiği nimetlere şükretmek için kesilen, hükmü müstehap olan ve etinden herkesin yiyebildiği kurban hangisidir?", "secenekler": ["Adak kurbanı", "Şükür kurbanı", "Akika kurbanı", "Vacip kurban"], "dogru": 1, "aciklama": "Şükür kurbanı şükretmek için kesilir, hükmü müstehaptır ve etinden herkes yiyebilir."}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresine bu ismin verilmesinin sebebi aşağıdakilerden hangisidir?", "secenekler": ["Allah'ın (cc) varlığını ve birliğini inkâr edenlere hitap ederek başlaması", "Mekke'nin fethini anlatması", "Hac ibadetinin şartlarını sıralaması", "Kurban kesmenin faziletini anlatması"], "dogru": 0, "aciklama": "Sure, ilk ayetinde 'De ki: Ey Kâfirler!' şeklinde kâfirlere hitap ederek başladığı için bu adı almıştır."}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresinin indirilmesine sebep olan olay aşağıdakilerden hangisidir?", "secenekler": ["Müslümanların Medine'ye hicret etmesi", "Mekkeli müşriklerin bir yıl Allah'a, bir yıl putlara ibadet etmeyi teklif etmesi", "Kâbe'nin yeniden inşa edilmesi", "İlk kurbanın kesilmesi"], "dogru": 1, "aciklama": "Mekkeli müşriklerin bu uzlaşma teklifini kesin bir dille reddetmek için Kâfirun suresi indirilmiştir."}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresi toplam kaç ayetten oluşmaktadır?", "secenekler": ["3 ayet", "4 ayet", "5 ayet", "6 ayet"], "dogru": 3, "aciklama": "Kâfirun suresi 6 ayetten oluşan kısa surelerdendir."}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresinin 2. ayeti olan 'Lâ a'büdü mâ ta'büdûn' ifadesinin anlamı nedir?", "secenekler": ["De ki: Ey Kâfirler!", "Ben sizin kulluk ettiklerinize kulluk etmem.", "Sizin dininiz size, benim dinim de banadır.", "Siz de benim kulluk ettiğime kulluk edecek değilsiniz."], "dogru": 1, "aciklama": "'Lâ a'büdü mâ ta'büdûn' ayetinin anlamı 'Ben sizin kulluk ettiklerinize kulluk etmem.' şeklindedir."}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresinin son ayeti olan 'Leküm dînüküm veliye dîn' ifadesinin anlamı aşağıdakilerden hangisidir?", "secenekler": ["De ki: Ey Kâfirler!", "Ben sizin kulluk ettiklerinize kulluk edecek değilim.", "Sizin dininiz size, benim dinim de banadır.", "Rahman ve Rahîm olan Allah'ın adıyla"], "dogru": 2, "aciklama": "6. ayetin anlamı: 'Sizin dininiz size, benim dinim de banadır.'"}, {"konu": "Kâfirun Suresi", "soru": "Kâfirun suresinin anlamından aşağıdaki mesajlardan hangisi ÇIKARILAMAZ?", "secenekler": ["Müslüman, inanç konusunda kararlı ve net olmalıdır.", "Tevhit inancından asla taviz verilmez.", "Müslümanlar yalnızca Allah'a (cc) kulluk eder.", "İnsanlar kendi inancını başkalarına zorla kabul ettirmelidir."], "dogru": 3, "aciklama": "Surede inanç konusunda net bir duruş ve tevhitten taviz verilmeyeceği vurgulanır; zorlama değil, 'Sizin dininiz size, benim dinim de banadır.' ilkesi yer alır."}];
+
+    let aktifSorular = [];
+    let isShuffled = false;
+    let currentView = 'board'; // 'board' | 'test'
+    let modeCount = 1; // 1 = Bireysel, 2-5 = Takım
+    let teams = [];
+    let currentTeam = 0;
+    let soloStats = { score: 0, correct: 0, wrong: 0 };
+    let usedQuestions = new Set();
+    let activeQuestionIndex = null;
+    let answered = false;
+    let soundOn = true;
+    let activeFilter = 'Tümü';
+
+    // Test modu durumları
+    let testPool = [];
+    let testIdx = 0;
+    let testAnswered = false;
+    let testCorrect = 0;
+    let testWrong = 0;
+
+    let audioCtx = null;
+    function playTone(freq, duration, type = 'sine') {
+      if (!soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.12);
+      setTimeout(() => playTone(659.25, 0.12), 110);
+      setTimeout(() => playTone(783.99, 0.28), 220);
+    }
+
+    function playWrong() {
+      playTone(240, 0.2, 'sawtooth');
+      setTimeout(() => playTone(180, 0.3, 'sawtooth'), 180);
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function cloneQuestions() {
+      return orijinalSorular.map((q, i) => ({
+        id: i + 1,
+        konu: q.konu,
+        soru: q.soru,
+        secenekler: [...q.secenekler],
+        dogru: q.dogru,
+        aciklama: q.aciklama
+      }));
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function shuffleQuestionOptions(q) {
+      const pairs = q.secenekler.map((text, idx) => ({ text, isCorrect: idx === q.dogru }));
+      shuffleArray(pairs);
+      q.secenekler = pairs.map(p => p.text);
+      q.dogru = pairs.findIndex(p => p.isCorrect);
+    }
+
+    function shuffleQuestions() {
+      aktifSorular = cloneQuestions();
+      shuffleArray(aktifSorular);
+      aktifSorular.forEach(shuffleQuestionOptions);
+      isShuffled = true;
+      document.getElementById('shuffleBadge').classList.add('show');
+      usedQuestions.clear();
+      setupPlayers();
+      renderBoard();
+      if (currentView === 'test') {
+        startTest(false);
+      }
+      playTone(440, 0.08);
+      setTimeout(() => playTone(660, 0.12), 80);
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('tabBoard').classList.toggle('active', view === 'board');
+      document.getElementById('tabTest').classList.toggle('active', view === 'test');
+      document.getElementById('boardView').classList.toggle('hidden', view !== 'board');
+      document.getElementById('testView').classList.toggle('hidden', view !== 'test');
+      if (view === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setFilter(topic, btn) {
+      activeFilter = topic;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    function setupPlayers() {
+      modeCount = parseInt(document.getElementById('gameMode').value, 10);
+      soloStats = { score: 0, correct: 0, wrong: 0 };
+      teams = [];
+      for (let i = 1; i <= modeCount; i++) {
+        teams.push({ name: `${i}. Grup`, score: 0 });
+      }
+      currentTeam = 0;
+      renderScoreboard();
+    }
+
+    function renderScoreboard() {
+      const area = document.getElementById('scoreboardArea');
+      if (modeCount === 1) {
+        area.innerHTML = `
+          <div class="solo-bar">
+            <div class="solo-stat"><span>MOD</span><strong style="font-size:1.1rem;">👤 Bireysel</strong></div>
+            <div class="solo-stat ok"><span>DOĞRU</span><strong>${soloStats.correct}</strong></div>
+            <div class="solo-stat no"><span>YANLIŞ</span><strong>${soloStats.wrong}</strong></div>
+            <div class="solo-stat"><span>TOPLAM PUAN</span><strong>${soloStats.score}</strong></div>
+          </div>
+        `;
+      } else {
+        const sb = document.createElement('div');
+        sb.className = 'scoreboard';
+        teams.forEach((t, idx) => {
+          const div = document.createElement('div');
+          div.className = 'team-card' + (idx === currentTeam ? ' active' : '');
+          div.onclick = () => { currentTeam = idx; renderScoreboard(); };
+          div.innerHTML = `
+            <div class="team-name">${t.name}</div>
+            <div class="team-score">${t.score}</div>
+            <div class="turn-badge">SIRA BU GRUPTA</div>
+          `;
+          sb.appendChild(div);
+        });
+        area.innerHTML = '';
+        area.appendChild(sb);
+      }
+    }
+
+    /* --- TAHTA (KUTU SEÇME) FONKSİYONLARI --- */
+    function renderBoard() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      const filtered = aktifSorular.filter(s => activeFilter === 'Tümü' || s.konu === activeFilter);
+      const solvedInFilter = filtered.filter(s => usedQuestions.has(s.id)).length;
+      document.getElementById('progressPill').textContent = `Çözülen: ${solvedInFilter} / ${filtered.length}`;
+
+      filtered.forEach((s, displayIdx) => {
+        const tile = document.createElement('div');
+        const isUsed = usedQuestions.has(s.id);
+        tile.className = 'q-tile' + (isUsed ? ' used' : '');
+        tile.innerHTML = `${displayIdx + 1}<span>${isUsed ? 'Çözüldü' : s.konu}</span>`;
+        if (!isUsed) {
+          tile.onclick = () => openQuestion(s, displayIdx + 1);
+        }
+        board.appendChild(tile);
+      });
+    }
+
+    function openQuestion(q, displayNum) {
+      activeQuestionIndex = q;
+      answered = false;
+      const headerLabel = modeCount === 1 ? `Soru ${displayNum}` : `Soru ${displayNum} • ${teams[currentTeam].name}`;
+      document.getElementById('qNumber').textContent = headerLabel;
+      document.getElementById('qTopic').textContent = q.konu;
+      document.getElementById('qText').textContent = q.soru;
+      const fb = document.getElementById('qFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      const opts = document.getElementById('qOptions');
+      opts.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.secenekler.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = `${letters[i]}) ${text}`;
+        btn.onclick = () => checkBoardAnswer(i, btn);
+        opts.appendChild(btn);
+      });
+
+      document.getElementById('qModal').classList.add('open');
+    }
+
+    function checkBoardAnswer(selectedIdx, btn) {
+      if (answered) return;
+      answered = true;
+      const q = activeQuestionIndex;
+      const allBtns = document.querySelectorAll('#qOptions .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('qFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = '✅ Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = '❌ Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      usedQuestions.add(q.id);
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      renderBoard();
+    }
+
+    function closeQuestion() {
+      document.getElementById('qModal').classList.remove('open');
+    }
+
+    /* --- SIRALI TEST MODU FONKSİYONLARI --- */
+    function startTest(forceShuffle = false) {
+      if (forceShuffle) {
+        aktifSorular = cloneQuestions();
+        shuffleArray(aktifSorular);
+        aktifSorular.forEach(shuffleQuestionOptions);
+        isShuffled = true;
+        document.getElementById('shuffleBadge').classList.add('show');
+      }
+
+      const limit = parseInt(document.getElementById('testLimit').value, 10);
+      const filtered = aktifSorular.filter(s => activeFilter === 'Tümü' || s.konu === activeFilter);
+      testPool = filtered.slice(0, Math.min(limit, filtered.length));
+      testIdx = 0;
+      testCorrect = 0;
+      testWrong = 0;
+      setupPlayers();
+
+      document.getElementById('testActiveArea').classList.remove('hidden');
+      document.getElementById('testResultArea').classList.add('hidden');
+      renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+      const q = testPool[testIdx];
+      testAnswered = false;
+      const pct = Math.round((testIdx / testPool.length) * 100);
+      document.getElementById('testBarFill').style.width = `${pct}%`;
+      document.getElementById('progressPill').textContent = `Test: ${testIdx + 1} / ${testPool.length}`;
+
+      const headerLabel = modeCount === 1
+        ? `Soru ${testIdx + 1} / ${testPool.length}`
+        : `Soru ${testIdx + 1} / ${testPool.length} • ${teams[currentTeam].name}`;
+      document.getElementById('tNumber').textContent = headerLabel;
+      document.getElementById('tTopic').textContent = q.konu;
+      document.getElementById('tText').textContent = q.soru;
+
+      const fb = document.getElementById('tFeedback');
+      fb.className = 'feedback';
+      fb.textContent = '';
+
+      const nextBtn = document.getElementById('tNextBtn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = (testIdx === testPool.length - 1) ? 'Testi Bitir 🏁' : 'Sonraki Soru ➡️';
+      document.getElementById('tHint').textContent = 'Cevabınızı seçin.';
+
+      const opts = document.getElementById('tOptions');
+      opts.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.secenekler.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = `${letters[i]}) ${text}`;
+        btn.onclick = () => checkTestAnswer(i, btn);
+        opts.appendChild(btn);
+      });
+    }
+
+    function checkTestAnswer(selectedIdx, btn) {
+      if (testAnswered) return;
+      testAnswered = true;
+      const q = testPool[testIdx];
+      const allBtns = document.querySelectorAll('#tOptions .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('tFeedback');
+      if (selectedIdx === q.dogru) {
+        btn.classList.add('correct');
+        testCorrect++;
+        if (modeCount === 1) {
+          soloStats.score += 10;
+          soloStats.correct += 1;
+        } else {
+          teams[currentTeam].score += 10;
+        }
+        fb.className = 'feedback show ok';
+        fb.textContent = '✅ Doğru! (+10 Puan) — ' + q.aciklama;
+        playCorrect();
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.dogru].classList.add('correct');
+        testWrong++;
+        if (modeCount === 1) soloStats.wrong += 1;
+        fb.className = 'feedback show no';
+        fb.textContent = '❌ Yanlış! — ' + q.aciklama;
+        playWrong();
+      }
+
+      if (modeCount > 1) currentTeam = (currentTeam + 1) % teams.length;
+      renderScoreboard();
+      document.getElementById('tNextBtn').disabled = false;
+      document.getElementById('tHint').textContent = 'Devam etmek için butona tıklayın.';
+    }
+
+    function nextTestQuestion() {
+      if (testIdx < testPool.length - 1) {
+        testIdx++;
+        renderTestQuestion();
+      } else {
+        showTestResults();
+      }
+    }
+
+    function showTestResults() {
+      document.getElementById('testBarFill').style.width = '100%';
+      document.getElementById('testActiveArea').classList.add('hidden');
+      const resArea = document.getElementById('testResultArea');
+      resArea.classList.remove('hidden');
+
+      const percent = Math.round((testCorrect / testPool.length) * 100);
+      let extraHtml = '';
+      if (modeCount > 1) {
+        const sorted = [...teams].sort((a, b) => b.score - a.score);
+        extraHtml = '<div style="margin:16px 0; text-align:left; max-width:420px; margin-left:auto; margin-right:auto;">' +
+          sorted.map((t, i) => `<div style="display:flex; justify-content:space-between; padding:10px 14px; background:${i===0 ? '#fef3c7' : '#f8fafc'}; border-radius:10px; margin-bottom:6px; font-weight:700;"><span>${i===0 ? '🏆 ' : (i+1)+'. '}${t.name}</span><span>${t.score} Puan</span></div>`).join('') +
+          '</div>';
+      }
+
+      resArea.innerHTML = `
+        <h2>🎉 Test Tamamlandı!</h2>
+        <div class="result-grid">
+          <div class="res-card"><span>TOPLAM SORU</span><strong>${testPool.length}</strong></div>
+          <div class="res-card"><span>DOĞRU</span><strong style="color:var(--success)">${testCorrect}</strong></div>
+          <div class="res-card"><span>YANLIŞ</span><strong style="color:var(--danger)">${testWrong}</strong></div>
+          <div class="res-card"><span>BAŞARI ORANI</span><strong style="color:var(--primary)">%${percent}</strong></div>
+        </div>
+        ${extraHtml}
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn-purple" onclick="startTest(true)">🔀 Karışık Yeni Test Başlat</button>
+          <button class="btn-primary" onclick="startTest(false)">🔄 Aynı Testi Tekrar Çöz</button>
+        </div>
+      `;
+    }
+
+    function resetAll() {
+      aktifSorular = cloneQuestions();
+      isShuffled = false;
+      document.getElementById('shuffleBadge').classList.remove('show');
+      usedQuestions.clear();
+      setupPlayers();
+      if (currentView === 'test') {
+        startTest(false);
+      } else {
+        renderBoard();
+      }
+    }
+
+    // Başlangıç
+    function initApp() {
+      aktifSorular = cloneQuestions();
+      setupPlayers();
+      renderBoard();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
